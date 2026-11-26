@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { sentence } from "../utils/labels";
-import { products } from "../data/products";
+import { products, categoryLabels } from "../data/products";
 import { PHONE_DISPLAY, PHONE_HREF, startEnquiry } from "../utils/contact";
 
 interface Props {
@@ -56,7 +55,7 @@ export default function ProductDetail({ productTitle, onClose }: Props) {
     >
       <div className="dialog-frame">
         <div className="dialog-bar">
-          <span>{sentence(product.cat)}</span>
+          <span>{categoryLabels[product.cat]}</span>
           <button autoFocus type="button" className="icon-btn" aria-label="Close details" onClick={onClose}>
             <X size={22} aria-hidden="true" />
           </button>
@@ -70,42 +69,7 @@ export default function ProductDetail({ productTitle, onClose }: Props) {
           )}
           <p className="description">{product.description}</p>
 
-          <div className="detail-grid">
-            <div>
-              <h3>Specifications</h3>
-              <dl className="specs">
-                {product.specs.map((s) => (
-                  <div key={s.label}>
-                    <dt>{s.label}</dt>
-                    <dd>{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="spec-note">Typical figures for this listing. We confirm the exact specification for your enquiry.</p>
-            </div>
-            <div>
-              <h3>Key features</h3>
-              <ul>
-                {product.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              <h3>Used for</h3>
-              <ul>
-                {product.applications.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <details className="gallery">
-            <summary>
-              Reference photos <span>({product.gallery.length})</span>
-            </summary>
-            <p className="gallery-note">
-              These photos show the general type of product. They are not photos of the item we supply.
-            </p>
+          <div className="gallery catalogue-gallery" aria-label="Product images">
             <Gallery
               key={product.title}
               sources={product.gallery}
@@ -114,11 +78,11 @@ export default function ProductDetail({ productTitle, onClose }: Props) {
               select={setActiveIndex}
               title={product.title}
             />
-          </details>
+          </div>
         </div>
         <div className="dialog-actions">
           <button type="button" className="btn btn-primary" onClick={enquire}>
-            Enquire about this {product.cat === "MACHINES" ? "machine" : "product"}
+            Enquire about this {product.cat === "CTP" ? "machine" : "product"}
           </button>
           <p className="call">
             or call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
@@ -143,7 +107,7 @@ function Gallery({
   title: string;
 }) {
   const [states, setStates] = useState<Record<string, "ready" | "error">>({});
-  const url = sources[index];
+  const url = sources[index] ?? sources[0];
   const state = states[url];
   return (
     <div>
@@ -154,7 +118,7 @@ function Gallery({
             className={state === "ready" ? "loaded" : ""}
             loading="lazy"
             src={url}
-            alt={`Reference photo ${index + 1} for ${title}`}
+            alt={`${title} — photo ${index + 1} of ${sources.length}`}
             onLoad={() => setStates((v) => ({ ...v, [url]: "ready" }))}
             onError={() => setStates((v) => ({ ...v, [url]: "error" }))}
           />
@@ -163,7 +127,7 @@ function Gallery({
           <span role="status">{state === "error" ? "This photo couldn’t be loaded." : "Loading photo…"}</span>
         )}
       </div>
-      <div className="gallery-controls">
+      {sources.length > 1 && <div className="gallery-controls">
         <button type="button" className="icon-btn" disabled={sources.length < 2} aria-label="Previous photo" onClick={() => onMove(-1)}>
           <ChevronLeft aria-hidden="true" />
         </button>
@@ -173,8 +137,8 @@ function Gallery({
         <button type="button" className="icon-btn" disabled={sources.length < 2} aria-label="Next photo" onClick={() => onMove(1)}>
           <ChevronRight aria-hidden="true" />
         </button>
-      </div>
-      <div className="image-picker" role="group" aria-label="Choose a photo">
+      </div>}
+      {sources.length > 1 && <div className="image-picker" role="group" aria-label="Choose a photo">
         {sources.map((src, i) => (
           <button
             key={src + i}
@@ -186,7 +150,7 @@ function Gallery({
             {i + 1}
           </button>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }
