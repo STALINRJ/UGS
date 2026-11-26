@@ -62,7 +62,7 @@ export const products: Product[] = [
     tag: 'PRECISION',
     condition: 'Refurbished',
     description:
-      'A computer-to-plate system that eliminates film from the prepress workflow, delivering sharper dots and faster turnaround. Refurbished to OEM standards with a full performance certification.',
+      'A computer-to-plate system that eliminates film from the prepress workflow, delivering sharper dots and faster turnaround. Refurbished unit; condition details are shared on enquiry.',
     specs: [
       { label: 'Plate Size', value: '770 × 1030 mm' },
       { label: 'Resolution', value: '2400–2540 dpi' },

@@ -1,84 +1,62 @@
-import { navigateTo } from '../utils/navigation';
-import { ArrowRight } from 'lucide-react';
-import { useReveal } from '../hooks/useReveal';
+import Categories from "./Categories";
 
-const stats = [
-  { num: '30+', sub: 'YEARS OF EXPERIENCE' },
-  { num: '5000+', sub: 'SATISFIED CUSTOMERS' },
-  { num: 'PAN INDIA', sub: 'SERVICE NETWORK' },
-  { num: '24/7', sub: 'TECHNICAL SUPPORT' },
-];
+/** The prepress chain UGS works on, drawn along the same sweep as the logo mark. */
+const stops = [
+  { x: 50, y: 334, label: "Job file", sub: "PDF from design", lx: 50, ly: 300, anchor: "start" },
+  { x: 172, y: 348, label: "RIP & workflow", sub: "Software", lx: 172, ly: 392, anchor: "middle" },
+  { x: 295, y: 301, label: "CTP platesetter", sub: "Images the plate", lx: 278, ly: 254, anchor: "end" },
+  { x: 400, y: 204, label: "Plate processing", sub: "Develop, wash, gum", lx: 382, ly: 160, anchor: "end" },
+  { x: 485, y: 70, label: "Plate to press", sub: "Ready to print", lx: 466, ly: 40, anchor: "end" },
+] as const;
+
+function PrepressChain() {
+  return (
+    <figure className="chain">
+      <svg viewBox="0 10 520 400" role="img" aria-labelledby="chain-title">
+        <title id="chain-title">
+          The prepress chain: job file, RIP and workflow software, CTP platesetter, plate processing, plate to press.
+        </title>
+        <path className="track" d="M40 330C200 395 380 300 500 40" />
+        {stops.map((s, i) => (
+          <g key={s.label}>
+            <circle className={i === stops.length - 1 ? "node node-plate" : "node"} cx={s.x} cy={s.y} r={i === 2 ? 9 : 6} />
+            <text className="label" x={s.lx} y={s.ly} textAnchor={s.anchor}>
+              {s.label}
+            </text>
+            <text className="sub" x={s.lx} y={s.ly + 18} textAnchor={s.anchor}>
+              {s.sub}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <figcaption>
+        UGS supplies, installs and services the equipment, software and consumables along this chain.
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function Hero() {
-  const scrollTo = (href: string) => {
-    navigateTo(href);
-  };
-
-  const statsRef = useReveal<HTMLDivElement>();
-
   return (
-    <section id="home" className="relative min-h-screen flex flex-col bg-brand-dark overflow-hidden">
-      {/* Cinematic printing press image — machine dominates */}
-      <div className="absolute inset-0">
-        <img
-          src="https://images.pexels.com/photos/3862634/pexels-photo-3862634.jpeg?auto=compress&cs=tinysrgb&w=1920"
-          alt="Industrial printing press"
-          className="w-full h-full object-cover object-center"
-        />
-        {/* Controlled lighting — left dark for text, right reveals machine */}
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/85 to-brand-dark/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent" />
-      </div>
-
-      {/* Hero content */}
-      <div className="relative flex-1 flex items-center pt-[88px] lg:pt-[104px]">
-        <div className="max-w-[1400px] mx-auto px-6 w-full py-20">
-          <div className="max-w-[680px]">
-            <div className="flex items-center gap-3 mb-8">
-              <span className="w-8 h-[1px] bg-brand-red" />
-              <span className="text-brand-red text-[11px] font-bold tracking-[0.32em] uppercase">
-                Offset Printing Machinery Experts
-              </span>
-            </div>
-
-            <h1 className="font-display text-white leading-[0.92] mb-8">
-              <span className="block text-[clamp(2.75rem,9vw,6.25rem)]">PRECISION IN</span>
-              <span className="block text-[clamp(2.75rem,9vw,6.25rem)]">EVERY</span>
-              <span className="block text-brand-red text-[clamp(3.15rem,11.3vw,9.25rem)] leading-[0.85]">
-                IMPRESSION
-              </span>
-            </h1>
-
-            <p className="text-gray-300 text-[16px] leading-[1.7] mb-12 max-w-[460px] font-medium">
-              Precision spare parts, CTP consumables, and expert installation and maintenance — engineered to keep your offset press running at peak performance.
+    <section id="home" className="hero on-ink" aria-labelledby="hero-title">
+      <div className="wrap">
+        <div className="hero-grid">
+          <div>
+            <h1 id="hero-title">Prepress and CTP engineering for printers.</h1>
+            <p className="hero-lead">
+              Universal Graphic Services is a Bangalore team with nearly two decades of experience in imaging
+              technology. We supply computer-to-plate equipment, spares and consumables, and we install,
+              repair and upgrade the systems you already run.
             </p>
-
-            <div className="flex flex-wrap items-center gap-6">
-              <button
-                onClick={() => scrollTo('#products')}
-                className="flex items-center gap-2 bg-brand-red hover:bg-[#c40510] text-white text-[11px] font-bold tracking-[0.18em] uppercase px-8 py-4 transition-all duration-300 ease-engineered group"
-              >
-                EXPLORE SOLUTIONS
-                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-300" />
-              </button>
-            </div>
           </div>
+          <PrepressChain />
         </div>
+        <Categories />
       </div>
-
-      {/* Stats bar */}
-      <div ref={statsRef} className="relative bg-brand-charcoal border-t border-white/[0.06]">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/[0.06]">
-            {stats.map(({ num, sub }) => (
-              <div key={sub} className="flex flex-col justify-center px-6 py-6">
-                <div className="font-display text-white text-[32px] leading-none mb-1.5">{num}</div>
-                <div className="text-gray-500 text-[12px] font-bold tracking-[0.18em]">{sub}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <svg className="hero-edge" viewBox="0 0 1440 88" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path className="fill" d="M0 88V70C420 92 980 86 1440 6V88Z" />
+        <path className="stroke" d="M0 70C420 92 980 86 1440 6" />
+      </svg>
     </section>
   );
 }

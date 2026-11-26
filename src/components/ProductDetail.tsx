@@ -1,81 +1,192 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Check, ArrowRight, X } from 'lucide-react';
-import { products } from '../data/products';
-import { navigateTo } from '../utils/navigation';
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { sentence } from "../utils/labels";
+import { products } from "../data/products";
+import { PHONE_DISPLAY, PHONE_HREF, startEnquiry } from "../utils/contact";
 
-interface Props { productTitle: string | null; onClose: () => void }
+interface Props {
+  productTitle: string | null;
+  onClose: () => void;
+}
 
 export default function ProductDetail({ productTitle, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const restoreFocus = useRef(true);
   const [activeIndex, setActiveIndex] = useState(0);
-  const product = products.find(p => p.title === productTitle);
+  const product = products.find((p) => p.title === productTitle);
 
   useEffect(() => {
     const el = dialog.current;
     if (!el || !productTitle) return;
     const previousFocus = document.activeElement as HTMLElement | null;
+    restoreFocus.current = true;
     setActiveIndex(0);
     el.showModal();
     const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     return () => {
       el.close();
       document.body.style.overflow = overflow;
-      previousFocus?.focus({ preventScroll: true });
+      if (restoreFocus.current) previousFocus?.focus({ preventScroll: true });
     };
   }, [productTitle]);
 
   if (!product) return null;
-  const move = (delta: number) => setActiveIndex(i => (i + delta + product.gallery.length) % product.gallery.length);
+  const move = (delta: number) =>
+    setActiveIndex((i) => (i + delta + product.gallery.length) % product.gallery.length);
+
   const enquire = () => {
-    window.dispatchEvent(new CustomEvent('prefill-contact', { detail: { category: 'Product Enquiry', product: product.title } }));
+    restoreFocus.current = false; // focus moves to the form instead
     onClose();
-    requestAnimationFrame(() => {
-      navigateTo('#contact');
-      document.getElementById('contact-name')?.focus({ preventScroll: true });
-    });
+    startEnquiry({ category: "Product Enquiry", product: product.title });
   };
 
   return (
-    <dialog ref={dialog} aria-labelledby="product-title" className="product-dialog bg-brand-dark text-white"
-      onCancel={e => { e.preventDefault(); onClose(); }}
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="flex flex-col max-h-[inherit]">
-        <div className="flex items-center justify-between px-5 sm:px-8 py-3 border-b border-white/10 shrink-0">
-          <span className="text-gray-400 text-xs tracking-[0.18em] font-bold">PRODUCT DETAILS</span>
-          <button autoFocus onClick={onClose} aria-label="Close product details" className="w-11 h-11 grid place-items-center border border-white/20 hover:bg-brand-red hover:border-brand-red transition-colors"><X size={20} /></button>
+    <dialog
+      ref={dialog}
+      className="product-dialog"
+      aria-labelledby="product-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="dialog-frame">
+        <div className="dialog-bar">
+          <span>{sentence(product.cat)}</span>
+          <button autoFocus type="button" className="icon-btn" aria-label="Close details" onClick={onClose}>
+            <X size={22} aria-hidden="true" />
+          </button>
         </div>
-        <div className="overflow-y-auto overscroll-contain p-5 sm:p-8 lg:p-10">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-            <div className="order-1 lg:order-2 lg:sticky lg:top-0 min-w-0">
-              <div className="aspect-[4/3] bg-brand-charcoal border border-white/10 flex items-center justify-center overflow-hidden">
-                <img src={product.gallery[activeIndex]} alt={`${product.title} — view ${activeIndex + 1}`} className="w-full h-full object-contain" />
-              </div>
-              <div className="flex items-center justify-between mt-3 mb-4">
-                <button onClick={() => move(-1)} aria-label="Previous product image" className="w-11 h-11 border border-white/20 grid place-items-center hover:border-brand-red"><ChevronLeft size={20} /></button>
-                <span aria-live="polite" className="text-gray-300 text-sm">{activeIndex + 1} / {product.gallery.length}</span>
-                <button onClick={() => move(1)} aria-label="Next product image" className="w-11 h-11 border border-white/20 grid place-items-center hover:border-brand-red"><ChevronRight size={20} /></button>
-              </div>
-              <div className="flex gap-2 overflow-x-auto pb-2" aria-label="Product images">
-                {product.gallery.map((src, i) => <button key={src + i} onClick={() => setActiveIndex(i)} aria-label={`Show image ${i + 1} of ${product.title}`} aria-pressed={i === activeIndex} className={`w-16 h-16 sm:w-20 sm:h-20 shrink-0 border-2 ${i === activeIndex ? 'border-brand-red' : 'border-white/15 hover:border-white/50'}`}><img loading="lazy" src={src} alt="" className="w-full h-full object-cover" /></button>)}
-              </div>
+        <div className="dialog-body">
+          <h2 id="product-title">{product.title}</h2>
+          {product.condition && (
+            <p className="p-facts">
+              <span className="tag tag-condition">{product.condition}</span>
+            </p>
+          )}
+          <p className="description">{product.description}</p>
+
+          <div className="detail-grid">
+            <div>
+              <h3>Specifications</h3>
+              <dl className="specs">
+                {product.specs.map((s) => (
+                  <div key={s.label}>
+                    <dt>{s.label}</dt>
+                    <dd>{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="spec-note">Typical figures for this listing. We confirm the exact specification for your enquiry.</p>
             </div>
-            <div className="order-2 lg:order-1 min-w-0">
-              <p className="text-brand-red text-xs font-bold tracking-[0.2em] mb-4">{product.cat}</p>
-              <h2 id="product-title" className="font-display text-[40px] sm:text-[52px] leading-none mb-4">{product.title}</h2>
-              {product.condition && <span className={`inline-block text-xs font-bold px-3 py-2 mb-5 border ${product.condition === 'Brand New' ? 'text-emerald-300 border-emerald-600/40 bg-emerald-600/10' : 'text-amber-300 border-amber-600/40 bg-amber-600/10'}`}>{product.condition}</span>}
-              <p className="text-gray-300 text-[15px] leading-relaxed mb-6">{product.description}</p>
-              <button onClick={enquire} className="w-full sm:w-auto flex items-center justify-center gap-3 bg-brand-red hover:bg-[#c40510] px-6 py-4 text-xs font-bold tracking-widest mb-8">ENQUIRE ABOUT THIS PRODUCT <ArrowRight size={17} /></button>
-              <h3 className="detail-heading">Specifications</h3>
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 border border-white/10 mb-8">{product.specs.map(s => <div key={s.label} className="bg-brand-charcoal p-4"><dt className="text-gray-400 text-xs mb-1">{s.label}</dt><dd className="text-white text-sm font-medium">{s.value}</dd></div>)}</dl>
-              <h3 className="detail-heading">Key features</h3>
-              <ul className="space-y-3 mb-8">{product.features.map(f => <li key={f} className="flex gap-3 text-gray-300 text-sm leading-relaxed"><Check size={17} className="text-brand-red shrink-0 mt-1" />{f}</li>)}</ul>
-              <h3 className="detail-heading">Applications</h3>
-              <ul className="flex flex-wrap gap-2">{product.applications.map(a => <li key={a} className="bg-white/5 border border-white/10 px-3 py-2 text-sm text-gray-300">{a}</li>)}</ul>
+            <div>
+              <h3>Key features</h3>
+              <ul>
+                {product.features.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <h3>Used for</h3>
+              <ul>
+                {product.applications.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
             </div>
           </div>
+
+          <details className="gallery">
+            <summary>
+              Reference photos <span>({product.gallery.length})</span>
+            </summary>
+            <p className="gallery-note">
+              These photos show the general type of product. They are not photos of the item we supply.
+            </p>
+            <Gallery
+              key={product.title}
+              sources={product.gallery}
+              index={activeIndex}
+              onMove={move}
+              select={setActiveIndex}
+              title={product.title}
+            />
+          </details>
+        </div>
+        <div className="dialog-actions">
+          <button type="button" className="btn btn-primary" onClick={enquire}>
+            Enquire about this {product.cat === "MACHINES" ? "machine" : "product"}
+          </button>
+          <p className="call">
+            or call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+          </p>
         </div>
       </div>
     </dialog>
+  );
+}
+
+function Gallery({
+  sources,
+  index,
+  onMove,
+  select,
+  title,
+}: {
+  sources: string[];
+  index: number;
+  onMove: (delta: number) => void;
+  select: (n: number) => void;
+  title: string;
+}) {
+  const [states, setStates] = useState<Record<string, "ready" | "error">>({});
+  const url = sources[index];
+  const state = states[url];
+  return (
+    <div>
+      <div className="gallery-stage" aria-busy={!state}>
+        {state !== "error" && (
+          <img
+            key={url}
+            className={state === "ready" ? "loaded" : ""}
+            loading="lazy"
+            src={url}
+            alt={`Reference photo ${index + 1} for ${title}`}
+            onLoad={() => setStates((v) => ({ ...v, [url]: "ready" }))}
+            onError={() => setStates((v) => ({ ...v, [url]: "error" }))}
+          />
+        )}
+        {state !== "ready" && (
+          <span role="status">{state === "error" ? "This photo couldn’t be loaded." : "Loading photo…"}</span>
+        )}
+      </div>
+      <div className="gallery-controls">
+        <button type="button" className="icon-btn" disabled={sources.length < 2} aria-label="Previous photo" onClick={() => onMove(-1)}>
+          <ChevronLeft aria-hidden="true" />
+        </button>
+        <span aria-live="polite">
+          {index + 1} of {sources.length}
+        </span>
+        <button type="button" className="icon-btn" disabled={sources.length < 2} aria-label="Next photo" onClick={() => onMove(1)}>
+          <ChevronRight aria-hidden="true" />
+        </button>
+      </div>
+      <div className="image-picker" role="group" aria-label="Choose a photo">
+        {sources.map((src, i) => (
+          <button
+            key={src + i}
+            type="button"
+            aria-label={`Photo ${i + 1} of ${sources.length}`}
+            aria-pressed={i === index}
+            onClick={() => select(i)}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

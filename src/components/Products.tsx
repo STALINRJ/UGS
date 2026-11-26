@@ -1,108 +1,99 @@
-import { useState, useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { useReveal, useStaggerReveal } from '../hooks/useReveal';
-import { products, categories, type Product } from '../data/products';
+import { useState, useEffect } from "react";
+import { ChevronRight } from "lucide-react";
+import { products, categories, type Product } from "../data/products";
+import { sentence } from "../utils/labels";
+import { startEnquiry } from "../utils/contact";
+
+const notes: Record<string, string> = {
+  ALL: "Equipment, spare parts and consumables for prepress and the pressroom.",
+  MACHINES: "New and refurbished machines. Tell us your plate size and volume and we’ll suggest options.",
+  "SPARE PARTS": "Send the make, model and part number and we’ll check compatibility before you order.",
+  CONSUMABLES: "Plates, ink, coating and chemistry. Tell us your platesetter or press so we can match the product.",
+};
+
+/** First sentence of the catalogue description, used as the scannable summary. */
+const summary = (p: Product) => p.description.split(/(?<=\.)\s/)[0];
 
 export default function Products() {
-  const [active, setActive] = useState('ALL');
-  const filtered = active === 'ALL' ? products : products.filter((p) => p.cat === active);
-  const headerRef = useReveal<HTMLDivElement>();
-  const gridRef = useStaggerReveal<HTMLDivElement>();
-  const sectionRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState("ALL");
+  const filtered = active === "ALL" ? products : products.filter((p) => p.cat === active);
 
   useEffect(() => {
-    const handler = (e: Event) => {
-      const filter = (e as CustomEvent<string>).detail;
-      setActive(filter);
-    };
-    window.addEventListener('set-product-filter', handler);
-    return () => window.removeEventListener('set-product-filter', handler);
+    const handler = (e: Event) => setActive((e as CustomEvent<string>).detail);
+    window.addEventListener("set-product-filter", handler);
+    return () => window.removeEventListener("set-product-filter", handler);
   }, []);
 
-  const openProduct = (p: Product) => {
-    window.dispatchEvent(new CustomEvent('open-product', { detail: p.title }));
-  };
-
   return (
-    <section ref={sectionRef} id="products" className="bg-brand-warm py-16 md:py-24 px-5 sm:px-8">
-      <div className="max-w-[1400px] mx-auto">
-        {/* Header */}
-        <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-[1px] bg-brand-red" />
-              <span className="text-brand-red text-[11px] font-bold tracking-[0.3em] uppercase">
-                OUR PRODUCTS
-              </span>
-            </div>
-            <h2 className="font-display text-[#1a1a1a] text-[56px] md:text-[72px] leading-[0.95]">
-              EXPLORE OUR <span className="text-brand-red">RANGE</span>
-            </h2>
-          </div>
-          <p className="text-gray-500 text-[14px] max-w-[380px] leading-[1.7]">
-            From precision spare parts to high-end offset printing machines, we offer everything your press room needs.
+    <section id="products" className="section" aria-labelledby="products-title">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="products-title">Equipment, spare parts and consumables</h2>
+          <p>
+            The listings below are a starting point, not a stock list. If you don’t see your machine or part, ask —
+            sourcing the right item is most of what we do.
           </p>
         </div>
 
-        {/* Filter tabs */}
-        <div className="flex flex-wrap gap-3 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              aria-pressed={active === cat}
-              onClick={() => setActive(cat)}
-              className={`text-[11px] font-bold tracking-[0.18em] uppercase px-6 py-3 border transition-all duration-300 ease-engineered ${
-                active === cat
-                  ? 'bg-brand-dark text-white border-brand-dark'
-                  : 'bg-white text-gray-600 border-gray-200 hover:border-brand-dark'
-              }`}
-            >
-              {cat}
+        <div role="group" aria-label="Show category" className="filters">
+          {categories.map((c) => (
+            <button key={c} type="button" aria-pressed={c === active} onClick={() => setActive(c)}>
+              {c === "ALL" ? "All" : sentence(c)}
             </button>
           ))}
         </div>
+        <div className="filter-note">
+          <p>{notes[active] ?? notes.ALL}</p>
+          <p role="status" className="count">
+            {filtered.length} {filtered.length === 1 ? "listing" : "listings"}
+          </p>
+        </div>
 
-        <p role="status" className="text-sm text-gray-600 mb-5">{filtered.length} products · {active === "ALL" ? "All categories" : active.toLowerCase()}</p>
-
-        {/* Grid */}
-        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {filtered.map((p) => (
-            <button type="button" aria-label={`View ${p.title}`}
-              key={p.title}
-              onClick={() => openProduct(p)}
-              className="text-left border border-black/5 bg-white overflow-hidden group cursor-pointer card-lift hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)]"
-            >
-              <div className="relative overflow-hidden aspect-[4/3]">
-                <img
-                  loading="lazy" decoding="async" src={p.img}
-                  alt={p.title}
-                  className="w-full h-full object-cover img-zoom"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <span className="absolute top-3 left-3 bg-brand-red text-white text-[11px] font-bold tracking-[0.18em] px-3 py-1.5">
-                  {p.tag}
-                </span>
-                {p.condition && (
-                  <span
-                    className={`absolute top-3 right-3 text-white text-[11px] font-bold tracking-[0.15em] px-3 py-1.5 ${
-                      p.condition === 'Brand New'
-                        ? 'bg-emerald-600'
-                        : 'bg-amber-600'
-                    }`}
-                  >
-                    {p.condition.toUpperCase()}
+        {filtered.length ? (
+          <ul className="catalogue">
+            {filtered.map((p) => (
+              <li key={p.title}>
+                <button
+                  type="button"
+                  className="product-row"
+                  aria-haspopup="dialog"
+                  onClick={() => window.dispatchEvent(new CustomEvent("open-product", { detail: p.title }))}
+                >
+                  <span className="p-main">
+                    <span className="p-title">{p.title}</span>
+                    <span className="p-summary">{summary(p)}</span>
                   </span>
-                )}
-              </div>
-              <div className="p-6">
-                <div className="text-gray-400 text-[12px] font-bold tracking-[0.2em] mb-2">{p.cat}</div>
-                <div className="flex items-center justify-between">
-                  <h3 className="font-display text-[#1a1a1a] text-[22px] leading-none tracking-wide">{p.title}</h3>
-                  <ArrowRight size={16} className="text-brand-red group-hover:translate-x-1 transition-transform duration-300" />
-                </div>
-              </div>
+                  <span className="p-facts">
+                    <span className="tag">{sentence(p.cat)}</span>
+                    {p.condition && <span className="tag tag-condition">{p.condition}</span>}
+                  </span>
+                  <ChevronRight size={20} aria-hidden="true" />
+                  <span className="sr-only">, view details</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="empty">
+            <p>No listings in this category yet.</p>
+            <button className="btn btn-quiet" type="button" onClick={() => setActive("ALL")}>
+              Show all listings
             </button>
-          ))}
+          </div>
+        )}
+
+        <div className="catalogue-foot">
+          <div>
+            <h3>Looking for something not listed?</h3>
+            <p>Send the make, model and part number, or a photo of the label, and an engineer will reply.</p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-quiet"
+            onClick={() => startEnquiry({ category: active === "CONSUMABLES" ? "Consumables" : "Spare Parts", product: "" })}
+          >
+            Ask about a part
+          </button>
         </div>
       </div>
     </section>
