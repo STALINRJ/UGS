@@ -1,75 +1,47 @@
-import logo from "../assets/logo-with-tagline.jpg";
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
-
-const brands = ["Heidelberg", "KOMORI", "MAN Roland", "Mitsubishi", "Sakurai", "Planeta", "Goss", "Akiyama"];
-
-const links = [
-  { label: "Equipment and parts", href: "#products" },
-  { label: "Service and support", href: "#services" },
-  { label: "About us", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
-
-const offerings = [
-  "CTP and prepress equipment",
-  "Spare parts",
-  "Consumables",
-  "Installation and commissioning",
-  "Maintenance and repair",
-  "Upgrades and technical support",
-];
+import logo from "../assets/logo-on-dark.png";
+import { categoryOrder, categoryPath } from "../data/catalogue";
+import { categoryLabels } from "../data/products";
+import { useEnquiry } from "../enquiry";
+import { Link } from "../router";
+import { ADDRESS, EMAIL, HOURS, PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
+import FitText from "./FitText";
 
 export default function Footer() {
+  const { start } = useEnquiry();
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <div className="closing">
-          <p>LET US GROW TOGETHER.</p>
+        <FitText as="p" lines={["LET US GROW", "TOGETHER."]} animate={false} max={300} />
+        <div className="footer-enquiry">
+          <div>
+            <p>Machine down? Talk to an engineer.</p>
+            <a className="phone" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+          </div>
+          <button type="button" className="button" onClick={() => start("General Enquiry")}>Send an enquiry</button>
         </div>
         <div className="footer-grid">
           <div>
-            <img
-              className="footer-logo"
-              src={logo}
-              width={900}
-              height={330}
-              alt="Universal Graphic Services — Engineering Print. Powering Performance."
-            />
+            <img src={logo} width={720} height={223} alt="Universal Graphic Services" loading="lazy" />
+            <p>Engineering Print. Powering Performance.</p>
           </div>
-          <nav aria-label="Footer">
-            <h2>Site</h2>
-            <ul>
-              {links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label="Product categories">
+            {categoryOrder.map((category) => (
+              <Link key={category} href={categoryPath(category)}>{categoryLabels[category]}</Link>
+            ))}
+          </nav>
+          <nav aria-label="Company">
+            <Link href="/services">Services</Link>
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/privacy">Privacy</Link>
           </nav>
           <div>
-            <h2>What we offer</h2>
-            <ul>
-              {offerings.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2>Contact</h2>
-            <address>
-              <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
-              <br />
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <br />
-              Rajarajeshwari Nagar, Bangalore-560098
-            </address>
-            <p className="brands-line">Brands we support: {brands.join(", ")}.</p>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <p>{HOURS}</p>
+            <address>{ADDRESS.map((line) => <span key={line}>{line}</span>)}</address>
           </div>
         </div>
-        <div className="colophon">
-          <span>© {new Date().getFullYear()} Universal Graphic Services</span>
-          <span>Bangalore, Karnataka</span>
-        </div>
+        <p className="copyright">© {new Date().getFullYear()} Universal Graphic Services</p>
       </div>
     </footer>
   );
