@@ -52,12 +52,10 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 - Form detection on. One test enquiry (name starts "TEST") was accepted and stored; delete it from Netlify Forms when convenient.
 - Domain added (primary `universalgraphicservices.com`, www redirects). GoDaddy DNS changed; Netlify reports DNS verification successful.
 
-**Waiting**
-- HTTPS certificate: not issued yet at time of writing. The custom domain did not load until it is.
-- Email alert to info@universalgraphicservices.com: saved, but someone must click Netlify's confirmation link in that inbox. Until then enquiries are only stored in Netlify Forms.
+**Update, 11:25 PM IST:** https://universalgraphicservices.com now loads; www redirects to it. The "Powered by Netlify" badge has been turned off.
 
-**Known issue**
-- Netlify's "Powered by Netlify" badge covers the "Write" button on phone screens. Owner to decide whether to turn it off (Project configuration).
+**Waiting**
+- Email alert to info@universalgraphicservices.com: saved, but someone must click Netlify's confirmation link in that inbox. Until then enquiries are only stored in Netlify Forms.
 
 **DNS (rollback)**
 - A @: now `75.2.60.5`, was "WebsiteBuilder Site".
@@ -65,7 +63,7 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 - Not touched: NS, MX (Google), TXT (site verification, SPF, DMARC), other CNAMEs.
 
 **Next**
-1. Load https://universalgraphicservices.com and www once the certificate is issued.
+1. Check the site on a real phone.
 2. Confirm the info@ alert, send one more test and check the inbox.
 3. Submit the sitemap in Google Search Console.
 4. Confirm Agfa model names and the WhatsApp number (see OWNER-CONFIRM.md).
