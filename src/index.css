@@ -116,7 +116,7 @@ address span { display: block; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; background: var(--charcoal); color: var(--on-dark); }
-.hero picture img { width: 100%; filter: brightness(1.3); }
+.hero picture img { width: 100%; opacity: 0.8; }
 .hero .wrap { position: relative; margin-top: -56px; padding-bottom: var(--s6); }
 .hero picture { position: relative; display: block; }
 .hero picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--charcoal) 2%, transparent 45%); }
@@ -306,9 +306,10 @@ select { appearance: none; padding-right: 44px; background: var(--field) url("da
   .banner { grid-template-columns: 1fr auto; align-items: center; }
 }
 @media (min-width: 900px) {
-  .hero picture { position: absolute; inset: 0 0 70px; }
-  .hero picture img { height: 100%; padding: 0; object-fit: cover; object-position: 100% 50%; filter: brightness(1.25); }
-  .hero picture::after { background: linear-gradient(0deg, var(--charcoal) 0%, transparent 30%), linear-gradient(90deg, var(--charcoal) 4%, rgb(20 22 24 / 0.84) 36%, rgb(20 22 24 / 0.12) 60%); }
+  .hero picture { position: absolute; inset: 0; }
+  .hero picture img { height: 100%; padding: 0; object-fit: cover; object-position: center; }
+  /* Same dimming as the Stitch design. */
+  .hero picture::after { background: linear-gradient(90deg, var(--charcoal), rgb(20 22 24 / 0.85), rgb(20 22 24 / 0.4)); }
   .hero .wrap { margin-top: 0; padding-block: 156px var(--s7); }
   .hero-text { max-width: 700px; }
   .hero h1 { font-size: clamp(52px, 5.2vw, 76px); }
