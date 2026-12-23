@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UGS homepage: three directions</title>
+<style>
+@font-face{font-family:Archivo;src:url(FONT) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:auto}body{font:400 17px/1.55 Archivo,Arial,sans-serif;color:#15171a;background:#fff;padding-bottom:64px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button,input{font:inherit;color:inherit}ul{list-style:none}
+:focus-visible{outline:3px solid #0b5fd3;outline-offset:3px}
+.w{width:min(100% - 2*var(--g),1360px);margin-inline:auto}:root{--g:clamp(20px,3.4vw,56px)}
+.dir{display:none;overflow-x:clip}.dir.on{display:block}
+.sw{position:fixed;inset:auto 0 0;z-index:99;height:64px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #15171a}
+.sw button{border:0;border-right:1px solid #c9cdd0;background:none;font-weight:600;cursor:pointer}.sw button[aria-pressed=true]{background:#15171a;color:#fff}
+header .w{display:flex;align-items:center;gap:34px;height:88px}header img{height:52px;margin-right:auto}header a{text-decoration:none;font-weight:550}header a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;font-weight:650;text-decoration:none;border:0;cursor:pointer}
+h1,h2,h3{text-wrap:balance}
+/* ---------- A: the bench ---------- */
+#A{--al:#d3d9dc;background:var(--al)}#A header{background:#fff}
+#A .top{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:end;padding-block:64px 20px}
+#A h1{font-size:clamp(44px,6.6vw,100px);line-height:.94;font-weight:600;letter-spacing:-.045em}
+#A .top p{font-size:20px;max-width:30em}
+#A label{display:block;font-weight:650;margin:26px 0 8px}
+#A input{width:100%;height:64px;border:0;border-bottom:3px solid #15171a;background:#fff;padding:0 20px;font-size:20px}
+.bench{display:grid;grid-template-columns:repeat(24,1fr);grid-auto-rows:clamp(36px,4.1vw,60px);gap:10px 14px;padding-block:36px 24px}
+.bench a{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-width:0;min-height:0;transition:opacity .2s}
+.bench img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 5px rgba(30,42,50,.34))}
+.bench span{position:absolute;left:50%;bottom:-4px;translate:-50% 0;white-space:nowrap;background:#15171a;color:#fff;font-size:14px;line-height:1;padding:8px 10px;opacity:0;pointer-events:none;z-index:2}
+.bench a:is(:hover,:focus-visible) span,.bench a.hit span{opacity:1}.bench a.dim{opacity:.13}
+#A .note{display:flex;gap:28px;align-items:center;justify-content:space-between;padding-block:22px 40px;font-size:20px}#A .btn{background:#c8141f;color:#fff}#A .btn:hover{background:#a10f18}
+#A .mach{background:#fff;padding-block:112px}#A .mach .w{display:grid;grid-template-columns:1fr 1.35fr;gap:64px;align-items:center}
+#A .mach h2{font-size:clamp(34px,4vw,60px);line-height:1;font-weight:600;letter-spacing:-.035em;margin-bottom:30px}#A .mach button{display:flex;gap:16px;justify-content:space-between;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:11px 0;font-size:clamp(19px,1.8vw,26px);font-weight:550;letter-spacing:-.02em;color:#6a7278;cursor:pointer}
+#A .mach button small{font-size:15px;font-weight:400;letter-spacing:0}#A .mach button small{white-space:nowrap}#A .mach button[aria-pressed=true]{color:#15171a}#A .mach button[aria-pressed=true] small{color:#c8141f}
+#A .mach figure{height:clamp(260px,42vw,600px);display:grid;place-items:center}#A .mach figure img{max-height:100%}
+#A .svc{background:#15171a;color:#fff;padding-block:96px}#A .svc .w{display:grid;grid-template-columns:1fr 1.35fr;gap:64px}#A .svc h2{font-size:clamp(34px,4vw,60px);line-height:1;font-weight:600;letter-spacing:-.035em}#A .svc .tel{display:block;margin-top:34px;font-size:clamp(30px,3.2vw,46px);font-weight:600;letter-spacing:-.03em;text-decoration:none}#A .svc li{display:grid;grid-template-columns:1fr 1.5fr;gap:32px;padding:20px 0;border-top:1px solid #42474c}#A .svc li b{font-weight:600;font-size:20px;line-height:1.3}#A .svc li p{color:#c5cace}
+/* ---------- B: the yellow room ---------- */
+#B{--y:#f7b900}#B header{background:var(--y)}#B .btn{background:#15171a;color:#fff}#B header img{mix-blend-mode:multiply}
+#B .hero{background:var(--y);position:relative}#B .hero .w{display:grid;grid-template-columns:repeat(12,1fr);min-height:min(760px,calc(100vh - 150px))}
+#B .hero .txt{grid-area:1/1/2/7;align-self:center;padding-block:40px 110px;position:relative}
+#B h1{font-size:clamp(42px,5.5vw,84px);font-weight:750;font-stretch:112%;line-height:.98;letter-spacing:-.04em}
+#B .hero p{font-size:21px;margin:26px 0 32px;max-width:25em}
+#B .hero .m{grid-area:1/6/2/13;align-self:end;margin:0 calc(var(--g)*-1.2) -90px 0;position:relative}
+#B .hero .m .sh{position:absolute;inset:0;width:100%;mix-blend-mode:multiply}#B .hero .m .cu{position:relative;width:100%}
+#B .act{display:flex;flex-wrap:wrap;gap:26px;align-items:center}#B .act a:last-child{font-weight:650;font-size:20px}
+#B .floor{padding-block:190px 100px}#B h2{font-size:clamp(34px,4.4vw,66px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1}
+#B .floor .hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}#B .floor .hd p{max-width:24em}
+#B .line{display:flex;align-items:flex-end;gap:56px;overflow-x:auto;padding-inline:max(var(--g),calc((100vw - 1360px)/2));scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#15171a #e4e6e8}
+#B .line a{flex:none;text-decoration:none;scroll-snap-align:center}#B .line .i{display:flex;align-items:flex-end;height:330px;border-bottom:4px solid #15171a;margin-inline:-28px;padding-inline:28px}#B .line b{display:block;margin-top:18px;font-size:20px;font-weight:650}#B .line small{display:block;font-size:15px;color:#555c62;padding-bottom:26px}
+#B .pair{display:grid;grid-template-columns:7fr 5fr}#B .pair>a{position:relative;min-height:560px;display:flex;text-decoration:none;overflow:hidden}
+#B .pair .pt{background:#e3e7e9}#B .pair .pt img.p{position:absolute;filter:drop-shadow(0 10px 7px rgba(30,40,46,.3))}
+.mu{mix-blend-mode:multiply;filter:none!important}#B .pair h3{font-size:clamp(28px,3vw,44px);font-weight:750;font-stretch:112%;letter-spacing:-.03em;line-height:1.05}#B .pair .cap{position:relative;align-self:end;padding:36px var(--g);max-width:24em}
+#B .pair .co img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#B .pair .co .cap{background:#fff;padding:24px 28px;margin:0}
+#B .svc{background:#15171a;color:#fff;padding-block:110px}#B .svc .w{display:grid;grid-template-columns:7fr 5fr;gap:72px}#B .svc li{font-size:clamp(23px,2.5vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.2;padding-block:13px}#B .svc .c{align-self:end}#B .svc .c a{display:block;color:var(--y);font-size:clamp(32px,3.5vw,50px);font-weight:750;letter-spacing:-.035em;text-decoration:none;margin:12px 0}
+/* ---------- C: brand red ---------- */
+#C{--r:#c8141f}#C header{background:#000;color:#fff}#C .btn{background:#000;color:#fff}
+#C .hero{background:var(--r);color:#fff;padding-top:clamp(36px,4vw,60px);position:relative}
+#C h1{font-size:clamp(62px,13.1vw,214px);font-stretch:66%;font-weight:800;line-height:.82;letter-spacing:-.025em;text-wrap:initial}
+#C h1{position:relative;pointer-events:none}#C .hero .row{display:grid;grid-template-columns:4.6fr 7.4fr;gap:40px;align-items:end;margin-top:-3.4vw}#C .hero .txt{padding-bottom:64px}#C .hero p{font-size:20px;margin-bottom:26px}#C .hero .row img{width:100%;margin-bottom:-84px;position:relative;filter:drop-shadow(0 22px 14px rgba(60,0,4,.45))}
+#C .act{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}#C .act a:last-child{font-weight:650}
+#C h2,#C .t h3{font-stretch:68%;font-weight:800;letter-spacing:-.015em;line-height:.9}
+#C .intro{padding-block:176px 84px}#C .intro .w{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:end}#C .intro h2{font-size:clamp(46px,6.2vw,96px)}#C .intro p{font-size:20px}
+#C .t{display:grid;grid-template-columns:3fr 2fr;grid-auto-rows:clamp(300px,36vw,540px);gap:6px}#C .t a{position:relative;overflow:hidden;text-decoration:none;color:#fff;background:#23272b}#C .t img{width:100%;height:100%;object-fit:cover}
+#C .t .lab{position:absolute;left:0;bottom:0;background:#000;padding:20px 26px 22px var(--g);max-width:92%}#C .t h3{font-size:clamp(34px,4.2vw,64px)}#C .t p{margin-top:8px;font-size:16px}
+#C .t a:hover .lab{background:var(--r)}#C .t a:nth-child(3){grid-area:2/2}#C .t a:nth-child(4){grid-area:2/1}
+#C .t .on-w{background:#dfe3e5}#C .t .on-w img{object-fit:contain;padding:4% 4% 12%}
+#C .down{background:#000;color:#fff;padding-block:104px;margin-top:6px}#C .down h2{font-size:clamp(34px,4.6vw,70px)}#C .down .tel{display:block;font-stretch:66%;font-weight:800;font-size:clamp(58px,14.4vw,236px);line-height:.92;letter-spacing:-.025em;white-space:nowrap;text-decoration:none;color:#fff}#C .down .tel:hover{color:#ff4a52}#C .down ul{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:56px}#C .down li{border-top:4px solid var(--r);padding-top:14px;font-weight:600;line-height:1.3}#C .down p{margin-top:14px;color:#c5cace}
+@media(max-width:860px){header .w{height:72px}header img{height:42px}header a:not(.k){display:none}
+#A .top,#A .mach .w,#A .svc .w,#B .svc .w,#C .intro .w{grid-template-columns:1fr;gap:32px}#A .top{padding-block:36px 8px}.bench{grid-template-columns:repeat(3,1fr);grid-auto-rows:112px;gap:18px}.bench a{grid-area:auto!important}#A .note{flex-direction:column;align-items:start}#A .svc li{grid-template-columns:1fr;gap:6px}#A .mach,#A .svc,#B .svc{padding-block:64px}#A .mach figure{order:-1}
+#B .hero .w{display:block;min-height:0}#B .hero .txt{padding-block:28px 26px}#B .hero .m{margin:0 -8px -60px}#B .floor{padding-block:112px 56px}#B .floor .hd{display:block;margin-bottom:28px}#B .floor .hd p{margin-top:14px}#B .line .i{height:220px}#B .line .i img{max-height:190px;width:auto}#B .pair{grid-template-columns:1fr}#B .pair>a{min-height:430px}
+#C h1{font-size:19.5vw}#C h1 br{display:none}#C .hero .row{grid-template-columns:1fr;gap:8px;margin-top:22px}#C .hero .txt{padding:0}#C .hero .row img{margin-bottom:-46px}#C .intro{padding-block:104px 48px}#C .t{display:block}#C .t a{display:block;height:300px;margin-bottom:6px}#C .down{padding-block:64px}#C .down ul{grid-template-columns:1fr;gap:18px;margin-top:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="app"></main>
+<div class="sw" role="group" aria-label="Choose a direction"><button data-d="A">A. Parts bench</button><button data-d="B">B. Yellow room</button><button data-d="C">C. Brand red</button></div>
+<script>
+const I=IMAGES, O=id=>I['o-'+id], L=LOGOS;
+const tel='<a class="tel" href="tel:+919741101035">+91 97411 01035</a>', hrs='Mon – Sat, 9:00 AM – 7:00 PM';
+const head=(l)=>`<header><div class="w"><img src="${L[l]}" alt="Universal Graphic Services"><a href="#">Products</a><a href="#">Services</a><a href="#">About</a><a href="#">Contact</a><a class="k" href="tel:+919741101035">+91 97411 01035</a></div></header>`;
+const S=[["Installation and commissioning","New and pre-owned equipment set up, connected to your workflow and checked before handover."],["Maintenance and annual contracts","Scheduled servicing, as one-off visits or an annual contract."],["Troubleshooting and repair","Imaging, mechanical and software faults diagnosed on site."],["Upgrades and modernisation","Software, components and workflow brought up to date."],["Spares and consumables supply","The right part for your machine, checked for compatibility before you order."]];
+const M=[["cron-ctp-h-series","CRON CTP H Series","Brand new",470],["screen-ctp","SCREEN CTP","Pre-owned",450],["ecrm-ctp","ECRM CTP","Pre-owned",270],["agfa-advantage-n","Agfa Advantage N","Pre-owned",420],["glunz-jensen-offset-processor","Glunz & Jensen Offset Processor","Plate processor",520],["cron-ctp","CRON CTP","Brand new",450],["fujifilm-ctp","FUJIFILM CTP","Pre-owned",239]];
+/* id, name, column, row, column span, row span, keep photo background */
+const P=[["iwaki-kbr-3xau3m-bellows-pump","IWAKI KBR-3XAU3M Bellows Pump",1,1,6,6,1],["processor-spare-05","Unnamed gear, photo 6",7,1,3,3],["processor-spare-10","Unnamed part, photo 11",7,4,4,3],["ctp-plate-processor-brush","CTP Plate Processor Brush",10,1,7,3],["pump-5520084085","Pump 5520084085",11,4,6,4],["processor-spare-07","Unnamed part, photo 8",17,1,5,4,1],["150-micron-filter","150 Micron Filter",22,1,3,6],["vacuum-pump","Vacuum Pump",1,7,5,4],["processor-spare-13","Unnamed gear and worm, photo 1",6,7,4,4],["can-ld-components-1","CAN LD Components",10,8,5,4],["processor-spare-02","Unnamed part, photo 3",17,5,2,4],["ceramic-heater-tile","Ceramic Heater Tile",19,5,2,4],["snap-clips","Snap Clips",15,8,3,4],["processor-spare-04","Unnamed clip, photo 5",18,9,3,3],["processor-spare-09","Unnamed part, photo 10",21,7,4,2,1],["processor-spare-01","Unnamed part, photo 2",21,9,2,3],["processor-spare-11","Unnamed gear, photo 12",23,9,2,3]];
+const A=`${head('w')}<section class="w top"><h1>Know it when you see it?</h1><div><p>These are real parts we supply for CTP machines and plate processors. Point at yours, or type what’s printed on it.</p><label for="q">Name, model or part number</label><input id="q" autocomplete="off"></div></section>
+<section class="w bench" aria-label="Spare parts">${P.map(p=>`<a href="#" data-n="${p[1]}" style="grid-area:${p[3]}/${p[2]}/span ${p[5]}/span ${p[4]}"><img class="${p[6]?'mu':''}" src="${p[6]?O(p[0]):I[p[0]]}" alt="${p[1]}"><span>${p[1]}</span></a>`).join('')}</section>
+<div class="w note"><p id="msg">Not here? Send a photo, the machine model and any number on the part.</p><a class="btn" href="#">Ask about a part</a></div>
+<section class="mach"><div class="w"><div><h2>Machines, new and pre-owned</h2>${M.map((m,i)=>`<button data-m="${i}" aria-pressed="${!i}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div><figure><img id="mi" src="${O(M[0][0])}" alt="${M[0][1]}"></figure></div></section>
+<section class="svc"><div class="w"><div><h2>Machine down? Talk to an engineer.</h2>${tel}<p>${hrs}</p></div><ul>${S.map(s=>`<li><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ul></div></section>`;
+const B=`${head('w')}<section class="hero"><div class="w"><div class="txt"><h1>Prepress equipment. Engineering support.</h1><p>CTP machines, spares and consumables for printers. We install, service and upgrade the systems you run.</p><div class="act"><a class="btn" href="#">See the machines</a><a href="tel:+919741101035">+91 97411 01035</a></div></div><div class="m"><img class="sh" src="${I['cron-shadow']}" alt=""><img class="cu" src="${I['cron-hero']}" alt="CRON CTP H Series"></div></div></section>
+<section class="floor"><div class="w hd"><h2>On the floor</h2><p>New and pre-owned CTP machines, and plate processors.</p></div><div class="line" tabindex="0" aria-label="Machines, scroll sideways">${M.slice(1).concat([M[0]]).map(m=>`<a href="#"><div class="i"><img src="${O(m[0])}" width="${m[3]}" alt=""></div><b>${m[1]}</b><small>${m[2]}</small></a>`).join('')}</div></section>
+<section class="pair"><a class="pt" href="#"><img class="p mu" style="width:46%;right:5%;top:7%" src="${O('iwaki-kbr-3xau3m-bellows-pump')}" alt=""><img class="p" style="width:36%;left:6%;top:9%" src="${I['ctp-plate-processor-brush']}" alt=""><img class="p" style="width:17%;left:27%;top:36%" src="${I['processor-spare-05']}" alt=""><div class="cap"><h3>Spare parts</h3><p>Don’t know the name? Send us a photo and the number printed on it.</p></div></a><a class="co" href="#"><img src="${I.blanket}" alt=""><div class="cap"><h3>Offset blankets</h3></div></a></section>
+<section class="svc"><div class="w"><ul>${S.map(s=>`<li>${s[0]}</li>`).join('')}</ul><div class="c"><p>Machine down? Talk to an engineer.</p>${tel}<p>${hrs}</p></div></div></section>`;
+const C=`${head('k')}<section class="hero"><div class="w"><h1>Machines, parts <br>and the people <br>who fix them.</h1><div class="row"><div class="txt"><p>CTP and prepress equipment for printers, with engineers who install, service and upgrade it.</p><div class="act"><a class="btn" href="#">Browse equipment</a><a href="#">Find a part</a></div></div><img src="${I['glunz-hero']}" alt="Glunz &amp; Jensen offset plate processor"></div></div></section>
+<section class="intro"><div class="w"><h2>Everything between the file and the plate.</h2><p>Universal Graphic Services is a Bangalore-based technical partner to the prepress industry, with nearly two decades of experience in imaging technology.</p></div></section>
+<section class="t"><a href="#"><img src="${I.gears}" alt=""><div class="lab"><h3>Spare parts</h3><p>Pumps, heaters, brushes, filters and drive parts</p></div></a><a class="on-w" href="#"><img src="${I['ecrm-ctp']}" alt=""><div class="lab"><h3>Machines</h3><p>New and pre-owned CTP, and processors</p></div></a><a href="#"><img src="${I.blanket}" alt=""><div class="lab"><h3>Consumables</h3><p>Offset blankets</p></div></a><a href="#"><img src="${I.hd}" alt=""><div class="lab"><h3>Services</h3><p>Installation, maintenance, repair and upgrades</p></div></a></section>
+<section class="down"><div class="w"><h2>Machine down? Talk to an engineer.</h2>${tel}<p>${hrs}</p><ul>${S.map(s=>`<li>${s[0]}</li>`).join('')}</ul></div></section>`;
+app.innerHTML=`<div class="dir" id="A">${A}</div><div class="dir" id="B">${B}</div><div class="dir" id="C">${C}</div>`;
+const show=d=>{document.querySelectorAll('.dir').forEach(e=>e.classList.toggle('on',e.id===d));document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));scrollTo(0,0)};
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>show(b.dataset.d));show('A');
+document.querySelectorAll('#app a[href="#"]').forEach(a=>a.onclick=e=>e.preventDefault());
+document.querySelectorAll('[data-m]').forEach(b=>{const f=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));mi.src=O(M[b.dataset.m][0]);mi.alt=M[b.dataset.m][1]};b.onclick=f;b.onmouseenter=f});
+const n=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');q.oninput=()=>{let c=0;document.querySelectorAll('.bench a').forEach(a=>{const h=q.value.trim()&&n(a.dataset.n).includes(n(q.value));a.classList.toggle('hit',!!h);a.classList.toggle('dim',!!q.value.trim()&&!h);c+=!!h});msg.textContent=!q.value.trim()?'Not here? Send a photo, the machine model and any number on the part.':c?`${c} ${c===1?'part matches':'parts match'}.`:'No match. Send us a photo and we’ll help identify it.'};
+</script></body></html>

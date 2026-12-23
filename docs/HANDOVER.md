@@ -2,7 +2,7 @@
 
 **Updated:** 23 December 2026
 **Branch:** `redesign/v5`, from `redesign/premium-v4`. Local commits only: not pushed, merged or deployed.
-**Status:** Phases 1 and 2 done. Waiting at Checkpoint 1 for design approval.
+**Status:** The first v5 visual design was REJECTED by Stalin on 23 December as generic. The code, data, tests and enquiry flow stand; the look does not. Three new homepage directions (A parts bench, B yellow room, C brand red) are with him to choose from. Sources are in `design-directions/`.
 
 ## Done
 - Baseline confirmed: V4 installs, typechecks and builds with 0 lint errors and 5 warnings.
