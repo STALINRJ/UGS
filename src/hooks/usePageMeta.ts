@@ -11,7 +11,11 @@ function setMeta(attribute: "name" | "property", key: string, content: string) {
   element.content = content;
 }
 
+/** The build reads this after drawing a page, to write the page's head. */
+export const builtMeta = { title: "", description: "", index: true };
+
 export function usePageMeta(title: string, description: string, index = true) {
+  if (typeof window === "undefined") Object.assign(builtMeta, { title: `${title} | Universal Graphic Services`, description, index });
   useEffect(() => {
     const fullTitle = `${title} | Universal Graphic Services`;
     const url = SITE_URL + window.location.pathname;

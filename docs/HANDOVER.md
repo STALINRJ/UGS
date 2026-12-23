@@ -1,8 +1,8 @@
 # Handover
 
 **Updated:** 23 December 2026
-**Branch:** `redesign/v5`. The Stitch-exact version (`3356f93`) is on GitHub. The enhanced version after it is local until Stalin approves the push. `main` is untouched. Nothing is deployed.
-**Status:** Enhanced design finished and waiting for Stalin's review.
+**Branch:** `redesign/v5`, on GitHub. `main` is untouched.
+**Status:** Design approved by Stalin and his father. Being tested on a Netlify test link. The domain is not connected.
 
 ## What this site is for
 UGS does not sell online. Work comes through contacts and phone calls: annual service, repair, spares, and buying and selling machines. People look UGS up, see that it is a real and capable company, then call. So the phone number is the main action everywhere, and there is no price, cart or quotation wording.
@@ -23,12 +23,22 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 - `npm run build:standalone` makes one HTML file of the site for review. It is not for launch.
 - Not tested: real phones, Safari, Firefox, screen readers, real email apps.
 
-## Blockers
-- Owner answers: `OWNER-CONFIRM.md`
-- Real photos of the team, workshop and visits, and larger part photos.
+## Hosting and form
+- Netlify builds the site with `npm run build` (`netlify.toml`). Each production deploy uses 15 of the free plan's 300 monthly credits, so group changes.
+- Every page is written as ready HTML (`scripts/prerender.mjs`) with its own title, description and share picture. Old and wrong links get a real 404 page.
+- **Launch switch:** the site asks Google not to list it until `UGS_LIVE` is `true` in Netlify. Then redeploy.
+- The enquiry form goes to Netlify Forms, with a hidden trap field and spam filtering. "Enquiry received" shows only after Netlify accepts it. If sending fails, the visitor keeps their text and is offered the phone and their own email.
+- `public/__forms.html` lists the form's fields for Netlify. Keep it in step with `src/utils/sendEnquiry.ts`.
+- Emails to info@universalgraphicservices.com need a notification set up in Netlify, confirmed once from that inbox. Until then enquiries wait in Netlify > Forms.
 
-## Next: backend and optimisation
-1. Prerender every page, so Google and shared links get the right title, text and picture.
-2. Choose a form service with spam protection. Until then the form opens an email draft and says so.
-3. Share images, domain, hosting, rollback plan.
-4. Remove unused files in `src/assets`.
+## Launch steps
+1. Set and confirm the email notification. Send a test enquiry.
+2. Stalin and his father test on their phones.
+3. After Stalin's explicit yes: add the domain in Netlify, then change only the website records (A for `@`, CNAME for `www`) in GoDaddy. Keep the nameservers and every MX and TXT record, or email stops.
+4. Set `UGS_LIVE` to `true`, redeploy, check, then submit the sitemap in Google Search Console.
+5. To go back: restore the old website records in GoDaddy (note them down first).
+
+## Open points
+- `OWNER-CONFIRM.md`: the owner approved the site in general. The two Agfa names still do not match the labels in their photos.
+- Real photos of the team, workshop and visits, and larger part photos.
+- Unused files in `src/assets` can be removed.

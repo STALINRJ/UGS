@@ -3,12 +3,17 @@ import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from
 
 /** The one-file preview has no server, so it keeps its address after a # instead. */
 const standalone = import.meta.env.MODE === "standalone";
-let standaloneUrl = window.location.hash.startsWith("#/") ? window.location.hash.slice(1) : "/";
+/** False while the build is writing the pages to HTML files. */
+const inBrowser = typeof window !== "undefined";
+let standaloneUrl = inBrowser && window.location.hash.startsWith("#/") ? window.location.hash.slice(1) : "/";
+let buildPath = "/";
+/** Used by the build only: picks the page to write. */
+export const setBuildPath = (path: string) => { buildPath = path; };
 
 const NAVIGATE = "ugs:navigate";
 let lastAction: "push" | "pop" = "pop";
 
-window.addEventListener("popstate", () => {
+if (inBrowser) window.addEventListener("popstate", () => {
   lastAction = "pop";
   if (window.location.hash.startsWith("#/")) standaloneUrl = window.location.hash.slice(1);
   else if (!window.location.hash) standaloneUrl = "/";
@@ -25,10 +30,13 @@ function subscribe(callback: () => void) {
 
 const snapshot = () => standalone ? standaloneUrl : window.location.pathname + window.location.search;
 
+/** What the ready-made HTML was written with: the page, without any filters in the address. */
+const builtSnapshot = () => !inBrowser ? buildPath : standalone ? standaloneUrl : window.location.pathname;
+
 export const wasPushed = () => lastAction === "push";
 
 export function useRoute() {
-  const url = useSyncExternalStore(subscribe, snapshot);
+  const url = useSyncExternalStore(subscribe, snapshot, builtSnapshot);
   const [pathname, search = ""] = url.split("?");
   return { path: pathname.replace(/\/+$/, "") || "/", params: new URLSearchParams(search) };
 }

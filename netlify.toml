@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# UGS_LIVE is set to "true" in Netlify at launch. Until then the site asks Google not to list it.

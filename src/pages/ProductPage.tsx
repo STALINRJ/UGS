@@ -19,7 +19,7 @@ export default function ProductPage({ product }: { product: Product }) {
   const near = products.filter((item) => item.cat !== product.cat && (!isMachine || item.cat === "CTP"));
   const related = [...same, ...near].slice(0, isMachine ? 3 : 6);
   const name = product.unidentified ? `${product.title}, photo ${photo + 1}` : product.title;
-  usePageMeta(product.title, `${product.title}, ${categoryLabels[product.cat].toLowerCase()}. Ask Universal Graphic Services about availability and compatibility.`);
+  usePageMeta(product.title, `${product.title} (${categoryLabels[product.cat]}). Ask Universal Graphic Services about availability and compatibility.`);
 
   return (
     <>

@@ -1,14 +1,14 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { EnquiryProvider } from "./enquiry.tsx";
 import { findProduct, productPath, slugify } from "./data/catalogue.ts";
 import "./index.css";
 
-/** Keeps links from the old single-page site working. */
+/** Keeps links from the old single-page site working. Returns true when it moves to another page. */
 function redirectLegacyHash() {
   const { hash, pathname } = window.location;
-  if (import.meta.env.MODE === "standalone" || pathname !== "/" || !hash) return;
+  if (import.meta.env.MODE === "standalone" || pathname !== "/" || !hash) return false;
   if (hash.startsWith("#product/")) {
     let target = "/products";
     try {
@@ -17,18 +17,26 @@ function redirectLegacyHash() {
     } catch {
       // A malformed link falls back to the catalogue.
     }
-    history.replaceState(null, "", target);
+    window.location.replace(target);
+    return true;
   } else if (["#products", "#services", "#about", "#contact"].includes(hash)) {
-    history.replaceState(null, "", `/${hash.slice(1)}`);
+    window.location.replace(`/${hash.slice(1)}`);
+    return true;
   }
+  return false;
 }
 
-redirectLegacyHash();
-
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")!;
+const site = (
   <StrictMode>
     <EnquiryProvider>
       <App />
     </EnquiryProvider>
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (!redirectLegacyHash()) {
+  // Built pages already hold their HTML, so React takes it over. The dev server and the one-file preview start empty.
+  if (root.hasChildNodes()) hydrateRoot(root, site);
+  else createRoot(root).render(site);
+}

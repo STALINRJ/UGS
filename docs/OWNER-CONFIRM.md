@@ -1,5 +1,7 @@
 # Questions for the owner
 
+**23 December 2026:** Stalin showed his father the enhanced site and he was fine with it. The info@ address works. The individual points below were not answered one by one.
+
 Nothing here is marked on the website. Facts under "On the site now" need a yes before launch.
 
 ## On the site now

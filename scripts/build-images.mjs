@@ -6,6 +6,7 @@ import sharp from "sharp";
 
 const WIDTHS = [480, 960, 1600];
 const out = "public/catalogue";
+const mainPhotos = new Set([...(await readFile("src/data/products.ts", "utf8")).matchAll(/images: \["([^"]+)"/g)].map((match) => match[1]));
 const map = JSON.parse(await readFile("scripts/image-map.json", "utf8"));
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
@@ -56,6 +57,12 @@ for (const { id, src, trim, inset = 0, clearBackground = 0 } of map) {
   manifest[id] = { width: info.width, height: info.height, widths };
 }
 await writeFile("src/data/images.json", JSON.stringify(manifest, null, 2) + "\n");
+/* Pictures shown when someone shares a product link. share/ugs.jpg is made by hand from the hero. */
+await mkdir("public/share", { recursive: true });
+for (const { id } of map.filter(({ id }) => mainPhotos.has(id))) {
+  await sharp(`${out}/${id}-${manifest[id].widths.at(-1)}.webp`).resize({ width: 1040, height: 510, fit: "contain", background: "#fff" })
+    .extend({ top: 60, bottom: 60, left: 80, right: 80, background: "#fff" }).flatten({ background: "#fff" }).jpeg({ quality: 82 }).toFile(`public/share/${id}.jpg`);
+}
 /* Background pictures from the Stitch design. The phone version is a crop around the machine. */
 await sharp("originals/stitch/hero.png").webp({ quality: 90 }).toFile("src/assets/hero.webp");
 await sharp("originals/stitch/hero.png").extract({ left: 655, top: 40, width: 620, height: 640 })

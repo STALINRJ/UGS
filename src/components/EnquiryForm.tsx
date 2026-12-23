@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { sendEnquiry } from "../utils/sendEnquiry";
 import { useEnquiry, type EnquiryForm as Form } from "../enquiry";
 import { Link } from "../router";
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
@@ -25,17 +26,29 @@ function validate(form: Form) {
   return errors;
 }
 
+/** The way out if sending fails: the same enquiry as a draft in the visitor's own email app. */
+function mailDraft(form: Form) {
+  const subject = [form.category, form.linkedProduct, form.name.trim()].filter(Boolean).join(" - ");
+  const body = [
+    `Name: ${form.name}`, `Phone or email: ${form.contact}`, `Company: ${form.company}`,
+    `Listing: ${form.linkedProduct}`, `Machine or part: ${form.reference}`, "", form.message,
+  ].join("\r\n");
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export default function EnquiryForm() {
-  const { form, update } = useEnquiry();
+  const { form, reset, update } = useEnquiry();
   const [errors, setErrors] = useState<Errors>({});
-  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [photo, setPhoto] = useState<File | null>(null);
+  const trap = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const focusField = (key: Key) => formRef.current?.querySelector<HTMLElement>(`[name="${key}"]`)?.focus();
 
   const change = (key: Key, value: string) => {
     update({ [key]: value });
     setErrors((current) => ({ ...current, [key]: undefined }));
-    setOpened(false);
+    if (status === "failed") setStatus("idle");
   };
   const props = (key: Key) => ({
     id: `enquiry-${key}`,
@@ -61,25 +74,34 @@ export default function EnquiryForm() {
     </div>
   );
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (status === "sending") return;
     const found = validate(form);
     setErrors(found);
     const first = (["name", "contact", "category", "message"] as Key[]).find((key) => found[key]);
     if (first) return focusField(first);
-    const subject = [form.category, form.linkedProduct, form.name.trim()].filter(Boolean).join(" - ");
-    const body = [
-      `Name: ${form.name}`,
-      `Phone or email: ${form.contact}`,
-      `Company: ${form.company}`,
-      `Listing: ${form.linkedProduct}`,
-      `Product or part: ${form.reference}`,
-      "",
-      form.message,
-    ].join("\r\n");
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
+    setStatus("sending");
+    try {
+      await sendEnquiry(form, photo, trap.current?.value ?? "");
+      reset();
+      setPhoto(null);
+      setStatus("sent");
+    } catch {
+      setStatus("failed");
+    }
   };
+
+  if (status === "sent") {
+    return (
+      <div className="sent" ref={(element) => element?.focus()} tabIndex={-1} role="status">
+        <Check size={28} aria-hidden="true" />
+        <h3>Enquiry received</h3>
+        <p>Thank you. We’ll contact you on the phone number or email you gave. If it’s urgent, call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.</p>
+        <button type="button" className="link" onClick={() => setStatus("idle")}>Send another enquiry</button>
+      </div>
+    );
+  }
 
   return (
     <form className="enquiry" ref={formRef} onSubmit={submit} noValidate>
@@ -119,15 +141,23 @@ export default function EnquiryForm() {
         />
         {error("message")}
       </div>
+      <div className="wide">
+        <label htmlFor="enquiry-photo">Photo of the part or machine (optional)</label>
+        <input id="enquiry-photo" name="photo" type="file" accept="image/*" onChange={(event) => setPhoto(event.target.files?.[0] ?? null)} />
+      </div>
+      {/* People never see this field. Spam programs fill it in, and Netlify then drops the message. */}
+      <p hidden><input ref={trap} name="bot-field" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" /></p>
       <div className="wide submit-row">
-        <p>Opens an email draft. You press send. <Link href="/privacy">Privacy notice</Link></p>
-        <button type="submit" className="button">Draft email <ArrowRight size={18} aria-hidden="true" /></button>
+        <p>We use this only to reply to you. <Link href="/privacy">Privacy notice</Link></p>
+        <button type="submit" className="button" aria-disabled={status === "sending"}>
+          {status === "sending" ? "Sending…" : <>Send enquiry <ArrowRight size={18} aria-hidden="true" /></>}
+        </button>
       </div>
       <div className="wide" role="status">
-        {opened && (
+        {status === "failed" && (
           <p className="notice">
-            Your email app should now show a draft. It has not been sent yet. If nothing opened, email{" "}
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>. What you typed is still here.
+            Your enquiry was not sent. What you typed is still here, so please try again. You can also call{" "}
+            <a href={PHONE_HREF}>{PHONE_DISPLAY}</a> or <a href={mailDraft(form)}>send it from your own email</a>.
           </p>
         )}
       </div>
