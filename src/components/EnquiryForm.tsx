@@ -7,15 +7,15 @@ import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
 const topics = [
   "General Enquiry", "Product Enquiry", "Machine Sales", "Spare Parts", "Machine Service",
   "Annual Maintenance Contract (AMC)", "Machine Installation", "Technical Support", "Consumables",
-  "Request a Quotation", "Other",
+  "Other",
 ];
 type Key = keyof Form;
 type Errors = Partial<Record<Key, string>>;
 
-function validate(form: Form, needsTopic: boolean) {
+function validate(form: Form) {
   const errors: Errors = {};
   const contact = form.contact.trim();
-  if (needsTopic && !form.category) errors.category = "Choose a category";
+  if (!form.category) errors.category = "Choose a category";
   if (!form.name.trim()) errors.name = "Enter your name";
   if (!contact) errors.contact = "Enter a phone number or an email address";
   else if (contact.includes("@") ? !/^\S+@\S+\.\S+$/.test(contact) : contact.replace(/\D/g, "").length < 7) {
@@ -25,15 +25,12 @@ function validate(form: Form, needsTopic: boolean) {
   return errors;
 }
 
-/** `short` leaves out the part number field, as on the Stitch homepage.
-    Pass `product` on a product page. The form then leaves out the fields it already knows. */
-export default function EnquiryForm({ product, short = false }: { product?: string; short?: boolean }) {
+export default function EnquiryForm() {
   const { form, update } = useEnquiry();
   const [errors, setErrors] = useState<Errors>({});
   const [opened, setOpened] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const focusField = (key: Key) => formRef.current?.querySelector<HTMLElement>(`[name="${key}"]`)?.focus();
-  const linked = product ?? form.linkedProduct;
 
   const change = (key: Key, value: string) => {
     update({ [key]: value });
@@ -66,17 +63,16 @@ export default function EnquiryForm({ product, short = false }: { product?: stri
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const found = validate(form, !product);
+    const found = validate(form);
     setErrors(found);
     const first = (["name", "contact", "category", "message"] as Key[]).find((key) => found[key]);
     if (first) return focusField(first);
-    const topic = product ? "Request a Quotation" : form.category;
-    const subject = [topic, linked, form.name.trim()].filter(Boolean).join(" - ");
+    const subject = [form.category, form.linkedProduct, form.name.trim()].filter(Boolean).join(" - ");
     const body = [
       `Name: ${form.name}`,
       `Phone or email: ${form.contact}`,
       `Company: ${form.company}`,
-      `Listing: ${linked}`,
+      `Listing: ${form.linkedProduct}`,
       `Product or part: ${form.reference}`,
       "",
       form.message,
@@ -86,8 +82,8 @@ export default function EnquiryForm({ product, short = false }: { product?: stri
   };
 
   return (
-    <form className="box enquiry" ref={formRef} onSubmit={submit} noValidate>
-      {!product && form.linkedProduct && (
+    <form className="enquiry" ref={formRef} onSubmit={submit} noValidate>
+      {form.linkedProduct && (
         <div className="linked-product wide">
           <span>Enquiring about <strong>{form.linkedProduct}</strong></span>
           <button
@@ -101,9 +97,8 @@ export default function EnquiryForm({ product, short = false }: { product?: stri
         </div>
       )}
       {input("name", "Your name", "Full name", "name")}
-      {!product && input("company", "Company / Press", "Printing press or organisation", "organization")}
+      {input("company", "Company / Press", "Printing press or organisation", "organization")}
       {input("contact", "Phone or Email", "+91 … or email address")}
-      {!product && (
         <div>
           <label htmlFor="enquiry-category">Category</label>
           <select {...props("category")} onChange={(event) => change("category", event.target.value)}>
@@ -112,8 +107,7 @@ export default function EnquiryForm({ product, short = false }: { product?: stri
           </select>
           {error("category")}
         </div>
-      )}
-      {!product && (!short || form.reference) && <div className="wide">{input("reference", "Product or part number (optional)", "Name, model or number printed on the part")}</div>}
+      <div className="wide">{input("reference", "Machine or part (optional)", "Name, model or number printed on the part")}</div>
       <div className="wide">
         <label htmlFor="enquiry-message">Message</label>
         <textarea

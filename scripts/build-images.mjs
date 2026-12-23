@@ -58,8 +58,8 @@ for (const { id, src, trim, inset = 0, clearBackground = 0 } of map) {
 await writeFile("src/data/images.json", JSON.stringify(manifest, null, 2) + "\n");
 /* Background pictures from the Stitch design. The phone version is a crop around the machine. */
 await sharp("originals/stitch/hero.png").webp({ quality: 90 }).toFile("src/assets/hero.webp");
-await sharp("originals/stitch/hero.png").extract({ left: 640, top: 170, width: 700, height: 560 })
-  .webp({ quality: 88 }).toFile("src/assets/hero-phone.webp");
+await sharp("originals/stitch/hero.png").extract({ left: 655, top: 40, width: 620, height: 640 })
+  .resize({ width: 1000 }).webp({ quality: 84 }).toFile("src/assets/hero-phone.webp");
 await sharp("originals/stitch/services.png").webp({ quality: 84 }).toFile("src/assets/service-photo.webp");
 /* Logos: cropped to the artwork and resized, never redrawn. */
 await sharp("originals/logos/white-without-tagline.png")

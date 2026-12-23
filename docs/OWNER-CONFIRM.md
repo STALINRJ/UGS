@@ -8,6 +8,10 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 - [ ] The two CRON machines are sold brand new. The other five CTP machines are pre-owned. All seven are available.
 - [ ] "Brands in our catalogue" on Home names CRON, Agfa, SCREEN, FUJIFILM, ECRM, Glunz & Jensen and IWAKI. Is this wording fine with your suppliers?
 - [ ] The five services, including on-site repair and annual maintenance contracts.
+- [ ] "We don't sell online" and "Buying and selling machines", including buying machines from customers.
+- [ ] Annual contracts: "We agree the machines and the visits with you, then look after them through the year. One-off servicing is fine too."
+- [ ] The plate line on Home lists laser parts (CAN LD Components) under the platesetter, and brushes, pumps and heaters under the processor. Is each in the right place?
+- [ ] "Save our number" gives people a contact card with the phone, email and address.
 - [ ] UGS owns, or may use, every product photo.
 
 - [ ] The hero and services pictures come from Stitch and do not show UGS machines. Are you happy with them, and are we allowed to use them commercially?

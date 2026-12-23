@@ -1,43 +1,43 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import heroPhone from "../assets/hero-phone.webp";
 import hero from "../assets/hero.webp";
 import servicePhoto from "../assets/service-photo.webp";
-import AboutContent from "../components/AboutContent";
-import ContactDetails from "../components/ContactDetails";
-import EnquiryForm from "../components/EnquiryForm";
-import { ProductCard } from "../components/ProductCard";
-import { ServiceCards } from "../components/ServiceGrid";
+import ContactPanel from "../components/ContactPanel";
+import PlateLine from "../components/PlateLine";
+import { MachineCard } from "../components/ProductCard";
+import { about, qcis } from "../data/about";
 import { findProduct, groupPath, groups } from "../data/catalogue";
 import { products } from "../data/products";
-import { useEnquiry } from "../enquiry";
+import { homeServices } from "../data/services";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Link } from "../router";
+import { PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
 
-const pillars = [
-  { label: "Imaging", title: "CTP Platesetters", text: "New CRON and pre-owned Agfa, ECRM, FUJIFILM & SCREEN systems.", href: groupPath("ctp") },
-  { label: "Processing", title: "Plate Processors", text: "Glunz & Jensen and other commercial offset plate processors.", href: groupPath("processors") },
-  { label: "Workflow", title: "RIP & Consumables", text: "Workflow RIP stations and pressroom offset blankets.", href: groupPath("consumables-and-software") },
-  { label: "Uptime", title: "Spare Parts", text: "Compatible pumps, filters, heaters, brushes and clips.", href: groupPath("spare-parts") },
+/** Starts from what the visitor needs, not from our departments. */
+const needs = [
+  { title: "My machine is down", text: "Call us with the model and the error message.", href: PHONE_HREF },
+  { title: "I need a spare part", text: "Find it by name or number, or send a photo.", href: groupPath("spare-parts") },
+  { title: "I want yearly service", text: "Scheduled visits on an annual contract.", href: "/services#annual" },
+  { title: "I’m buying or selling", text: "New CRON and pre-owned CTP machines.", href: groupPath("machines") },
 ];
-/** The six listings and short names from the Stitch design. */
 const featured = [
-  ["cron-ctp", "CRON CTP"], ["agfa-advantage-n-dl", "Agfa Advantage N DL"],
-  ["glunz-and-jensen-offset-processor", "Glunz & Jensen Processor"], ["rip-station", "RIP Station"],
-  ["offset-blanket", "Offset Blanket"], ["iwaki-kbr-3xau3m-bellows-pump", "IWAKI Bellows Pump"],
+  ["cron-ctp", "CRON CTP"], ["screen-ctp", "SCREEN CTP"], ["ecrm-ctp", "ECRM CTP"],
+  ["plate-processor", "Plate Processor"], ["iwaki-kbr-3xau3m-bellows-pump", "IWAKI Bellows Pump"], ["ctp-plate-processor-brush", "Processor Brush"],
 ].flatMap(([slug, name]) => {
   const product = findProduct(slug);
   return product ? [{ product, name }] : [];
 });
 
 export default function Home() {
-  const { start } = useEnquiry();
   const [tab, setTab] = useState("");
   const group = groups.find((item) => item.slug === tab);
-  const shown = group ? products.filter((product) => group.categories.includes(product.cat)).slice(0, 6).map((product) => ({ product, name: product.title })) : featured;
+  const shown = group
+    ? products.filter((product) => group.categories.includes(product.cat)).slice(0, 6).map((product) => ({ product, name: product.title }))
+    : featured;
   usePageMeta(
-    "Prepress and CTP equipment, spares and service, Bangalore",
-    "CTP machines, spares and consumables for printers. Universal Graphic Services installs, services and upgrades prepress systems from Bangalore.",
+    "Prepress and CTP service, spares and machines, Bengaluru",
+    "Universal Graphic Services installs, services and repairs CTP and prepress systems, and supplies machines and spare parts, from Bengaluru.",
   );
   return (
     <>
@@ -48,79 +48,90 @@ export default function Home() {
         </picture>
         <div className="wrap">
           <div className="hero-text">
-            <p className="chip glass"><i aria-hidden="true" />Prepress technology · Bengaluru</p>
+            <p className="chip"><i aria-hidden="true" />Prepress technology · Bengaluru</p>
             <h1 tabIndex={-1}>Precision for every stage of prepress.</h1>
-            <p className="lead">
-              Prepress equipment, compatible spare parts, consumables, and expert engineering support, built to maximize uptime and keep your plate line running smoothly.
-            </p>
-            <div className="actions">
-              <Link className="button" href="/products">Explore solutions <ArrowRight size={18} aria-hidden="true" /></Link>
-              <button type="button" className="button ghost" onClick={() => start("Technical Support")}>Talk to engineering</button>
+            <p className="lead">We service, repair and supply CTP machines, plate processors and spare parts for printers and publishers.</p>
+            <div className="actions" data-has-call>
+              <a className="button" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> Call {PHONE_DISPLAY}</a>
+              <Link className="button ghost" href="/services">What we do</Link>
             </div>
           </div>
-          <div className="pillars">
-            {pillars.map((pillar) => (
-              <Link key={pillar.title} href={pillar.href}>
-                <span className="mono coral">{pillar.label}</span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-                <strong>{pillar.title}</strong>
-                <span className="pillar-text">{pillar.text}</span>
-              </Link>
-            ))}
-          </div>
+          <ul className="needs">
+            {needs.map((need) => {
+              const content = (
+                <>
+                  <strong>{need.title}</strong>
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                  <span>{need.text}</span>
+                </>
+              );
+              return <li key={need.title}>{need.href.startsWith("tel:") ? <a href={need.href}>{content}</a> : <Link href={need.href}>{content}</Link>}</li>;
+            })}
+          </ul>
         </div>
       </section>
 
-      <section className="section"><div className="wrap"><AboutContent onHome /></div></section>
-
-      <section className="section cool">
+      <section className="section">
         <div className="wrap">
-          <div className="range-head">
-            <div>
-              <p className="chip white">Our products</p>
-              <h2>Explore our range</h2>
-            </div>
-            <div className="range-tools">
-              <div className="tabs" role="group" aria-label="Product categories">
-                <button type="button" aria-pressed={!tab} onClick={() => setTab("")}>All</button>
-                {groups.map((item) => (
-                  <button key={item.slug} type="button" aria-pressed={tab === item.slug} onClick={() => setTab(item.slug)}>{item.label}</button>
-                ))}
-              </div>
-              <Link className="button dark small-pill" href={tab ? groupPath(tab) : "/products"}>Full catalogue <ArrowRight size={18} aria-hidden="true" /></Link>
-            </div>
+          <div className="intro">
+            <h2>We look after the whole plate line.</h2>
+            <p className="lead">How a job file becomes a printed sheet, and what we handle at each step.</p>
           </div>
-          <div className="grid">{shown.map(({ product, name }) => <ProductCard key={product.title} product={product} name={name} />)}</div>
+          <PlateLine />
         </div>
       </section>
 
-      <section className="section dark">
-        <div className="wrap service-split home-services">
-          <img src={servicePhoto} width={1200} height={896} alt="" loading="lazy" />
+      <section className="section dark services-home">
+        <img src={servicePhoto} width={1200} height={896} alt="" loading="lazy" />
+        <div className="wrap">
           <div>
-            <div className="service-head">
-              <div>
-                <p className="chip glass coral">What we offer</p>
-                <h2>Complete service solutions.</h2>
-              </div>
-              <button type="button" className="button small-pill" onClick={() => start("Machine Service")}>Request a service <ArrowRight size={18} aria-hidden="true" /></button>
-            </div>
-            <ServiceCards />
+            <h2>Complete service solutions.</h2>
+            <ul className="service-list">
+              {homeServices.map((service) => (
+                <li key={service.id}>
+                  <h3><Link href={`/services#${service.id}`}>{service.title}</Link></h3>
+                  <ArrowRight size={18} aria-hidden="true" />
+                  <p>{service.short}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="section" id="enquire">
-        <div className="wrap contact-split">
-          <div>
-            <p className="chip white">Get in touch</p>
-            <h2>Let’s work together.</h2>
-            <p className="contact-text">Have a question or need a quote? Share your machine model, part number, or pressroom requirement. For a breakdown, calling us is the fastest way.</p>
-            <ContactDetails short />
+      <section className="section range">
+        <div className="wrap">
+          <div className="intro">
+            <h2>Machines and parts we handle.</h2>
+            <p className="lead">CRON, Agfa, SCREEN, FUJIFILM, ECRM, Glunz & Jensen and IWAKI are all in our catalogue.</p>
           </div>
-          <EnquiryForm short />
+          <div className="range-tools">
+            <div className="tabs" role="group" aria-label="Category">
+              <button type="button" aria-pressed={!tab} onClick={() => setTab("")}>All</button>
+              {groups.map((item) => (
+                <button key={item.slug} type="button" aria-pressed={tab === item.slug} onClick={() => setTab(item.slug)}>{item.label}</button>
+              ))}
+            </div>
+            <Link className="link" href={tab ? groupPath(tab) : "/products"}>See everything <ArrowRight size={18} aria-hidden="true" /></Link>
+          </div>
+          <div className="rail" key={tab}>{shown.map(({ product, name }) => <MachineCard key={product.title} product={product} name={name} />)}</div>
         </div>
       </section>
+
+      <section className="section cool about-home">
+        <div className="wrap">
+          <h2>{about.title}</h2>
+          <div>
+            <p className="statement">{about.intro[0]}</p>
+            <dl className="qcis-short">
+              {qcis.map((item) => <div key={item.title}><dt>{item.title}</dt><dd>{item.desc}</dd></div>)}
+            </dl>
+            <Link className="link" href="/about">More about UGS <ArrowRight size={18} aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <ContactPanel />
     </>
   );
 }

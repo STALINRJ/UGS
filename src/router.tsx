@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
 /** The one-file preview has no server, so it keeps its address after a # instead. */
@@ -32,7 +33,10 @@ export function useRoute() {
   return { path: pathname.replace(/\/+$/, "") || "/", params: new URLSearchParams(search) };
 }
 
+/** Changes the address at once, then draws the page. Where the browser has its own page
+    transition, the page is drawn inside it, so a product photo grows into its page. */
 export function navigate(to: string, { replace = false, toTop = false } = {}) {
+  const from = snapshot().split("?")[0];
   lastAction = "push";
   const [page, anchor] = to.split("#");
   if (standalone) {
@@ -45,10 +49,15 @@ export function navigate(to: string, { replace = false, toTop = false } = {}) {
     }
   } else if (replace) history.replaceState(null, "", to);
   else history.pushState(null, "", to);
-  window.dispatchEvent(new Event(NAVIGATE));
-  if (toTop) window.scrollTo(0, 0);
-  // Wait for the new page to be drawn before jumping to a section on it.
-  if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView());
+
+  const draw = () => {
+    flushSync(() => window.dispatchEvent(new Event(NAVIGATE)));
+    if (anchor) document.getElementById(anchor)?.scrollIntoView();
+    else if (toTop) window.scrollTo(0, 0);
+  };
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("startViewTransition" in document && !still && from !== page.split("?")[0]) document.startViewTransition(draw);
+  else draw();
 }
 
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };

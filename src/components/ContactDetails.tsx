@@ -1,13 +1,22 @@
-import { ADDRESS, EMAIL, HOURS, PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ADDRESS, EMAIL, HOURS, MAP_HREF, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "../utils/contact";
+import { SaveContact } from "./ContactActions";
 
-/** `short` is the three-line version from the Stitch homepage. */
-export default function ContactDetails({ short = false }: { short?: boolean }) {
+export default function ContactDetails() {
   return (
-    <dl className="box contact-details">
-      <div><dt className="mono">Call us</dt><dd><a className="tel" href={PHONE_HREF}>{PHONE_DISPLAY}</a></dd></div>
-      <div><dt className="mono">Email us</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
-      {!short && <div><dt className="mono">Visit us</dt><dd><address>{ADDRESS.map((line) => <span key={line}>{line}</span>)}</address></dd></div>}
-      <div><dt className="mono">{short ? "Working hours & base" : "Working hours"}</dt><dd className="hours">{HOURS}{short && " · Bengaluru, India"}</dd></div>
-    </dl>
+    <div className="details" data-has-call>
+      <a className="details-call" href={PHONE_HREF}>
+        <Phone size={22} aria-hidden="true" />
+        <span>Call us<strong>{PHONE_DISPLAY}</strong></span>
+      </a>
+      <p className="hours">{HOURS}</p>
+      {WHATSAPP_HREF && <a className="details-row" href={WHATSAPP_HREF}><MessageCircle size={20} aria-hidden="true" /><span>Message us on WhatsApp</span></a>}
+      <a className="details-row" href={`mailto:${EMAIL}`}><Mail size={20} aria-hidden="true" /><span>{EMAIL}</span></a>
+      <a className="details-row" href={MAP_HREF} target="_blank" rel="noreferrer">
+        <MapPin size={20} aria-hidden="true" />
+        <address>{ADDRESS.map((text) => <span key={text}>{text}</span>)}<u>Open in Maps</u></address>
+      </a>
+      <SaveContact className="button outline" />
+    </div>
   );
 }

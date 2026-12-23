@@ -1,28 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import logo from "../assets/logo-on-black.webp";
-import { useEnquiry } from "../enquiry";
 import { Link, useRoute } from "../router";
-import { PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
+import { HOURS, PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
+import { SaveContact } from "./ContactActions";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
-    { label: "Contact", href: "/contact" },
+  { label: "Machines & parts", href: "/products" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
   const { path } = useRoute();
-  const { start } = useEnquiry();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
-    const outside = document.querySelectorAll<HTMLElement>("main, .site-footer");
+    const outside = document.querySelectorAll<HTMLElement>("main, .site-footer, .action-bar");
     const desktop = window.matchMedia("(min-width: 1024px)");
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
@@ -35,7 +34,7 @@ export default function Header() {
     window.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onDesktop);
     return () => {
-      outside.forEach((element) => (element.inert = false));
+      outside.forEach((element) => (element.inert = element.classList.contains("is-hidden")));
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onDesktop);
@@ -50,19 +49,16 @@ export default function Header() {
         <Link className="brand" href="/" onClick={close}>
           <img src={logo} width={640} height={199} alt="Universal Graphic Services, home" />
         </Link>
-        <a className="round phone-only" href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}>
-          <Phone size={18} aria-hidden="true" />
-        </a>
         <button
           ref={toggle}
           type="button"
-          className="round red-round phone-only"
+          className="menu-button phone-only"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          {open ? "Close" : "Menu"} {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
         <nav id="site-nav" className={open ? "site-nav is-open" : "site-nav"} aria-label="Main">
           {links.map((link) => (
@@ -70,8 +66,11 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <a className="nav-phone mono" href={PHONE_HREF}><Phone size={15} aria-hidden="true" /> {PHONE_DISPLAY}</a>
-          <button type="button" className="button" onClick={() => { close(); start("General Enquiry"); }}>Get in touch</button>
+          <div className="menu-foot phone-only">
+            <p>{HOURS}</p>
+            <SaveContact />
+          </div>
+          <a className="button nav-call" href={PHONE_HREF}><Phone size={16} aria-hidden="true" /> {PHONE_DISPLAY}</a>
         </nav>
       </div>
     </header>

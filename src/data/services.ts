@@ -1,58 +1,49 @@
 export interface Service {
+  id: string;
   title: string;
   desc: string;
-  category: string;
+  /** Short text for the cards on Home. */
+  short?: string;
+  /** Shown on the Services page when there is something to look at. */
+  link?: { label: string; href: string };
 }
 
 export const services: Service[] = [
   {
-    title: "Installation and commissioning",
-    desc: "Setting up new and pre-owned CTP and prepress equipment, connecting it to your workflow and checking output before handover.",
-    category: "Machine Installation",
+    id: "annual",
+    title: "Annual service contracts",
+    desc: "Scheduled servicing that catches wear before it stops production. We agree the machines and the visits with you, then look after them through the year. One-off servicing is fine too.",
+    short: "Scheduled visits through the year that catch wear before it stops production.",
   },
   {
-    title: "Maintenance and annual contracts",
-    desc: "Scheduled servicing that catches wear before it stops production, as one-off visits or an annual maintenance contract.",
-    category: "Machine Service",
-  },
-  {
+    id: "repair",
     title: "Troubleshooting and repair",
     desc: "Diagnosing imaging, mechanical and software faults on site, and repairing or replacing the parts that caused them.",
-    category: "Machine Service",
+    short: "Imaging, mechanical and software faults found on site and put right.",
   },
   {
+    id: "installation",
+    title: "Installation and commissioning",
+    desc: "Setting up new and pre-owned CTP and prepress equipment, connecting it to your workflow and checking output before handover.",
+    short: "New and pre-owned machines set up, connected and checked before handover.",
+  },
+  {
+    id: "upgrades",
     title: "Upgrades and modernisation",
     desc: "Updating software, components and workflow so an existing system keeps up with your current work.",
-    category: "Technical Support",
+    short: "Software, parts and workflow updated so your system stays useful for longer.",
   },
   {
-    title: "Spares and consumables supply",
-    desc: "Finding the right part or consumable for the equipment you run, and checking compatibility before you order.",
-    category: "Spare Parts",
+    id: "spares",
+    title: "Spares and consumables",
+    desc: "Finding the right part or consumable for the equipment you run, and checking compatibility before you order. If you don’t know the part’s name, a photo is enough to start.",
+    link: { label: "See spare parts", href: "/products?category=spare-parts" },
+  },
+  {
+    id: "machines",
+    title: "Buying and selling machines",
+    desc: "New CRON platesetters and pre-owned machines from other makers. Tell us what you want to buy, or what you have to sell.",
+    link: { label: "See machines", href: "/products?category=machines" },
   },
 ];
-
-/** Home: the four cards of the Stitch design. Each text stays within the length of the Stitch text.
-    The Services page lists all five services in full. */
-export const homeServices: Service[] = [
-  {
-    title: "Installation & Commissioning",
-    desc: "Machine set-up, workflow and RIP integration, and output checks at handover.",
-    category: "Machine Installation",
-  },
-  {
-    title: "Maintenance & Repairs",
-    desc: "Scheduled servicing, fault diagnosis, and part replacement, with annual contracts.",
-    category: "Machine Service",
-  },
-  {
-    title: "Spares Supply",
-    desc: "Compatible pumps, brushes, filters, and heaters, matched to your machine before you order.",
-    category: "Spare Parts",
-  },
-  {
-    title: "System Modernisation",
-    desc: "Practical upgrades for workflows, RIP stations, and existing plate lines to extend equipment life.",
-    category: "Technical Support",
-  },
-];
+export const homeServices = services.filter((service) => service.short);

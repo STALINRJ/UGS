@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, type ReactElement } from "react";
+import ActionBar from "./components/ActionBar";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import { findProduct } from "./data/catalogue";
@@ -46,6 +47,7 @@ export default function App() {
       <Header />
       <main id="main-content" tabIndex={-1}>{pageFor(path)}</main>
       <Footer />
+      <ActionBar key={path} />
     </>
   );
 }

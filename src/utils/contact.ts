@@ -3,6 +3,8 @@ export const SITE_URL = "https://universalgraphicservices.com";
 export const PHONE_DISPLAY = "+91 97411 01035";
 export const PHONE_HREF = "tel:+919741101035";
 export const EMAIL = "info@universalgraphicservices.com";
+/** Leave empty until the owner confirms the number is on WhatsApp. Then use "https://wa.me/919741101035". */
+export const WHATSAPP_HREF: string = "";
 export const HOURS = "Mon – Sat, 9:00 AM – 7:00 PM";
 export const ADDRESS = [
   "52-5A-6, Near post office,",
@@ -10,3 +12,15 @@ export const ADDRESS = [
   "Pattanagere main road, Rajarajeshwari Nagar,",
   "Bangalore-560098. Karnataka.",
 ];
+
+export const MAP_HREF = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Universal Graphic Services, ${ADDRESS.slice(1).join(" ")}`)}`;
+
+/** The contact card people save to their phone. The build also writes it to /ugs-contact.vcf. */
+export const VCARD = [
+  "BEGIN:VCARD", "VERSION:3.0",
+  "N:;Universal Graphic Services;;;", "FN:Universal Graphic Services", "ORG:Universal Graphic Services",
+  "TITLE:Prepress and CTP service\\, spares and machines",
+  `TEL;TYPE=WORK,VOICE:${PHONE_HREF.slice(4)}`, `EMAIL;TYPE=WORK:${EMAIL}`, `URL:${SITE_URL}`,
+  "ADR;TYPE=WORK:;;52-5A-6\\, Near post office\\, Opp. Rajarajeshwari Citadel Apartment\\, Pattanagere main road\\, Rajarajeshwari Nagar;Bangalore;Karnataka;560098;India",
+  "END:VCARD", "",
+].join("\r\n");
