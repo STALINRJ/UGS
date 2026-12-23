@@ -10,6 +10,9 @@
 - Home, Products and product pages built. Services, About, Contact, Privacy and 404 use the same system but are first versions.
 - Photos renamed and resized (`npm run images`). Originals are in `originals/catalogue`.
 - Every build runs a photo check and stops on a missing or shared main photo (`npm run check:catalogue`).
+- New logos in place: `white-without-tagline` in the header, `black-without-tagline` in the footer. All nine supplied files are in `originals/logos`.
+- The ECRM and CAN LD photo backdrops were made white so they blend like the rest. The products were not altered.
+- `npm run build:standalone` makes one HTML file of the whole site for design review. It is not for launch.
 - Removed Supabase, Tailwind, PostCSS and Autoprefixer. Nothing used them.
 
 ## Tested on the production build (Chromium)
@@ -18,10 +21,10 @@ Not tested yet: real email apps, Firefox, Safari, real phones, screen readers, L
 
 ## Blockers
 - Owner answers: `OWNER-CONFIRM.md`
-- Product image zip from Stalin
+- Better originals for the weak photos. The BITS Drive folders `spares` and `Products` hold the same 37 file names as the repository (compared by name, not by content).
 
 ## Next (Phase 3, after approval)
 1. Prerender every route. Page text is still created in the browser.
-2. Match the zip against `IMAGE-AUDIT.md`.
+2. Match any new photos against `IMAGE-AUDIT.md`.
 3. Finish Services, About, Contact, Privacy and 404. Add share images.
 4. Choose a form service. Until then the form opens an email draft and says so.

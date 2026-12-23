@@ -110,7 +110,7 @@ address span { display: block; }
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--page); border-bottom: 1px solid var(--line); }
 .header-row { display: flex; align-items: center; gap: var(--s1); height: var(--header); }
 .brand { margin-right: auto; }
-.brand img { width: auto; height: 48px; }
+.brand img { width: auto; height: 44px; }
 .site-nav { display: none; }
 .site-nav.is-open { position: fixed; inset: calc(var(--header) + 1px) 0 0; display: flex; flex-direction: column; padding: var(--s3) var(--gutter) var(--s6); overflow-y: auto; background: var(--page); }
 .site-nav a { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); font-size: var(--h3); font-weight: 600; text-decoration: none; }
@@ -219,7 +219,8 @@ select { appearance: none; padding-right: var(--s7); background: var(--page) url
 
 /* ---------- Footer ---------- */
 .site-footer { padding-block: var(--s7) var(--s5); background: var(--ink); color: var(--on-ink); }
-.site-footer img { width: 200px; }
+/* The supplied logo sits on black. "lighten" lets the ink footer show through instead. */
+.footer-logo { width: 220px; mix-blend-mode: lighten; }
 .footer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s4); }
 .footer-grid > img, .footer-grid > div { grid-column: 1 / -1; }
 .footer-grid a { display: flex; align-items: center; width: fit-content; min-height: 44px; text-decoration: none; }
@@ -244,7 +245,7 @@ select { appearance: none; padding-right: var(--s7); background: var(--page) url
 }
 @media (min-width: 1024px) {
   .phone-only { display: none; }
-  .brand img { height: 60px; }
+  .brand img { height: 56px; }
   .site-nav { display: flex; align-items: center; gap: var(--s6); }
   .site-nav a { min-height: 44px; border-block: 2px solid transparent; font-size: var(--body); font-weight: 500; transition: border-color var(--motion); }
   .site-nav a:hover { border-bottom-color: var(--field); }

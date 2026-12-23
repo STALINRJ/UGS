@@ -4,7 +4,7 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 
 ## On the site now
 - [ ] "Nearly two decades of experience" (About, Home). Other drafts said 30+ years.
-- [ ] Phone +91 97411 01035, email info@universalgraphicservices.com, the address, and Mon – Sat 9:00 AM – 7:00 PM.
+- [ ] Phone +91 97411 01035, email info@universalgraphicservices.com, the address, and Mon – Sat 9:00 AM – 7:00 PM. The business cards in Drive show the same phone and email. Five show "52-5A-6"; card 06 was read automatically as "952-5A-6", so check that card.
 - [ ] The two CRON machines are sold brand new. The other five CTP machines are pre-owned. All seven are available.
 - [ ] The five services, including on-site repair and annual maintenance contracts.
 - [ ] UGS owns, or may use, every product photo.
@@ -27,5 +27,5 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 - [ ] Should Vision and Mission return to About?
 
 ## Files we need
-- [ ] The logo for white backgrounds without the tagline, ideally vector (SVG, AI or PDF).
+- [ ] The logo as a real vector file (SVG or PDF). The logo sheet mentions these formats, but only PNGs were supplied.
 - [ ] Larger originals: FUJIFILM and vacuum pump first, then others marked weak in `IMAGE-AUDIT.md`.

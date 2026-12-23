@@ -1,5 +1,6 @@
 import { useState } from "react";
 import images from "../data/images.json";
+import { isStandalone, photoUrl } from "../utils/photoUrl";
 
 interface Props {
   id: string;
@@ -13,7 +14,8 @@ interface Props {
 export default function Photo({ id, alt, sizes, eager = false }: Props) {
   const [failed, setFailed] = useState("");
   const { width, height, widths } = images[id as keyof typeof images];
-  const file = (size: number) => `/catalogue/${id}-${size}.webp`;
+  const file = (size: number) => photoUrl(`${id}-${size}`);
+  const largest = widths[widths.length - 1];
   return (
     <span className="stage">
       {failed === id ? (
@@ -21,8 +23,8 @@ export default function Photo({ id, alt, sizes, eager = false }: Props) {
       ) : (
         <img
           key={id}
-          src={file(widths[widths.length - 1])}
-          srcSet={widths.map((size) => `${file(size)} ${size}w`).join(", ")}
+          src={file(largest)}
+          srcSet={isStandalone ? undefined : widths.map((size) => `${file(size)} ${size}w`).join(", ")}
           sizes={sizes}
           width={width}
           height={height}

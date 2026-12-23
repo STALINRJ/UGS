@@ -48,7 +48,7 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap header-row">
         <Link className="brand" href="/" onClick={close}>
-          <img src={logo} width={640} height={222} alt="Universal Graphic Services, home" />
+          <img src={logo} width={640} height={188} alt="Universal Graphic Services, home" />
         </Link>
         <a className="icon-button phone-only" href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}>
           <Phone size={22} aria-hidden="true" />

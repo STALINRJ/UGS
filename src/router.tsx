@@ -1,10 +1,16 @@
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
+/** The one-file preview has no server, so it keeps its address after a # instead. */
+const standalone = import.meta.env.MODE === "standalone";
+let standaloneUrl = window.location.hash.startsWith("#/") ? window.location.hash.slice(1) : "/";
+
 const NAVIGATE = "ugs:navigate";
 let lastAction: "push" | "pop" = "pop";
 
 window.addEventListener("popstate", () => {
   lastAction = "pop";
+  if (window.location.hash.startsWith("#/")) standaloneUrl = window.location.hash.slice(1);
+  else if (!window.location.hash) standaloneUrl = "/";
 });
 
 function subscribe(callback: () => void) {
@@ -16,7 +22,7 @@ function subscribe(callback: () => void) {
   };
 }
 
-const snapshot = () => window.location.pathname + window.location.search;
+const snapshot = () => standalone ? standaloneUrl : window.location.pathname + window.location.search;
 
 export const wasPushed = () => lastAction === "push";
 
@@ -28,7 +34,15 @@ export function useRoute() {
 
 export function navigate(to: string, { replace = false, toTop = false } = {}) {
   lastAction = "push";
-  if (replace) history.replaceState(null, "", to);
+  if (standalone) {
+    standaloneUrl = to;
+    try {
+      if (replace) history.replaceState(null, "", `#${to}`);
+      else history.pushState(null, "", `#${to}`);
+    } catch {
+      // Some previews block address changes. The page still changes.
+    }
+  } else if (replace) history.replaceState(null, "", to);
   else history.pushState(null, "", to);
   window.dispatchEvent(new Event(NAVIGATE));
   if (toTop) window.scrollTo(0, 0);
@@ -44,5 +58,5 @@ export function Link({ href, onClick, ...props }: LinkProps) {
     event.preventDefault();
     navigate(href, { toTop: true });
   };
-  return <a href={href} onClick={handleClick} {...props} />;
+  return <a href={standalone ? `#${href}` : href} onClick={handleClick} {...props} />;
 }

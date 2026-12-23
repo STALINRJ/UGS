@@ -8,7 +8,7 @@ import "./index.css";
 /** Keeps links from the old single-page site working. */
 function redirectLegacyHash() {
   const { hash, pathname } = window.location;
-  if (pathname !== "/" || !hash) return;
+  if (import.meta.env.MODE === "standalone" || pathname !== "/" || !hash) return;
   if (hash.startsWith("#product/")) {
     let target = "/products";
     try {

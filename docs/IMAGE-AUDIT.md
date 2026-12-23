@@ -1,6 +1,6 @@
 # Image audit
 
-23 December 2026. All 37 photos already in the repository. The owner's zip has not arrived, so there is nothing to compare yet.
+23 December 2026. All 37 photos already in the repository. The Drive folders `spares` (26) and `Products` (11) hold the same 37 file names. They were compared by name, not by content.
 Originals are untouched in `originals/catalogue/`. "Web size" is after trimming empty white margin. Weak means under 480 px on the longest side.
 
 | Folder | File | Matched product | Source | Web size | Flag |
@@ -10,7 +10,7 @@ Originals are untouched in `originals/catalogue/`. "Web size" is after trimming 
 | Products/CTP/New CRON | CRON.jpg.webp | CRON CTP | 576 × 347 | `cron-ctp` 521 × 288 |  |
 | Products/CTP/Pre-owned equipments | Agfa Advantage N DL.jpg.webp | Agfa Advantage N DL | 678 × 452 | `agfa-advantage-n-dl` 561 × 437 | Photo shows "Advantage N-TR" |
 | Products/CTP/Pre-owned equipments | Agfa Advantage N.jpg.webp | Agfa Advantage N | 558 × 358 | `agfa-advantage-n` 551 × 339 | Photo shows "Advantage N-SA" |
-| Products/CTP/Pre-owned equipments | ECRM.jpeg.webp | ECRM CTP | 1000 × 1000 | `ecrm-ctp` 1000 × 1000 | Grey background shows as a box |
+| Products/CTP/Pre-owned equipments | ECRM.jpeg.webp | ECRM CTP | 1000 × 1000 | `ecrm-ctp` 1000 × 1000 | Grey backdrop made white |
 | Products/CTP/Pre-owned equipments | FUJIFILM-1.jpg.webp | FUJIFILM CTP | 269 × 188 | `fujifilm-ctp` 238 × 128 | Weak source |
 | Products/CTP/Pre-owned equipments | SCREEN CTP.jpg.webp | SCREEN CTP | 512 × 311 | `screen-ctp` 500 × 292 |  |
 | Products/Processor | GLUNZ &JENSEN OFFSET PROCESSOR.jpg.webp | Glunz & Jensen Offset Processor | 1220 × 680 | `glunz-jensen-offset-processor` 835 × 441 |  |

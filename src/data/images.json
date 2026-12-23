@@ -42,12 +42,11 @@
     ]
   },
   "ecrm-ctp": {
-    "width": 1000,
-    "height": 1000,
+    "width": 766,
+    "height": 857,
     "widths": [
       480,
-      960,
-      1000
+      766
     ]
   },
   "fujifilm-ctp": {
@@ -107,12 +106,11 @@
     ]
   },
   "can-ld-components-1": {
-    "width": 1092,
-    "height": 713,
+    "width": 786,
+    "height": 596,
     "widths": [
       480,
-      960,
-      1092
+      786
     ]
   },
   "can-ld-components-2": {
