@@ -1,0 +1,31 @@
+# Questions for the owner
+
+Nothing here is marked on the website. Facts under "On the site now" need a yes before launch.
+
+## On the site now
+- [ ] "Nearly two decades of experience" (About, Home). Other drafts said 30+ years.
+- [ ] Phone +91 97411 01035, email info@universalgraphicservices.com, the address, and Mon – Sat 9:00 AM – 7:00 PM.
+- [ ] The two CRON machines are sold brand new. The other five CTP machines are pre-owned. All seven are available.
+- [ ] The five services, including on-site repair and annual maintenance contracts.
+- [ ] UGS owns, or may use, every product photo.
+
+## Photos that do not match their names
+- [ ] "Agfa Advantage N DL": the machine in the photo reads **Advantage N-TR**. Which is right?
+- [ ] "Agfa Advantage N": the photo reads **Advantage N-SA**. Which is right?
+- [ ] "Pump 5520084085": looks like an electric motor with a circuit board. What is it?
+- [ ] "Processor Drive Components", photo 2: shows bellows pumps. Move or remove it?
+- [ ] ECRM reads **MAKO NEWS**; SCREEN reads **PlateRite 8600** plus a letter we read as Z. May we add these model names?
+- [ ] RIP Station shows the Navigator / Xitron logo. Does UGS sell this product, and may we show the logo?
+- [ ] 13 unnamed parts: see `parts-to-identify.png`.
+
+## Business
+- [ ] Is prepress and CTP the main business, or do offset press spares matter equally?
+- [ ] The five most requested parts and services.
+- [ ] The relationship with CRON, and how we may describe it.
+- [ ] Which machine brands UGS services, and which areas engineers visit.
+- [ ] Who answers enquiries, and is the number on WhatsApp?
+- [ ] Should Vision and Mission return to About?
+
+## Files we need
+- [ ] The logo for white backgrounds without the tagline, ideally vector (SVG, AI or PDF).
+- [ ] Larger originals: FUJIFILM and vacuum pump first, then others marked weak in `IMAGE-AUDIT.md`.

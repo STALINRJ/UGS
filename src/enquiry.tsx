@@ -3,7 +3,7 @@ import { navigate } from "./router";
 
 export interface EnquiryForm {
   category: string;
-  /** Set by an "Enquire about this product" button. */
+  /** Set by an Enquire button. Kept apart from `reference`, so it never replaces typed text. */
   linkedProduct: string;
   /** Typed by the visitor. */
   reference: string;
@@ -18,10 +18,13 @@ const empty: EnquiryForm = {
   category: "", linkedProduct: "", reference: "", name: "", email: "", phone: "", company: "", message: "",
 };
 
+const PART_HELP = "Machine make and model:\nNumber printed on the part:\nWhere it sits on the machine:\n\nI will attach a photo of the part to this email.";
+
 interface EnquiryContextValue {
   form: EnquiryForm;
   update: (changes: Partial<EnquiryForm>) => void;
   start: (category: string, linkedProduct?: string) => void;
+  startPartHelp: () => void;
 }
 
 const EnquiryContext = createContext<EnquiryContextValue | null>(null);
@@ -30,14 +33,21 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
   const [form, setForm] = useState(empty);
   const update = (changes: Partial<EnquiryForm>) => setForm((current) => ({ ...current, ...changes }));
 
-  /** Replaces the topic and linked product. A general or service enquiry clears an old product.
-      Everything the visitor typed is kept. */
-  const start = (category: string, linkedProduct = "") => {
-    update({ category, linkedProduct });
+  /** Replaces the topic and linked product. Everything the visitor typed is kept.
+      An untouched part-help template is not typed text, so it is swapped freely. */
+  const open = (category: string, linkedProduct: string, template: string) => {
+    setForm((current) => ({
+      ...current,
+      category,
+      linkedProduct,
+      message: !current.message.trim() || current.message === PART_HELP ? template : current.message,
+    }));
     navigate("/contact", { toTop: true });
   };
+  const start = (category: string, linkedProduct = "") => open(category, linkedProduct, "");
+  const startPartHelp = () => open("Spare Parts", "", PART_HELP);
 
-  return <EnquiryContext.Provider value={{ form, update, start }}>{children}</EnquiryContext.Provider>;
+  return <EnquiryContext.Provider value={{ form, update, start, startPartHelp }}>{children}</EnquiryContext.Provider>;
 }
 
 export function useEnquiry() {

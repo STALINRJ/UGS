@@ -4,11 +4,10 @@ import { EMAIL } from "../utils/contact";
 export default function Privacy() {
   usePageMeta("Privacy", "How Universal Graphic Services handles details sent through a website enquiry.");
   return (
-    <section className="page-top band">
-      <div className="wrap prose">
+    <div className="wrap page prose">
         <h1 tabIndex={-1}>Privacy</h1>
         <p>
-          The enquiry form asks for your name, email, phone number, company, product and message. It uses them to
+          The enquiry form asks for your name, email, phone number, company, product or part, and message. It uses them to
           prepare an email on your device. This website does not store or send the form.
         </p>
         <p>
@@ -17,6 +16,5 @@ export default function Privacy() {
         </p>
         <p>To ask about or delete details you have sent us, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
       </div>
-    </section>
   );
 }

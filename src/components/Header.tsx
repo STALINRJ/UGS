@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Phone } from "lucide-react";
-import logo from "../assets/logo-on-dark.png";
+import { Menu, Phone, X } from "lucide-react";
+import logo from "../assets/logo-on-white.webp";
+import { useEnquiry } from "../enquiry";
 import { Link, useRoute } from "../router";
 import { PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
 
@@ -14,6 +15,7 @@ const links = [
 
 export default function Header() {
   const { path } = useRoute();
+  const { start } = useEnquiry();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -22,7 +24,7 @@ export default function Header() {
     if (!open) return;
     const outside = document.querySelectorAll<HTMLElement>("main, .site-footer");
     const desktop = window.matchMedia("(min-width: 1024px)");
-    const onKey = (event: globalThis.KeyboardEvent) => {
+    const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setOpen(false);
       toggle.current?.focus();
@@ -46,20 +48,21 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap header-row">
         <Link className="brand" href="/" onClick={close}>
-          <img src={logo} width={720} height={223} alt="Universal Graphic Services, home" />
+          <img src={logo} width={640} height={222} alt="Universal Graphic Services, home" />
         </Link>
-        <a className="icon-button header-call" href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}>
-          <Phone size={20} aria-hidden="true" />
+        <a className="icon-button phone-only" href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}>
+          <Phone size={22} aria-hidden="true" />
         </a>
         <button
           ref={toggle}
           type="button"
-          className="menu-toggle"
+          className="icon-button phone-only"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen(!open)}
         >
-          {open ? "Close" : "Menu"}
+          {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
         </button>
         <nav id="site-nav" className={open ? "site-nav is-open" : "site-nav"} aria-label="Main">
           {links.map((link) => (
@@ -68,6 +71,9 @@ export default function Header() {
             </Link>
           ))}
           <a className="nav-phone" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+          <button type="button" className="button outline" onClick={() => { close(); start("General Enquiry"); }}>
+            Enquire
+          </button>
         </nav>
       </div>
     </header>

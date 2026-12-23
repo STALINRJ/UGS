@@ -1,3 +1,5 @@
+> **Current work: `redesign/v5`.** Read [docs/HANDOVER.md](docs/HANDOVER.md) first. Everything below describes Premium V4 and is kept as history. Its visual rules no longer apply.
+
 # Universal Graphic Services (UGS) — Website
 
 **Project handoff · Premium V4 review checkpoint · 22 December 2026**

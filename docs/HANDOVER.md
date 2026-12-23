@@ -1,0 +1,27 @@
+# Handover
+
+**Updated:** 23 December 2026
+**Branch:** `redesign/v5`, from `redesign/premium-v4`. Local commits only: not pushed, merged or deployed.
+**Status:** Phases 1 and 2 done. Waiting at Checkpoint 1 for design approval.
+
+## Done
+- Baseline confirmed: V4 installs, typechecks and builds with 0 lint errors and 5 warnings.
+- V4 visual layer removed. New tokens and components in `src/index.css` and `src/components`.
+- Home, Products and product pages built. Services, About, Contact, Privacy and 404 use the same system but are first versions.
+- Photos renamed and resized (`npm run images`). Originals are in `originals/catalogue`.
+- Every build runs a photo check and stops on a missing or shared main photo (`npm run check:catalogue`).
+- Removed Supabase, Tailwind, PostCSS and Autoprefixer. Nothing used them.
+
+## Tested on the production build (Chromium)
+Pass: all 23 products open with their own title and photo; search, filters, refresh, back, old links; form errors; typed text kept when the product changes; no sideways scroll at 360, 390, 768, 1024 and 1440 px.
+Not tested yet: real email apps, Firefox, Safari, real phones, screen readers, Lighthouse, 1920 px.
+
+## Blockers
+- Owner answers: `OWNER-CONFIRM.md`
+- Product image zip from Stalin
+
+## Next (Phase 3, after approval)
+1. Prerender every route. Page text is still created in the browser.
+2. Match the zip against `IMAGE-AUDIT.md`.
+3. Finish Services, About, Contact, Privacy and 404. Add share images.
+4. Choose a form service. Until then the form opens an email draft and says so.

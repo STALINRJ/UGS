@@ -1,368 +1,151 @@
-export type Condition = 'Brand New' | 'Refurbished' | 'Pre-owned';
+export type Category = "CTP" | "PROCESSOR" | "SPARE PARTS" | "CONSUMABLES" | "SOFTWARE";
+export type Condition = "Brand New" | "Refurbished" | "Pre-owned";
 export interface Spec { label: string; value: string }
 export interface Product {
-  title: string; cat: string; img: string; tag: string; group?: string;
-  condition?: Condition; description: string; specs: Spec[];
-  features: string[]; applications: string[]; gallery: string[];
+  /** Shown on the page. Also sets the web address, so changing it changes the link. */
+  title: string;
+  cat: Category;
+  condition?: Condition;
+  /** Photo ids from src/data/images.json. The first is the main photo. */
+  images: string[];
+  /** Add only specifications the owner has confirmed. */
+  specs?: Spec[];
+  /** The photos show separate parts that nobody has named yet. */
+  unidentified?: boolean;
 }
 
-// Catalogue follows the supplied archive folders. Unidentified spares are grouped,
-// rather than assigning unverified model names or technical specifications.
+/* Order here is the order on the Products page. The build fails if a listing has
+   no photo, a photo is missing, or two listings share a main photo. */
 export const products: Product[] = [
   {
-    "title": "Offset Blanket",
-    "cat": "CONSUMABLES",
-    "img": "/catalogue/Products/CONSUMABLES/Offset%20Blanket.jpg.webp",
-    "tag": "CONSUMABLES",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/CONSUMABLES/Offset%20Blanket.jpg.webp"
-    ]
+    title: "CRON CTP H Series",
+    cat: "CTP",
+    condition: "Brand New",
+    images: ["cron-ctp-h-series"],
   },
   {
-    "title": "CRON CTP — H Series",
-    "cat": "CTP",
-    "img": "/catalogue/Products/CTP/New%20CRON/CRON%20CTP-%20H%20Series.jpg.webp",
-    "tag": "New CRON",
-    "group": "New CRON",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/CTP/New%20CRON/CRON%20CTP-%20H%20Series.jpg.webp"
-    ],
-    "condition": "Brand New"
+    title: "CRON CTP",
+    cat: "CTP",
+    condition: "Brand New",
+    images: ["cron-ctp"],
   },
   {
-    "title": "CRON CTP",
-    "cat": "CTP",
-    "img": "/catalogue/Products/CTP/New%20CRON/CRON.jpg.webp",
-    "tag": "New CRON",
-    "group": "New CRON",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/CTP/New%20CRON/CRON.jpg.webp"
-    ],
-    "condition": "Brand New"
+    title: "Agfa Advantage N DL",
+    cat: "CTP",
+    condition: "Pre-owned",
+    images: ["agfa-advantage-n-dl"],
   },
   {
-    "title": "Agfa Advantage N DL",
-    "cat": "CTP",
-    "img": "/catalogue/Products/CTP/Pre-owned%20equipments/Agfa%20Advantage%20N%20DL.jpg.webp",
-    "tag": "Pre-owned equipment",
-    "group": "Pre-owned equipment",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/CTP/Pre-owned%20equipments/Agfa%20Advantage%20N%20DL.jpg.webp"
-    ],
-    "condition": "Pre-owned"
+    title: "Agfa Advantage N",
+    cat: "CTP",
+    condition: "Pre-owned",
+    images: ["agfa-advantage-n"],
   },
   {
-    "title": "Agfa Advantage N",
-    "cat": "CTP",
-    "img": "/catalogue/Products/CTP/Pre-owned%20equipments/Agfa%20Advantage%20N.jpg.webp",
-    "tag": "Pre-owned equipment",
-    "group": "Pre-owned equipment",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/CTP/Pre-owned%20equipments/Agfa%20Advantage%20N.jpg.webp"
-    ],
-    "condition": "Pre-owned"
+    title: "ECRM CTP",
+    cat: "CTP",
+    condition: "Pre-owned",
+    images: ["ecrm-ctp"],
   },
   {
-    "title": "ECRM CTP",
-    "cat": "CTP",
-    "img": "/catalogue/Products/CTP/Pre-owned%20equipments/ECRM.jpeg.webp",
-    "tag": "Pre-owned equipment",
-    "group": "Pre-owned equipment",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/CTP/Pre-owned%20equipments/ECRM.jpeg.webp"
-    ],
-    "condition": "Pre-owned"
+    title: "FUJIFILM CTP",
+    cat: "CTP",
+    condition: "Pre-owned",
+    images: ["fujifilm-ctp"],
   },
   {
-    "title": "FUJIFILM CTP",
-    "cat": "CTP",
-    "img": "/catalogue/Products/CTP/Pre-owned%20equipments/FUJIFILM-1.jpg.webp",
-    "tag": "Pre-owned equipment",
-    "group": "Pre-owned equipment",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/CTP/Pre-owned%20equipments/FUJIFILM-1.jpg.webp"
-    ],
-    "condition": "Pre-owned"
+    title: "SCREEN CTP",
+    cat: "CTP",
+    condition: "Pre-owned",
+    images: ["screen-ctp"],
   },
   {
-    "title": "SCREEN CTP",
-    "cat": "CTP",
-    "img": "/catalogue/Products/CTP/Pre-owned%20equipments/SCREEN%20CTP.jpg.webp",
-    "tag": "Pre-owned equipment",
-    "group": "Pre-owned equipment",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/CTP/Pre-owned%20equipments/SCREEN%20CTP.jpg.webp"
-    ],
-    "condition": "Pre-owned"
+    title: "Glunz & Jensen Offset Processor",
+    cat: "PROCESSOR",
+    images: ["glunz-jensen-offset-processor"],
   },
   {
-    "title": "Glunz & Jensen Offset Processor",
-    "cat": "PROCESSOR",
-    "img": "/catalogue/Products/Processor/GLUNZ%20%26JENSEN%20OFFSET%20PROCESSOR.jpg.webp",
-    "tag": "PROCESSOR",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/Processor/GLUNZ%20%26JENSEN%20OFFSET%20PROCESSOR.jpg.webp"
-    ]
+    title: "Plate Processor",
+    cat: "PROCESSOR",
+    images: ["plate-processor"],
   },
   {
-    "title": "Plate Processor",
-    "cat": "PROCESSOR",
-    "img": "/catalogue/Products/Processor/hd.jpg.webp",
-    "tag": "PROCESSOR",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/Processor/hd.jpg.webp"
-    ]
+    title: "150 Micron Filter",
+    cat: "SPARE PARTS",
+    images: ["150-micron-filter"],
   },
   {
-    "title": "RIP Station",
-    "cat": "SOFTWARE",
-    "img": "/catalogue/Products/Software/RIP%20STATION.jpeg.webp",
-    "tag": "SOFTWARE",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/Products/Software/RIP%20STATION.jpeg.webp"
-    ]
+    title: "Pump 5520084085",
+    cat: "SPARE PARTS",
+    images: ["pump-5520084085"],
   },
   {
-    "title": "150 Micron Filter",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/150%20micron%20filter.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/150%20micron%20filter.jpg.webp"
-    ]
+    title: "CAN LD Components",
+    cat: "SPARE PARTS",
+    images: ["can-ld-components-1", "can-ld-components-2"],
   },
   {
-    "title": "Pump — 5520084085",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/5520084085.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/5520084085.jpg.webp"
-    ]
+    title: "Ceramic Heater Tile",
+    cat: "SPARE PARTS",
+    images: ["ceramic-heater-tile"],
   },
   {
-    "title": "CAN LD Components",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/can%20LD.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/can%20LD.jpg.webp",
-      "/catalogue/spares/can%20LD1.jpg.webp"
-    ]
+    title: "CTP Plate Processor Brush",
+    cat: "SPARE PARTS",
+    images: ["ctp-plate-processor-brush"],
   },
   {
-    "title": "Ceramic Heater Tile",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/ceramic%20heater%20tile.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/ceramic%20heater%20tile.jpg.webp"
-    ]
+    title: "Heater",
+    cat: "SPARE PARTS",
+    images: ["heater"],
   },
   {
-    "title": "CTP Plate Processor Brush",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/CTP-Plate-Processor-Brush.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/CTP-Plate-Processor-Brush.jpg.webp"
-    ]
+    title: "IWAKI KBR-3XAU3M Bellows Pump",
+    cat: "SPARE PARTS",
+    images: ["iwaki-kbr-3xau3m-bellows-pump"],
   },
   {
-    "title": "Heater",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/Heater.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/Heater.jpg.webp"
-    ]
+    title: "Processor Drive Components",
+    cat: "SPARE PARTS",
+    images: ["processor-drive-components-1", "processor-drive-components-2"],
   },
   {
-    "title": "IWAKI KBR-3XAU3M Bellows Pump",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/NEW-IWAKI-KBR-3XAU3M-BELLOWS-PUMP-KBR3XAU3M-M0560554-10030635-173559119009-2%20%281%29.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/NEW-IWAKI-KBR-3XAU3M-BELLOWS-PUMP-KBR3XAU3M-M0560554-10030635-173559119009-2%20%281%29.jpg.webp"
-    ]
+    title: "Snap Clips",
+    cat: "SPARE PARTS",
+    images: ["snap-clips"],
   },
   {
-    "title": "Processor Drive Components",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/RaptorPlus_Chemfree_gears_4.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/RaptorPlus_Chemfree_gears_4.jpg.webp",
-      "/catalogue/spares/rs%3Dw_400%2Ccg_true%2Cm.jpg.webp"
-    ]
+    title: "Spinner",
+    cat: "SPARE PARTS",
+    images: ["spinner"],
   },
   {
-    "title": "Snap Clips",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/Snap_Black-removebg-preview.png.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/Snap_Black-removebg-preview.png.webp"
-    ]
+    title: "Vacuum Pump",
+    cat: "SPARE PARTS",
+    images: ["vacuum-pump"],
   },
   {
-    "title": "Spinner",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/spinner.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/spinner.jpg.webp"
-    ]
+    title: "Additional Processor Spares",
+    cat: "SPARE PARTS",
+    images: ["processor-spare-13", "processor-spare-01", "processor-spare-02", "processor-spare-03", "processor-spare-04", "processor-spare-05", "processor-spare-06", "processor-spare-07", "processor-spare-08", "processor-spare-09", "processor-spare-10", "processor-spare-11", "processor-spare-12"],
+    unidentified: true,
   },
   {
-    "title": "Vacuum Pump",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/vacuum%20pump.jpg.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/vacuum%20pump.jpg.webp"
-    ]
+    title: "Offset Blanket",
+    cat: "CONSUMABLES",
+    images: ["offset-blanket"],
   },
   {
-    "title": "Additional Processor Spares",
-    "cat": "SPARE PARTS",
-    "img": "/catalogue/spares/WhatsApp_Image_2026-06-30_at_3.39.20_PM-removebg-preview.png.webp",
-    "tag": "SPARE PARTS",
-    "group": "",
-    "description": "Ask UGS to confirm availability, specifications and compatibility.",
-    "specs": [],
-    "features": [],
-    "applications": [],
-    "gallery": [
-      "/catalogue/spares/WhatsApp_Image_2026-06-30_at_3.39.20_PM-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.48.54_PM-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.27_PM-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.28_PM-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.29_PM__1_-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.30_PM__3_-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.31_PM-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.31_PM__1_-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.32_PM-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.32_PM__1_-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.32_PM__2_-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.32_PM__3_-removebg-preview.png.webp",
-      "/catalogue/spares/WhatsApp_Image_2026-07-26_at_1.49.33_PM-removebg-preview.png.webp"
-    ]
-  }
+    title: "RIP Station",
+    cat: "SOFTWARE",
+    images: ["rip-station"],
+  },
 ];
 
-export const categories = ['ALL', 'CTP', 'PROCESSOR', 'CONSUMABLES', 'SOFTWARE', 'SPARE PARTS'];
-
-export const categoryLabels: Record<string, string> = {
-  ALL: "All",
-  CTP: "CTP equipment",
-  PROCESSOR: "Processors",
-  CONSUMABLES: "Consumables",
+export const categoryLabels: Record<Category, string> = {
+  CTP: "CTP machine",
+  PROCESSOR: "Plate processor",
+  "SPARE PARTS": "Spare part",
+  CONSUMABLES: "Consumable",
   SOFTWARE: "Software",
-  "SPARE PARTS": "Spare parts",
 };
-
-export const productHash = (title: string) => `#product/${encodeURIComponent(title)}`;

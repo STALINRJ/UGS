@@ -2,8 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { EnquiryProvider } from "./enquiry.tsx";
-import { productPath } from "./data/catalogue";
-import { products } from "./data/products";
+import { findProduct, productPath, slugify } from "./data/catalogue.ts";
 import "./index.css";
 
 /** Keeps links from the old single-page site working. */
@@ -13,8 +12,7 @@ function redirectLegacyHash() {
   if (hash.startsWith("#product/")) {
     let target = "/products";
     try {
-      const title = decodeURIComponent(hash.slice(9));
-      const product = products.find((item) => item.title === title);
+      const product = findProduct(slugify(decodeURIComponent(hash.slice(9))));
       if (product) target = productPath(product);
     } catch {
       // A malformed link falls back to the catalogue.

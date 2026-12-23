@@ -1,0 +1,285 @@
+{
+  "offset-blanket": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "cron-ctp-h-series": {
+    "width": 1495,
+    "height": 1017,
+    "widths": [
+      480,
+      960,
+      1495
+    ]
+  },
+  "cron-ctp": {
+    "width": 521,
+    "height": 288,
+    "widths": [
+      480,
+      521
+    ]
+  },
+  "agfa-advantage-n-dl": {
+    "width": 561,
+    "height": 437,
+    "widths": [
+      480,
+      561
+    ]
+  },
+  "agfa-advantage-n": {
+    "width": 551,
+    "height": 339,
+    "widths": [
+      480,
+      551
+    ]
+  },
+  "ecrm-ctp": {
+    "width": 1000,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1000
+    ]
+  },
+  "fujifilm-ctp": {
+    "width": 238,
+    "height": 128,
+    "widths": [
+      238
+    ]
+  },
+  "screen-ctp": {
+    "width": 500,
+    "height": 292,
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "glunz-jensen-offset-processor": {
+    "width": 835,
+    "height": 441,
+    "widths": [
+      480,
+      835
+    ]
+  },
+  "plate-processor": {
+    "width": 1017,
+    "height": 680,
+    "widths": [
+      480,
+      960,
+      1017
+    ]
+  },
+  "rip-station": {
+    "width": 1000,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1000
+    ]
+  },
+  "150-micron-filter": {
+    "width": 100,
+    "height": 402,
+    "widths": [
+      100
+    ]
+  },
+  "pump-5520084085": {
+    "width": 594,
+    "height": 385,
+    "widths": [
+      480,
+      594
+    ]
+  },
+  "can-ld-components-1": {
+    "width": 1092,
+    "height": 713,
+    "widths": [
+      480,
+      960,
+      1092
+    ]
+  },
+  "can-ld-components-2": {
+    "width": 1260,
+    "height": 1280,
+    "widths": [
+      480,
+      960,
+      1260
+    ]
+  },
+  "ceramic-heater-tile": {
+    "width": 191,
+    "height": 376,
+    "widths": [
+      191
+    ]
+  },
+  "ctp-plate-processor-brush": {
+    "width": 472,
+    "height": 204,
+    "widths": [
+      472
+    ]
+  },
+  "heater": {
+    "width": 321,
+    "height": 400,
+    "widths": [
+      321
+    ]
+  },
+  "iwaki-kbr-3xau3m-bellows-pump": {
+    "width": 878,
+    "height": 888,
+    "widths": [
+      480,
+      878
+    ]
+  },
+  "processor-drive-components-1": {
+    "width": 1049,
+    "height": 680,
+    "widths": [
+      480,
+      960,
+      1049
+    ]
+  },
+  "processor-drive-components-2": {
+    "width": 400,
+    "height": 267,
+    "widths": [
+      400
+    ]
+  },
+  "snap-clips": {
+    "width": 315,
+    "height": 395,
+    "widths": [
+      315
+    ]
+  },
+  "spinner": {
+    "width": 553,
+    "height": 356,
+    "widths": [
+      480,
+      553
+    ]
+  },
+  "vacuum-pump": {
+    "width": 262,
+    "height": 186,
+    "widths": [
+      262
+    ]
+  },
+  "processor-spare-01": {
+    "width": 144,
+    "height": 170,
+    "widths": [
+      144
+    ]
+  },
+  "processor-spare-02": {
+    "width": 225,
+    "height": 592,
+    "widths": [
+      225
+    ]
+  },
+  "processor-spare-03": {
+    "width": 297,
+    "height": 448,
+    "widths": [
+      297
+    ]
+  },
+  "processor-spare-04": {
+    "width": 277,
+    "height": 152,
+    "widths": [
+      277
+    ]
+  },
+  "processor-spare-05": {
+    "width": 237,
+    "height": 232,
+    "widths": [
+      237
+    ]
+  },
+  "processor-spare-06": {
+    "width": 318,
+    "height": 186,
+    "widths": [
+      318
+    ]
+  },
+  "processor-spare-07": {
+    "width": 300,
+    "height": 354,
+    "widths": [
+      300
+    ]
+  },
+  "processor-spare-08": {
+    "width": 186,
+    "height": 1104,
+    "widths": [
+      186
+    ]
+  },
+  "processor-spare-09": {
+    "width": 257,
+    "height": 200,
+    "widths": [
+      257
+    ]
+  },
+  "processor-spare-10": {
+    "width": 302,
+    "height": 201,
+    "widths": [
+      302
+    ]
+  },
+  "processor-spare-11": {
+    "width": 161,
+    "height": 171,
+    "widths": [
+      161
+    ]
+  },
+  "processor-spare-12": {
+    "width": 79,
+    "height": 88,
+    "widths": [
+      79
+    ]
+  },
+  "processor-spare-13": {
+    "width": 299,
+    "height": 464,
+    "widths": [
+      299
+    ]
+  }
+}

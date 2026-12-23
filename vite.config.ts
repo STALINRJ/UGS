@@ -1,8 +1,9 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { productPath } from "./src/data/catalogue";
-import { products } from "./src/data/products";
-import { SITE_URL } from "./src/utils/contact";
+import { checkCatalogue } from "./scripts/check-catalogue.ts";
+import { productPath } from "./src/data/catalogue.ts";
+import { products } from "./src/data/products.ts";
+import { SITE_URL } from "./src/utils/contact.ts";
 
 /** Builds sitemap.xml from the catalogue, so it never goes out of date. */
 function sitemap(): Plugin {
@@ -21,7 +22,11 @@ function sitemap(): Plugin {
   };
 }
 
+function catalogueCheck(): Plugin {
+  return { name: "ugs-catalogue-check", apply: "build", buildStart: () => console.log(checkCatalogue()) };
+}
+
 export default defineConfig({
-  plugins: [react(), sitemap()],
+  plugins: [react(), catalogueCheck(), sitemap()],
   optimizeDeps: { exclude: ["lucide-react"] },
 });
