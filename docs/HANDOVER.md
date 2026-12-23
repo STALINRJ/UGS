@@ -42,3 +42,32 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 - `OWNER-CONFIRM.md`: the owner approved the site in general. The two Agfa names still do not match the labels in their photos.
 - Real photos of the team, workshop and visits, and larger part photos.
 - Unused files in `src/assets` can be removed.
+
+## Launch status, 23 Dec 2026
+
+**Where it is:** branch `redesign/v5`, built and published by Netlify project `dashing-sundae-85c0db` (team "Stalin Space", BITS email account). `UGS_LIVE=true`. Production is public; deploy previews are private.
+
+**Done**
+- https://dashing-sundae-85c0db.netlify.app is live. Home, Contact, Products and the not-found page checked.
+- Form detection on. One test enquiry (name starts "TEST") was accepted and stored; delete it from Netlify Forms when convenient.
+- Domain added (primary `universalgraphicservices.com`, www redirects). GoDaddy DNS changed; Netlify reports DNS verification successful.
+
+**Waiting**
+- HTTPS certificate: not issued yet at time of writing. The custom domain did not load until it is.
+- Email alert to info@universalgraphicservices.com: saved, but someone must click Netlify's confirmation link in that inbox. Until then enquiries are only stored in Netlify Forms.
+
+**Known issue**
+- Netlify's "Powered by Netlify" badge covers the "Write" button on phone screens. Owner to decide whether to turn it off (Project configuration).
+
+**DNS (rollback)**
+- A @: now `75.2.60.5`, was "WebsiteBuilder Site".
+- CNAME www: now `dashing-sundae-85c0db.netlify.app`, was `universalgraphicservices.com.`
+- Not touched: NS, MX (Google), TXT (site verification, SPF, DMARC), other CNAMEs.
+
+**Next**
+1. Load https://universalgraphicservices.com and www once the certificate is issued.
+2. Confirm the info@ alert, send one more test and check the inbox.
+3. Submit the sitemap in Google Search Console.
+4. Confirm Agfa model names and the WhatsApp number (see OWNER-CONFIRM.md).
+
+An empty, unused Netlify project `universal-graphic-services` was created by mistake on the other account; delete only with the owner's OK.
