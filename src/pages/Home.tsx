@@ -7,7 +7,7 @@ import AboutContent from "../components/AboutContent";
 import ContactDetails from "../components/ContactDetails";
 import EnquiryForm from "../components/EnquiryForm";
 import { ProductCard } from "../components/ProductCard";
-import ServiceGrid from "../components/ServiceGrid";
+import { ServiceCards } from "../components/ServiceGrid";
 import { findProduct, groupPath, groups } from "../data/catalogue";
 import { products } from "../data/products";
 import { useEnquiry } from "../enquiry";
@@ -90,13 +90,15 @@ export default function Home() {
       </section>
 
       <section className="section dark">
-        <div className="wrap service-split">
+        <div className="wrap service-split home-services">
           <img src={servicePhoto} width={1200} height={896} alt="" loading="lazy" />
           <div>
             <p className="chip glass coral">What we offer</p>
-            <h2>Complete service solutions.</h2>
-            <Link className="button" href="/services">Request a service <ArrowRight size={18} aria-hidden="true" /></Link>
-            <ServiceGrid />
+            <div className="service-head">
+              <h2>Complete service solutions.</h2>
+              <Link className="button" href="/services">See all services <ArrowRight size={18} aria-hidden="true" /></Link>
+            </div>
+            <ServiceCards />
           </div>
         </div>
       </section>

@@ -12,7 +12,7 @@ export default function Services() {
       <section className="section light-services">
         <div className="wrap service-split">
           <img src={servicePhoto} width={1200} height={896} alt="" />
-          <ServiceGrid detailed />
+          <ServiceGrid />
         </div>
         <div className="wrap"><Breakdown /></div>
       </section>

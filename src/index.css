@@ -185,7 +185,15 @@ address span { display: block; }
 /* ---------- Services ---------- */
 .service-split { display: grid; gap: var(--s6); }
 .service-split > img { width: 100%; border: 1px solid rgb(255 255 255 / 0.15); border-radius: var(--r-lg); }
-.service-split h2 + .button { margin-block: var(--s5); }
+.service-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s4); margin-bottom: var(--s5); }
+.service-cards li { position: relative; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 0 var(--s3); transition: border-color var(--motion), background-color var(--motion); }
+.service-cards li:hover { border-color: rgb(255 255 255 / 0.42); background: #282c30; }
+.service-cards button { text-align: left; }
+.service-cards button::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
+.service-cards button:focus-visible { outline: 0; }
+.service-cards button:focus-visible::after { outline: 3px solid var(--white); outline-offset: 3px; }
+.service-cards svg { margin-top: 3px; color: var(--on-dark-muted); }
+.service-cards p { grid-column: 1 / -1; }
 .services { display: grid; gap: var(--s3); }
 .services li { padding: var(--s5); border: 1px solid var(--dark-rule); border-radius: var(--r); background: var(--elevated); }
 .services p { margin-top: var(--s2); font-size: 15px; line-height: 1.5; color: var(--on-dark-muted); }
@@ -345,6 +353,11 @@ select { appearance: none; padding-right: 44px; background: var(--field) url("da
   .range-tools .button { min-height: 44px; padding-inline: 20px; font-size: 14px; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .service-split { grid-template-columns: 5fr 7fr; gap: var(--s7); align-items: center; }
+  .home-services { align-items: stretch; }
+  .home-services > img { height: 100%; min-height: 0; object-fit: cover; object-position: 62% 50%; }
+  .home-services > div { display: flex; flex-direction: column; }
+  .home-services .services { flex: 1; gap: var(--s4); }
+  .service-head .button { min-height: 44px; padding-inline: 20px; font-size: 14px; }
   .light-services .service-split { align-items: start; }
   .light-services .service-split > img { position: sticky; top: 104px; }
   .filters { display: flex; align-items: center; }

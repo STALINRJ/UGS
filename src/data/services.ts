@@ -31,3 +31,28 @@ export const services: Service[] = [
     category: "Spare Parts",
   },
 ];
+
+/** Home shows four short cards. Repair comes first, because a stopped machine is the most urgent visit.
+    The Services page lists all five services in full. */
+export const homeServices: Service[] = [
+  {
+    title: "Maintenance and repair",
+    desc: "Scheduled servicing, fault diagnosis and part replacement, as one-off visits or an annual contract.",
+    category: "Machine Service",
+  },
+  {
+    title: "Installation and commissioning",
+    desc: "New and pre-owned equipment set up, connected to your workflow and checked before handover.",
+    category: "Machine Installation",
+  },
+  {
+    title: "Spares supply",
+    desc: "Pumps, brushes, filters and heaters, checked for compatibility before you order.",
+    category: "Spare Parts",
+  },
+  {
+    title: "System modernisation",
+    desc: "Upgrades to workflow, software and existing plate lines to extend equipment life.",
+    category: "Technical Support",
+  },
+];
