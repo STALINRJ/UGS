@@ -1,15 +1,21 @@
 import type { ReactNode } from "react";
+import hero from "../assets/hero.webp";
 
-interface Props { title: ReactNode; lead?: string; image: string }
+interface Props { label: string; title: string; lead?: string; children?: ReactNode }
 
-/** The dark banner at the top of every page except Home and product pages. */
-export default function PageHead({ title, lead, image }: Props) {
+/** The dark banner at the top of the inner pages. */
+export default function PageHead({ label, title, lead, children }: Props) {
   return (
-    <div className="page-head" style={{ backgroundImage: `url(${image})` }}>
+    <section className="page-head">
+      <img src={hero} alt="" />
       <div className="wrap">
-        <h1 tabIndex={-1}>{title}</h1>
-        {lead && <p className="lead">{lead}</p>}
+        <div>
+          <p className="chip glass"><i aria-hidden="true" />{label}</p>
+          <h1 tabIndex={-1}>{title}</h1>
+          {lead && <p className="lead">{lead}</p>}
+        </div>
+        {children}
       </div>
-    </div>
+    </section>
   );
 }

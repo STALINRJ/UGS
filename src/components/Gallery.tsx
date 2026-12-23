@@ -47,7 +47,7 @@ export default function Gallery({ product, index, onChange }: Props) {
       <div className="swipe" {...swipe}><Photo id={id} alt={alt} sizes="(min-width: 1024px) 720px, 100vw" eager /></div>
       <div className="gallery-bar">
         {controls}
-        <button type="button" className="text-link" onClick={() => dialog.current?.showModal()}>
+        <button type="button" className="link" onClick={() => dialog.current?.showModal()}>
           <Maximize2 size={18} aria-hidden="true" /> View full screen
         </button>
       </div>

@@ -60,15 +60,12 @@ def tile(name, src, size, grade, dark=.0, x=.5, y=.5, zoom=1.0, wash=(1, 1, 1)):
     lum = a.mean(axis=2, keepdims=True); a = (a*(1-dark)+lum*np.array(grade, np.float32)*dark)
     save(name, np.clip(a, 0, 1)**1.25*235*np.array(wash), 82)
 S = 'originals/catalogue/'
-tile('tile-parts', S+'spares/RaptorPlus_Chemfree_gears_4.jpg.webp', (1000, 660), (.42, .42, 1.25), .42, zoom=1.18, y=.4, wash=(.55, .53, .98))
-tile('tile-consumables', S+'Products/CONSUMABLES/Offset Blanket.jpg.webp', (900, 420), (1.15, .7, .55), .30, y=.35)
-tile('tile-services', S+'Products/Processor/hd.jpg.webp', (900, 420), (.95, .9, .88), .45, y=.6)
+tile('service-photo', S+'Products/Processor/hd.jpg.webp', (1000, 750), (.95, .9, .88), .5, x=.62, wash=(.8, .78, .76))
 def studio(name, size, items, pos=.68):
     w, h = size; y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     b = 20 + 58*np.exp(-((x-w*pos)/(w*.36))**2 - ((y-h*.72)/(h*.42))**2); a = np.dstack([b*1.05, b, b*.98]).astype(np.float32)
     global W, H; ow, oh = W, H; W, H = w, h
     for it in items: place(a, **it)
     W, H = ow, oh; save(name, a, 82)
-studio('tile-machines', (900, 420), [dict(file='screen-ctp.webp', x=430, bottom=352, height=262, bright=.86)])
 P = dict(bright=.92)
 studio('tile-identify', (900, 420), [dict(file='pump-5520084085.webp', x=560, bottom=250, height=185, **P), dict(file='processor-spare-05.webp', x=430, bottom=215, height=140, **P), dict(file='ctp-plate-processor-brush.webp', x=420, bottom=400, height=135, **P), dict(file='snap-clips.webp', x=745, bottom=405, height=150, **P)])

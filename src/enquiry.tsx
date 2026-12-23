@@ -8,14 +8,14 @@ export interface EnquiryForm {
   /** Typed by the visitor. */
   reference: string;
   name: string;
-  email: string;
-  phone: string;
+  /** A phone number or an email address. */
+  contact: string;
   company: string;
   message: string;
 }
 
 const empty: EnquiryForm = {
-  category: "", linkedProduct: "", reference: "", name: "", email: "", phone: "", company: "", message: "",
+  category: "", linkedProduct: "", reference: "", name: "", contact: "", company: "", message: "",
 };
 
 const PART_HELP = "Machine make and model:\nNumber printed on the part:\nWhere it sits on the machine:\n\nI will attach a photo of the part to this email.";

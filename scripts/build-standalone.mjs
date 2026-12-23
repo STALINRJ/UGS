@@ -16,7 +16,7 @@ for (const [id, { widths }] of Object.entries(images)) {
 const files = await readdir(`${out}/parts/assets`);
 const read = (ext) => readFile(`${out}/parts/assets/${files.find((file) => file.endsWith(ext))}`, "utf8");
 let css = await read(".css");
-for (const font of ["bebas-neue", "manrope-variable"]) {
+for (const font of ["space-grotesk", "instrument-sans", "space-mono"]) {
   css = css.replace(`/fonts/${font}.woff2`, await dataUri(`public/fonts/${font}.woff2`, "font/woff2"));
 }
 const js = (await read(".js")).replaceAll("</script", "<\\/script");

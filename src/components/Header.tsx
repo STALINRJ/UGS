@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Menu, Phone, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import logo from "../assets/logo-on-black.webp";
 import { useEnquiry } from "../enquiry";
 import { Link, useRoute } from "../router";
@@ -46,23 +46,23 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <div className="wrap header-row">
+      <div className="pill-bar">
         <Link className="brand" href="/" onClick={close}>
           <img src={logo} width={640} height={199} alt="Universal Graphic Services, home" />
         </Link>
-        <a className="icon-button phone-only" href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}>
-          <Phone size={22} aria-hidden="true" />
+        <a className="round phone-only" href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}>
+          <Phone size={18} aria-hidden="true" />
         </a>
         <button
           ref={toggle}
           type="button"
-          className="icon-button phone-only"
+          className="round red-round phone-only"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
         <nav id="site-nav" className={open ? "site-nav is-open" : "site-nav"} aria-label="Main">
           {links.map((link) => (
@@ -70,10 +70,8 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <a className="nav-phone" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> {PHONE_DISPLAY}</a>
-          <button type="button" className="button" onClick={() => { close(); start("General Enquiry"); }}>
-            Get in touch <ArrowRight size={18} aria-hidden="true" />
-          </button>
+          <a className="nav-phone mono" href={PHONE_HREF}><Phone size={15} aria-hidden="true" /> {PHONE_DISPLAY}</a>
+          <button type="button" className="button" onClick={() => { close(); start("General Enquiry"); }}>Get in touch</button>
         </nav>
       </div>
     </header>

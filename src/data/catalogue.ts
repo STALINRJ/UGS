@@ -2,23 +2,23 @@ import { categoryLabels, products, type Category, type Product } from "./product
 
 export interface Group { slug: string; label: string; categories: Category[] }
 
-/** The groups a visitor browses by. The same three appear on Home, Products and in the footer. */
+/** The categories a visitor browses by, in the order the tabs show them. */
 export const groups: Group[] = [
-  { slug: "machines", label: "Machines", categories: ["CTP", "PROCESSOR"] },
+  { slug: "ctp", label: "CTP equipment", categories: ["CTP"] },
+  { slug: "processors", label: "Processors", categories: ["PROCESSOR"] },
+  { slug: "software", label: "Software", categories: ["SOFTWARE"] },
+  { slug: "consumables", label: "Consumables", categories: ["CONSUMABLES"] },
   { slug: "spare-parts", label: "Spare parts", categories: ["SPARE PARTS"] },
+];
+
+/** Wider filters, used by links on Home. */
+const widerFilters: Group[] = [
+  { slug: "machines", label: "Machines", categories: ["CTP", "PROCESSOR"] },
   { slug: "consumables-and-software", label: "Consumables and software", categories: ["CONSUMABLES", "SOFTWARE"] },
 ];
 
-/** Narrower filters from the previous site. Their shared links still work. */
-const olderFilters: Group[] = [
-  { slug: "ctp", label: "CTP machines", categories: ["CTP"] },
-  { slug: "processors", label: "Plate processors", categories: ["PROCESSOR"] },
-  { slug: "consumables", label: "Consumables", categories: ["CONSUMABLES"] },
-  { slug: "software", label: "Software", categories: ["SOFTWARE"] },
-];
-
 export const filterFromSlug = (slug: string | null) =>
-  [...groups, ...olderFilters].find((group) => group.slug === slug);
+  [...groups, ...widerFilters].find((group) => group.slug === slug);
 export const groupPath = (slug: string) => `/products?category=${slug}`;
 export const groupOf = (product: Product) => groups.find((group) => group.categories.includes(product.cat))!;
 

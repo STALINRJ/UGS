@@ -8,20 +8,21 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <img className="footer-logo" src={logo} width={640} height={199} alt="Universal Graphic Services" loading="lazy" />
-          <p>Engineering Print. Powering Performance.</p>
+          <img src={logo} width={640} height={199} alt="Universal Graphic Services" loading="lazy" />
+          <p className="mono coral">Let us grow together.</p>
+          <p>Prepress equipment, spare parts, consumables, software and engineering support.</p>
         </div>
-        <nav aria-label="Products">
-          <h2>Products</h2>
-          <Link href="/products">All products</Link>
-          {groups.map((group) => <Link key={group.slug} href={groupPath(group.slug)}>{group.label}</Link>)}
-        </nav>
         <nav aria-label="Company">
-          <h2>Company</h2>
+          <h2>Quick links</h2>
+          <Link href="/">Home</Link>
+          <Link href="/about">About us</Link>
           <Link href="/services">Services</Link>
-          <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>
+        </nav>
+        <nav aria-label="Products">
+          <h2>Products</h2>
+          {groups.map((group) => <Link key={group.slug} href={groupPath(group.slug)}>{group.label}</Link>)}
         </nav>
         <div>
           <h2>Contact</h2>

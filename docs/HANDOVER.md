@@ -2,10 +2,12 @@
 
 **Updated:** 23 December 2026
 **Branch:** `redesign/v5`, from `redesign/premium-v4`. Local commits only: not pushed, merged or deployed.
-**Status:** Design direction set by Stalin on 23 December: like the original Bolt site. The site now uses that look: dark workshop hero, Bebas Neue capitals in white and red, photo tiles, white product cards. Waiting for his review. Two earlier looks were rejected (plain white v5; the A/B/C directions).
+**Status:** The site now follows Stalin's own Stitch design (final export, 23 December): Space Grotesk, Instrument Sans and Space Mono, glass pill menu, rounded white cards, charcoal and cool grey. Waiting for his review. The Bolt-style version before it is commit `3627fd2`.
 
 ## Done
-- All pages rebuilt in the Bolt style. Reference: `main` branch code and `src/assets/image.png`. The live Bolt link blocks automated visits, and the Stitch screens have not been seen.
+- Stitch design system applied to every page. Its token file is in `design-directions/stitch/`.
+- Changed from Stitch on purpose: real photos for all 23 products (its catalogue repeats photos), a working form, the real CRON machine in the hero, the street address, no repeated "Ask UGS" line on cards, and no "genuine", "verified" or "laser calibration" claims.
+- Home keeps Stitch's order. Phones show a shorter About with a link to the full page.
 - About page uses the full text Stalin supplied on 23 December, including Vision and Mission. It replaces the older locked text.
 - Hero and tiles are made by `scripts/build-scenes.py` from the real photos. The room is drawn; the machines are real.
 - Left out from Bolt because unconfirmed: 30+ years, 5000+ customers, 50K+ parts, 24/7, Pan India, OEM, and the brand-support list.
@@ -20,8 +22,8 @@
 - Removed Supabase, Tailwind, PostCSS and Autoprefixer. Nothing used them.
 
 ## Tested on the production build (Chromium)
-Pass: all 23 products open with their own title and photo; search, filters, refresh, back, old links; form errors; typed text kept when the product changes; no sideways scroll at 360, 390, 768, 1024 and 1440 px.
-Not tested yet: real email apps, Firefox, Safari, real phones, screen readers, Lighthouse, 1920 px.
+Pass: all 23 products open with their own title and photo; search, filters, refresh, back, old links; form errors; typed text kept when the product changes; no sideways scroll at 360, 390, 768, 1024, 1440 and 1920 px.
+Not tested yet: real email apps, Firefox, Safari, real phones, screen readers, Lighthouse.
 
 ## Blockers
 - Owner answers: `OWNER-CONFIRM.md`

@@ -61,7 +61,16 @@ await sharp("originals/logos/white-without-tagline.png")
   .trim({ background: "#fff", threshold: 24 }).resize({ width: 640 })
   .linear(1.03, 0) // lifts the file's off-white (254) to pure white
   .webp({ quality: 92 }).toFile("src/assets/logo-on-white.webp");
-await sharp("originals/logos/black-without-tagline.png")
-  .trim({ background: "#000", threshold: 24 }).resize({ width: 640 })
+/* The dark version comes on solid black. Black becomes transparent; the artwork stays the same. */
+const { data: ink, info: size } = await sharp("originals/logos/black-without-tagline.png")
+  .trim({ background: "#000", threshold: 24 }).resize({ width: 640 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+const clear = Buffer.alloc(size.width * size.height * 4);
+for (let p = 0; p < size.width * size.height; p++) {
+  const rgb = [ink[p * 3], ink[p * 3 + 1], ink[p * 3 + 2]];
+  const alpha = Math.max(...rgb) < 10 ? 0 : Math.max(...rgb);
+  for (let c = 0; c < 3; c++) clear[p * 4 + c] = alpha ? Math.min(255, Math.round((rgb[c] * 255) / alpha)) : 0;
+  clear[p * 4 + 3] = alpha;
+}
+await sharp(clear, { raw: { width: size.width, height: size.height, channels: 4 } })
   .webp({ quality: 92 }).toFile("src/assets/logo-on-black.webp");
 console.log(`${map.length} photos written`);

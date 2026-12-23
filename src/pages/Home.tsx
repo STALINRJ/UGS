@@ -1,44 +1,35 @@
-import { ArrowRight, Award, Clock, Phone, Settings, Wrench } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import heroPhone from "../assets/hero-phone.webp";
 import hero from "../assets/hero.webp";
-import consumables from "../assets/tile-consumables.webp";
-import identify from "../assets/tile-identify.webp";
-import machines from "../assets/tile-machines.webp";
-import parts from "../assets/tile-parts.webp";
-import servicesImage from "../assets/tile-services.webp";
-import Breakdown from "../components/Breakdown";
+import servicePhoto from "../assets/service-photo.webp";
+import AboutContent from "../components/AboutContent";
 import ContactDetails from "../components/ContactDetails";
 import EnquiryForm from "../components/EnquiryForm";
-import ProductCard from "../components/ProductCard";
-import Qcis from "../components/Qcis";
+import { ProductCard } from "../components/ProductCard";
 import ServiceGrid from "../components/ServiceGrid";
-import { about } from "../data/about";
-import { findProduct, groupPath } from "../data/catalogue";
+import { findProduct, groupPath, groups } from "../data/catalogue";
 import { products } from "../data/products";
+import { useEnquiry } from "../enquiry";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Link } from "../router";
-import { PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
 
-const facts = [
-  { icon: Award, title: "Nearly two decades", text: "in imaging technology" },
-  { icon: Settings, title: "Machines and spares", text: "new and pre-owned CTP" },
-  { icon: Wrench, title: "Engineering support", text: "installation to repair" },
-  { icon: Clock, title: "Mon – Sat", text: "9:00 AM – 7:00 PM" },
-];
-const tiles = [
-  { title: "Spare parts", text: "Pumps, heaters, brushes, filters and drive parts for plate processors and CTP.", image: parts, href: groupPath("spare-parts") },
-  { title: "Machines", text: "New and pre-owned CTP machines, and plate processors.", image: machines, href: groupPath("machines") },
-  { title: "Services", text: "Installation, maintenance, repair and upgrades.", image: servicesImage, href: "/services" },
-  { title: "Consumables and software", text: "Offset blankets and RIP software.", image: consumables, href: groupPath("consumables-and-software") },
-  { title: "Identify a part", text: "Send a photo. You don’t need to know its name.", image: identify, href: "/products#part-help" },
+const pillars = [
+  { label: "Imaging", title: "CTP platesetters", text: "New CRON and pre-owned Agfa, ECRM, FUJIFILM and SCREEN systems.", href: groupPath("ctp") },
+  { label: "Processing", title: "Plate processors", text: "Glunz & Jensen and other offset plate processors.", href: groupPath("processors") },
+  { label: "Workflow", title: "RIP and consumables", text: "RIP software and offset blankets.", href: groupPath("consumables-and-software") },
+  { label: "Uptime", title: "Spare parts", text: "Pumps, filters, heaters, brushes and drive parts.", href: groupPath("spare-parts") },
 ];
 const featured = [
-  "cron-ctp-h-series", "screen-ctp", "ecrm-ctp", "glunz-and-jensen-offset-processor",
-  "iwaki-kbr-3xau3m-bellows-pump", "ctp-plate-processor-brush", "can-ld-components", "offset-blanket",
+  "cron-ctp-h-series", "screen-ctp", "glunz-and-jensen-offset-processor",
+  "ctp-plate-processor-brush", "offset-blanket", "iwaki-kbr-3xau3m-bellows-pump",
 ].flatMap((slug) => findProduct(slug) ?? []);
-const brands = ["CRON", "Agfa", "SCREEN", "FUJIFILM", "ECRM", "Glunz & Jensen", "IWAKI"];
 
 export default function Home() {
+  const { start } = useEnquiry();
+  const [tab, setTab] = useState("");
+  const group = groups.find((item) => item.slug === tab);
+  const shown = group ? products.filter((product) => group.categories.includes(product.cat)).slice(0, 6) : featured;
   usePageMeta(
     "Prepress and CTP equipment, spares and service, Bangalore",
     "CTP machines, spares and consumables for printers. Universal Graphic Services installs, services and upgrades prepress systems from Bangalore.",
@@ -52,78 +43,70 @@ export default function Home() {
         </picture>
         <div className="wrap">
           <div className="hero-text">
-            <h1 tabIndex={-1}>Engineered for <br />perfect <em>print.</em></h1>
+            <p className="chip glass"><i aria-hidden="true" />Prepress technology, Bengaluru</p>
+            <h1 tabIndex={-1}>Precision for every stage of prepress.</h1>
             <p className="lead">
-              CTP machines, spares and consumables for printers. We install, service and upgrade the prepress systems you run.
+              Prepress equipment, compatible spare parts, consumables and expert engineering support, to keep your plate line running smoothly.
             </p>
             <div className="actions">
-              <Link className="button" href="/products">Explore products <ArrowRight size={18} aria-hidden="true" /></Link>
-              <a className="button outline" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> {PHONE_DISPLAY}</a>
+              <Link className="button" href="/products">Explore solutions <ArrowRight size={18} aria-hidden="true" /></Link>
+              <button type="button" className="button ghost" onClick={() => start("Technical Support")}>Talk to engineering</button>
             </div>
           </div>
-          <ul className="facts-bar">
-            {facts.map(({ icon: Icon, title, text }) => (
-              <li key={title}><Icon size={28} aria-hidden="true" /><span><b>{title}</b>{text}</span></li>
+          <div className="pillars">
+            {pillars.map((pillar) => (
+              <Link key={pillar.title} href={pillar.href}>
+                <span className="mono coral">{pillar.label}</span>
+                <ArrowUpRight size={18} aria-hidden="true" />
+                <strong>{pillar.title}</strong>
+                <span className="pillar-text">{pillar.text}</span>
+              </Link>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
-      <section className="wrap tiles" aria-label="What we offer">
-        {tiles.map((tile) => (
-          <Link key={tile.title} className="tile" href={tile.href}>
-            <img src={tile.image} alt="" loading="lazy" />
-            <span className="tile-text">
-              <strong>{tile.title}</strong>
-              <span>{tile.text}</span>
-              <span className="more">Explore <ArrowRight size={16} aria-hidden="true" /></span>
-            </span>
-          </Link>
-        ))}
-      </section>
+      <section className="section"><div className="wrap"><AboutContent onHome /></div></section>
 
-      <section className="wrap why">
-        <div className="panel">
-          <div className="why-head">
-            <h2>Your trusted partner in <em>prepress technology.</em></h2>
+      <section className="section cool">
+        <div className="wrap">
+          <div className="range-head">
             <div>
-              <p>{about.intro[0]}</p>
-              <Link className="more" href="/about">About UGS <ArrowRight size={16} aria-hidden="true" /></Link>
+              <p className="chip white">Our products</p>
+              <h2>Explore our range</h2>
+            </div>
+            <div className="range-tools">
+              <div className="tabs" role="group" aria-label="Product categories">
+                <button type="button" aria-pressed={!tab} onClick={() => setTab("")}>All</button>
+                {groups.map((item) => (
+                  <button key={item.slug} type="button" aria-pressed={tab === item.slug} onClick={() => setTab(item.slug)}>{item.label}</button>
+                ))}
+              </div>
+              <Link className="button dark" href={tab ? groupPath(tab) : "/products"}>Full catalogue <ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
           </div>
-          <Qcis />
-        </div>
-        <Breakdown />
-      </section>
-
-      <section className="wrap section">
-        <div className="section-head">
-          <h2>Explore our <em>range</em></h2>
-          <Link className="more" href="/products">See all {products.length} products <ArrowRight size={16} aria-hidden="true" /></Link>
-        </div>
-        <div className="grid">{featured.map((product) => <ProductCard key={product.title} product={product} />)}</div>
-        <div className="brands">
-          <span>Brands in our catalogue</span>
-          <ul>{brands.map((brand) => <li key={brand}>{brand}</li>)}</ul>
+          <div className="grid">{shown.map((product) => <ProductCard key={product.title} product={product} />)}</div>
         </div>
       </section>
 
-      <section className="dark section">
+      <section className="section dark">
         <div className="wrap service-split">
+          <img src={servicePhoto} width={1000} height={750} alt="Plate processor with its covers open for service" loading="lazy" />
           <div>
-            <h2>Complete service <em>solutions.</em></h2>
-            <p className="lead">From installation to modernization, our engineers keep prepress systems running.</p>
-            <Link className="button" href="/services">See all services <ArrowRight size={18} aria-hidden="true" /></Link>
+            <p className="chip glass coral">What we offer</p>
+            <h2>Complete service solutions.</h2>
+            <Link className="button" href="/services">Request a service <ArrowRight size={18} aria-hidden="true" /></Link>
+            <ServiceGrid />
           </div>
-          <ServiceGrid />
         </div>
       </section>
 
-      <section className="dark contact section" id="enquire">
+      <section className="section" id="enquire">
         <div className="wrap contact-split">
           <div>
-            <h2>Let us grow <em>together.</em></h2>
-            <p className="lead">Tell us about your machine or the part you need. For a breakdown, calling is fastest.</p>
+            <p className="chip white">Get in touch</p>
+            <h2>Let’s work together.</h2>
+            <p className="lead">Have a question or need a quote? Share your machine model, part number or requirement. For a breakdown, calling is fastest.</p>
             <ContactDetails />
           </div>
           <EnquiryForm />

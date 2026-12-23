@@ -143,8 +143,8 @@ export const products: Product[] = [
 ];
 
 export const categoryLabels: Record<Category, string> = {
-  CTP: "CTP machine",
-  PROCESSOR: "Plate processor",
+  CTP: "CTP equipment",
+  PROCESSOR: "Processor",
   "SPARE PARTS": "Spare part",
   CONSUMABLES: "Consumable",
   SOFTWARE: "Software",
