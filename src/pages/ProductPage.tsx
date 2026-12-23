@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowRight, Phone } from "lucide-react";
 import Gallery from "../components/Gallery";
 import ProductCard from "../components/ProductCard";
 import { enquiryTopic, groupOf, groupPath } from "../data/catalogue";
@@ -44,9 +45,9 @@ export default function ProductPage({ product }: { product: Product }) {
                 className="button"
                 onClick={() => start(enquiryTopic(product), product.unidentified ? `${product.title}, photo ${photo + 1}` : product.title)}
               >
-                Enquire about this {isMachine ? "machine" : product.cat === "SPARE PARTS" ? "part" : "product"}
+                Enquire about this {isMachine ? "machine" : product.cat === "SPARE PARTS" ? "part" : "product"} <ArrowRight size={18} aria-hidden="true" />
               </button>
-              <a className="button outline" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
+              <a className="button outline" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> {PHONE_DISPLAY}</a>
             </div>
             <p className="small">{HOURS}</p>
             {product.specs?.length ? (
@@ -73,8 +74,8 @@ export default function ProductPage({ product }: { product: Product }) {
       {related.length > 0 && (
         <section className="wrap section">
           <div className="section-head">
-            <h2>{isMachine ? "Other machines" : "Other spare parts"}</h2>
-            <Link className="text-link" href={groupPath(group.slug)}>See all {group.label.toLowerCase()}</Link>
+            <h2>{isMachine ? <>Other <em>machines</em></> : <>Other <em>spare parts</em></>}</h2>
+            <Link className="more" href={groupPath(group.slug)}>See all {group.label.toLowerCase()} <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <div className="grid">{related.map((item) => <ProductCard key={item.title} product={item} />)}</div>
         </section>

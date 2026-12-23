@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent, type HTMLAttributes } from "react";
+import { ArrowRight } from "lucide-react";
 import { useEnquiry, type EnquiryForm as Form } from "../enquiry";
 import { Link } from "../router";
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
@@ -111,7 +112,7 @@ export default function EnquiryForm() {
         </select>
         {error("category")}
       </div>
-      {input("reference", "Product, model or part number (optional)")}
+      {input("reference", "Product or part number (optional)")}
       {input("name", "Your name", "text", "name")}
       {input("company", "Company (optional)", "text", "organization")}
       <fieldset>
@@ -125,7 +126,7 @@ export default function EnquiryForm() {
         {error("message")}
       </div>
       <div className="wide submit-row">
-        <button type="submit" className="button">Prepare email</button>
+        <button type="submit" className="button">Prepare email <ArrowRight size={18} aria-hidden="true" /></button>
         <p>
           This opens a draft in your email app. Nothing is sent until you press send there. Read
           our <Link href="/privacy">privacy notice</Link>.

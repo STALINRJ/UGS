@@ -13,7 +13,7 @@ im=cv2.imread(R+'Processor/GLUNZ &JENSEN OFFSET PROCESSOR.jpg.webp');h,w=im.shap
 a=soft(h,w,sil(im,232),[(160,0),(1010,0),(1010,312),(953,312),(950,523),(617,588),(377,528),(363,381),(160,381)]);ys,xs=np.where(a>9);o=np.dstack([im,a])[ys.min():ys.max()+1,xs.min():xs.max()+1]
 cv2.imwrite('img/glunz-hero.webp',o,[1*cv2.IMWRITE_WEBP_QUALITY,92]);G=o
 im=cv2.imread(R+'CTP/New CRON/CRON CTP- H Series.jpg.webp');h,w=im.shape[:2]
-cut=[(0,0),(1600,0),(1600,640),(1513,706),(1166,950),(980,849),(972,858),(652,1026),(236,684),(200,640),(0,600)]
+cut=[(0,0),(1600,0),(1600,640),(1513,706),(1166,950),(980,849),(965,843),(917,836),(917,880),(652,1026),(236,684),(200,640),(0,600)]
 a=soft(h,w,sil(im,200),cut);Y,X=slice(28,1062),slice(30,1545)
 cv2.imwrite('img/cron-hero.webp',np.dstack([im,a])[Y,X],[cv2.IMWRITE_WEBP_QUALITY,90]);cv2.imwrite('img/cron-shadow.webp',im[Y,X],[cv2.IMWRITE_WEBP_QUALITY,80])
 def on(o,bg):

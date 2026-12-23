@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
-import logo from "../assets/logo-on-white.webp";
+import { ArrowRight, Menu, Phone, X } from "lucide-react";
+import logo from "../assets/logo-on-black.webp";
 import { useEnquiry } from "../enquiry";
 import { Link, useRoute } from "../router";
 import { PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
 
 const links = [
   { label: "Home", href: "/" },
+  { label: "About us", href: "/about" },
   { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+    { label: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
@@ -48,7 +48,7 @@ export default function Header() {
     <header className="site-header">
       <div className="wrap header-row">
         <Link className="brand" href="/" onClick={close}>
-          <img src={logo} width={640} height={188} alt="Universal Graphic Services, home" />
+          <img src={logo} width={640} height={199} alt="Universal Graphic Services, home" />
         </Link>
         <a className="icon-button phone-only" href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}>
           <Phone size={22} aria-hidden="true" />
@@ -70,9 +70,9 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <a className="nav-phone" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
-          <button type="button" className="button outline" onClick={() => { close(); start("General Enquiry"); }}>
-            Enquire
+          <a className="nav-phone" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> {PHONE_DISPLAY}</a>
+          <button type="button" className="button" onClick={() => { close(); start("General Enquiry"); }}>
+            Get in touch <ArrowRight size={18} aria-hidden="true" />
           </button>
         </nav>
       </div>

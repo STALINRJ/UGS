@@ -1,3 +1,5 @@
+import machines from "../assets/tile-machines.webp";
+import PageHead from "../components/PageHead";
 import PartHelp from "../components/PartHelp";
 import ProductCard from "../components/ProductCard";
 import { filterFromSlug, groups, matchesSearch } from "../data/catalogue";
@@ -31,8 +33,9 @@ export default function Products() {
   const isActive = (categories: string[]) => filter?.categories.every((item) => categories.includes(item)) ?? false;
 
   return (
-    <div className="wrap page">
-      <h1 tabIndex={-1}>Products</h1>
+    <>
+    <PageHead title={<>Explore our <em>range</em></>} lead="CTP machines, plate processors, spare parts, consumables and software." image={machines} />
+    <div className="wrap section products-page">
       <div className="filters">
         <div className="search">
           <label htmlFor="product-search">Search by name, model or part number</label>
@@ -86,5 +89,6 @@ export default function Products() {
       )}
       <PartHelp />
     </div>
+    </>
   );
 }

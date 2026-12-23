@@ -6,6 +6,7 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 - [ ] "Nearly two decades of experience" (About, Home). Other drafts said 30+ years.
 - [ ] Phone +91 97411 01035, email info@universalgraphicservices.com, the address, and Mon – Sat 9:00 AM – 7:00 PM. The business cards in Drive show the same phone and email. Five show "52-5A-6"; card 06 was read automatically as "952-5A-6", so check that card.
 - [ ] The two CRON machines are sold brand new. The other five CTP machines are pre-owned. All seven are available.
+- [ ] "Brands in our catalogue" on Home names CRON, Agfa, SCREEN, FUJIFILM, ECRM, Glunz & Jensen and IWAKI. Is this wording fine with your suppliers?
 - [ ] The five services, including on-site repair and annual maintenance contracts.
 - [ ] UGS owns, or may use, every product photo.
 
@@ -24,7 +25,6 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 - [ ] The relationship with CRON, and how we may describe it.
 - [ ] Which machine brands UGS services, and which areas engineers visit.
 - [ ] Who answers enquiries, and is the number on WhatsApp?
-- [ ] Should Vision and Mission return to About?
 
 ## Files we need
 - [ ] The logo as a real vector file (SVG or PDF). The logo sheet mentions these formats, but only PNGs were supplied.

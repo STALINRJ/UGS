@@ -1,25 +1,42 @@
+import { ArrowRight, Award, Clock, Phone, Settings, Wrench } from "lucide-react";
+import heroPhone from "../assets/hero-phone.webp";
+import hero from "../assets/hero.webp";
+import consumables from "../assets/tile-consumables.webp";
+import identify from "../assets/tile-identify.webp";
+import machines from "../assets/tile-machines.webp";
+import parts from "../assets/tile-parts.webp";
+import servicesImage from "../assets/tile-services.webp";
 import Breakdown from "../components/Breakdown";
 import ContactDetails from "../components/ContactDetails";
 import EnquiryForm from "../components/EnquiryForm";
-import Photo from "../components/Photo";
 import ProductCard from "../components/ProductCard";
-import { aboutIntro, clients, qcis } from "../data/about";
+import Qcis from "../components/Qcis";
+import ServiceGrid from "../components/ServiceGrid";
+import { about } from "../data/about";
 import { findProduct, groupPath } from "../data/catalogue";
 import { products } from "../data/products";
-import { services } from "../data/services";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Link } from "../router";
 import { PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
 
-const offers = [
-  { title: "Machines", text: "New and pre-owned CTP machines, and plate processors.", image: "glunz-jensen-offset-processor", href: groupPath("machines") },
-  { title: "Spare parts", text: "Pumps, heaters, brushes, filters and drive parts.", image: "iwaki-kbr-3xau3m-bellows-pump", href: groupPath("spare-parts") },
-  { title: "Consumables and software", text: "Offset blankets and RIP software.", image: "offset-blanket", href: groupPath("consumables-and-software") },
-  { title: "Services", text: "Installation, maintenance, repair and upgrades.", image: "plate-processor", href: "/services" },
+const facts = [
+  { icon: Award, title: "Nearly two decades", text: "in imaging technology" },
+  { icon: Settings, title: "Machines and spares", text: "new and pre-owned CTP" },
+  { icon: Wrench, title: "Engineering support", text: "installation to repair" },
+  { icon: Clock, title: "Mon – Sat", text: "9:00 AM – 7:00 PM" },
+];
+const tiles = [
+  { title: "Spare parts", text: "Pumps, heaters, brushes, filters and drive parts for plate processors and CTP.", image: parts, href: groupPath("spare-parts") },
+  { title: "Machines", text: "New and pre-owned CTP machines, and plate processors.", image: machines, href: groupPath("machines") },
+  { title: "Services", text: "Installation, maintenance, repair and upgrades.", image: servicesImage, href: "/services" },
+  { title: "Consumables and software", text: "Offset blankets and RIP software.", image: consumables, href: groupPath("consumables-and-software") },
+  { title: "Identify a part", text: "Send a photo. You don’t need to know its name.", image: identify, href: "/products#part-help" },
 ];
 const featured = [
-  "screen-ctp", "ecrm-ctp", "cron-ctp", "ctp-plate-processor-brush", "can-ld-components", "processor-drive-components",
+  "cron-ctp-h-series", "screen-ctp", "ecrm-ctp", "glunz-and-jensen-offset-processor",
+  "iwaki-kbr-3xau3m-bellows-pump", "ctp-plate-processor-brush", "can-ld-components", "offset-blanket",
 ].flatMap((slug) => findProduct(slug) ?? []);
+const brands = ["CRON", "Agfa", "SCREEN", "FUJIFILM", "ECRM", "Glunz & Jensen", "IWAKI"];
 
 export default function Home() {
   usePageMeta(
@@ -28,87 +45,89 @@ export default function Home() {
   );
   return (
     <>
-      <section className="wrap hero">
-        <div>
-          <h1 tabIndex={-1}>Prepress equipment. Engineering support.</h1>
-          <p className="lead">
-            CTP machines, spares and consumables for printers. We install, service and upgrade the systems you run.
-          </p>
-          <div className="actions">
-            <Link className="button" href="/products">Browse equipment</Link>
-            <a className="button outline" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
-          </div>
-        </div>
-        <Link className="hero-machine" href="/products/cron-ctp-h-series">
-          <Photo id="cron-ctp-h-series" alt="CRON CTP H Series computer-to-plate machine" sizes="(min-width: 1024px) 740px, 100vw" eager />
-          <span className="text-link">CRON CTP H Series</span>
-        </Link>
-      </section>
-
-      <section className="wrap section">
-        <h2>What we offer</h2>
-        <div className="offers">
-          {offers.map((offer) => (
-            <Link className="offer" key={offer.title} href={offer.href}>
-              <Photo id={offer.image} alt="" sizes="(min-width: 1024px) 620px, 100vw" />
-              <span>
-                <h3>{offer.title}</h3>
-                <span>{offer.text}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section tinted">
+      <section className="hero">
+        <picture>
+          <source media="(max-width: 899px)" srcSet={heroPhone} />
+          <img src={hero} width={1920} height={1000} alt="CRON CTP H Series computer-to-plate machine" {...{ fetchpriority: "high" }} />
+        </picture>
         <div className="wrap">
-          <div className="split">
-            <div>
-              <h2>Who we are</h2>
-              <p className="lead">{aboutIntro}</p>
-              <Link className="text-link" href="/about">Read more about UGS</Link>
-            </div>
-            <div>
-              <h3>Who we work with</h3>
-              <ul className="ruled">{clients.map((client) => <li key={client}>{client}</li>)}</ul>
+          <div className="hero-text">
+            <h1 tabIndex={-1}>Engineered for <br />perfect <em>print.</em></h1>
+            <p className="lead">
+              CTP machines, spares and consumables for printers. We install, service and upgrade the prepress systems you run.
+            </p>
+            <div className="actions">
+              <Link className="button" href="/products">Explore products <ArrowRight size={18} aria-hidden="true" /></Link>
+              <a className="button outline" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> {PHONE_DISPLAY}</a>
             </div>
           </div>
-          <dl className="qcis">
-            {qcis.map((item) => <div key={item.title}><dt>{item.title}</dt><dd>{item.desc}</dd></div>)}
-          </dl>
+          <ul className="facts-bar">
+            {facts.map(({ icon: Icon, title, text }) => (
+              <li key={title}><Icon size={28} aria-hidden="true" /><span><b>{title}</b>{text}</span></li>
+            ))}
+          </ul>
         </div>
+      </section>
+
+      <section className="wrap tiles" aria-label="What we offer">
+        {tiles.map((tile) => (
+          <Link key={tile.title} className="tile" href={tile.href}>
+            <img src={tile.image} alt="" loading="lazy" />
+            <span className="tile-text">
+              <strong>{tile.title}</strong>
+              <span>{tile.text}</span>
+              <span className="more">Explore <ArrowRight size={16} aria-hidden="true" /></span>
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      <section className="wrap why">
+        <div className="panel">
+          <div className="why-head">
+            <h2>Your trusted partner in <em>prepress technology.</em></h2>
+            <div>
+              <p>{about.intro[0]}</p>
+              <Link className="more" href="/about">About UGS <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+          </div>
+          <Qcis />
+        </div>
+        <Breakdown />
       </section>
 
       <section className="wrap section">
         <div className="section-head">
-          <h2>Machines and parts</h2>
-          <Link className="text-link" href="/products">See all {products.length} products</Link>
+          <h2>Explore our <em>range</em></h2>
+          <Link className="more" href="/products">See all {products.length} products <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
-        <div className="grid three">{featured.map((product) => <ProductCard key={product.title} product={product} />)}</div>
+        <div className="grid">{featured.map((product) => <ProductCard key={product.title} product={product} />)}</div>
+        <div className="brands">
+          <span>Brands in our catalogue</span>
+          <ul>{brands.map((brand) => <li key={brand}>{brand}</li>)}</ul>
+        </div>
       </section>
 
-      <section className="section tinted">
-        <div className="wrap split">
+      <section className="dark section">
+        <div className="wrap service-split">
           <div>
-            <h2>Service and support</h2>
-            <ul className="ruled service-list">
-              {services.map((service) => (
-                <li key={service.title}><h3>{service.title}</h3><p>{service.desc}</p></li>
-              ))}
-            </ul>
-            <Link className="text-link" href="/services">See all services</Link>
+            <h2>Complete service <em>solutions.</em></h2>
+            <p className="lead">From installation to modernization, our engineers keep prepress systems running.</p>
+            <Link className="button" href="/services">See all services <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
-          <Breakdown />
+          <ServiceGrid />
         </div>
       </section>
 
-      <section className="wrap section split contact-split" id="enquire">
-        <div>
-          <h2>Tell us what you need</h2>
-          <p className="lead">For a breakdown, calling is fastest.</p>
-          <ContactDetails />
+      <section className="dark contact section" id="enquire">
+        <div className="wrap contact-split">
+          <div>
+            <h2>Let us grow <em>together.</em></h2>
+            <p className="lead">Tell us about your machine or the part you need. For a breakdown, calling is fastest.</p>
+            <ContactDetails />
+          </div>
+          <EnquiryForm />
         </div>
-        <EnquiryForm />
       </section>
     </>
   );

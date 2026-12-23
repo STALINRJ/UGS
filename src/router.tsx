@@ -34,11 +34,12 @@ export function useRoute() {
 
 export function navigate(to: string, { replace = false, toTop = false } = {}) {
   lastAction = "push";
+  const [page, anchor] = to.split("#");
   if (standalone) {
-    standaloneUrl = to;
+    standaloneUrl = page;
     try {
-      if (replace) history.replaceState(null, "", `#${to}`);
-      else history.pushState(null, "", `#${to}`);
+      if (replace) history.replaceState(null, "", `#${page}`);
+      else history.pushState(null, "", `#${page}`);
     } catch {
       // Some previews block address changes. The page still changes.
     }
@@ -46,6 +47,8 @@ export function navigate(to: string, { replace = false, toTop = false } = {}) {
   else history.pushState(null, "", to);
   window.dispatchEvent(new Event(NAVIGATE));
   if (toTop) window.scrollTo(0, 0);
+  // Wait for the new page to be drawn before jumping to a section on it.
+  if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView());
 }
 
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };

@@ -4,7 +4,7 @@ import { EMAIL } from "../utils/contact";
 export default function Privacy() {
   usePageMeta("Privacy", "How Universal Graphic Services handles details sent through a website enquiry.");
   return (
-    <div className="wrap page prose">
+    <div className="wrap section prose">
         <h1 tabIndex={-1}>Privacy</h1>
         <p>
           The enquiry form asks for your name, email, phone number, company, product or part, and message. It uses them to
