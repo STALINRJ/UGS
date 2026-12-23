@@ -32,27 +32,27 @@ export const services: Service[] = [
   },
 ];
 
-/** Home shows four short cards. Repair comes first, because a stopped machine is the most urgent visit.
+/** Home: the four cards of the Stitch design. Each text stays within the length of the Stitch text.
     The Services page lists all five services in full. */
 export const homeServices: Service[] = [
   {
-    title: "Maintenance and repair",
-    desc: "Scheduled servicing, fault diagnosis and part replacement, as one-off visits or an annual contract.",
-    category: "Machine Service",
-  },
-  {
-    title: "Installation and commissioning",
-    desc: "New and pre-owned equipment set up, connected to your workflow and checked before handover.",
+    title: "Installation & Commissioning",
+    desc: "Machine set-up, workflow and RIP integration, and output checks at handover.",
     category: "Machine Installation",
   },
   {
-    title: "Spares supply",
-    desc: "Pumps, brushes, filters and heaters, checked for compatibility before you order.",
+    title: "Maintenance & Repairs",
+    desc: "Scheduled servicing, fault diagnosis, and part replacement, with annual contracts.",
+    category: "Machine Service",
+  },
+  {
+    title: "Spares Supply",
+    desc: "Compatible pumps, brushes, filters, and heaters, matched to your machine before you order.",
     category: "Spare Parts",
   },
   {
-    title: "System modernisation",
-    desc: "Upgrades to workflow, software and existing plate lines to extend equipment life.",
+    title: "System Modernisation",
+    desc: "Practical upgrades for workflows, RIP stations, and existing plate lines to extend equipment life.",
     category: "Technical Support",
   },
 ];

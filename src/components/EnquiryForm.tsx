@@ -15,7 +15,7 @@ type Errors = Partial<Record<Key, string>>;
 function validate(form: Form, needsTopic: boolean) {
   const errors: Errors = {};
   const contact = form.contact.trim();
-  if (needsTopic && !form.category) errors.category = "Choose a topic";
+  if (needsTopic && !form.category) errors.category = "Choose a category";
   if (!form.name.trim()) errors.name = "Enter your name";
   if (!contact) errors.contact = "Enter a phone number or an email address";
   else if (contact.includes("@") ? !/^\S+@\S+\.\S+$/.test(contact) : contact.replace(/\D/g, "").length < 7) {
@@ -25,8 +25,9 @@ function validate(form: Form, needsTopic: boolean) {
   return errors;
 }
 
-/** Pass `product` on a product page. The form then leaves out the fields it already knows. */
-export default function EnquiryForm({ product }: { product?: string }) {
+/** `short` leaves out the part number field, as on the Stitch homepage.
+    Pass `product` on a product page. The form then leaves out the fields it already knows. */
+export default function EnquiryForm({ product, short = false }: { product?: string; short?: boolean }) {
   const { form, update } = useEnquiry();
   const [errors, setErrors] = useState<Errors>({});
   const [opened, setOpened] = useState(false);
@@ -100,33 +101,33 @@ export default function EnquiryForm({ product }: { product?: string }) {
         </div>
       )}
       {input("name", "Your name", "Full name", "name")}
-      {!product && input("company", "Company (optional)", "Printing press or organisation", "organization")}
-      {input("contact", "Phone or email", "+91 … or email address")}
+      {!product && input("company", "Company / Press", "Printing press or organisation", "organization")}
+      {input("contact", "Phone or Email", "+91 … or email address")}
       {!product && (
         <div>
-          <label htmlFor="enquiry-category">Topic</label>
+          <label htmlFor="enquiry-category">Category</label>
           <select {...props("category")} onChange={(event) => change("category", event.target.value)}>
-            <option value="">Choose a topic</option>
+            <option value="">Choose a category</option>
             {topics.map((topic) => <option key={topic}>{topic}</option>)}
           </select>
           {error("category")}
         </div>
       )}
-      {!product && <div className="wide">{input("reference", "Product or part number (optional)", "Name, model or number printed on the part")}</div>}
+      {!product && (!short || form.reference) && <div className="wide">{input("reference", "Product or part number (optional)", "Name, model or number printed on the part")}</div>}
       <div className="wide">
         <label htmlFor="enquiry-message">Message</label>
         <textarea
           {...props("message")}
           rows={4}
           maxLength={1200}
-          placeholder="Tell us about your machine and what you need"
+          placeholder="Tell us what you need: availability check, spare compatibility, or service visit."
           onChange={(event) => change("message", event.target.value)}
         />
         {error("message")}
       </div>
       <div className="wide submit-row">
-        <p>This opens a draft in your email app. Nothing is sent until you press send there. <Link href="/privacy">Privacy notice</Link></p>
-        <button type="submit" className="button">Prepare email <ArrowRight size={18} aria-hidden="true" /></button>
+        <p>Opens an email draft. You press send. <Link href="/privacy">Privacy notice</Link></p>
+        <button type="submit" className="button">Draft email <ArrowRight size={18} aria-hidden="true" /></button>
       </div>
       <div className="wide" role="status">
         {opened && (

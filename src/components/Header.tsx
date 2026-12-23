@@ -7,7 +7,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "About us", href: "/about" },
+  { label: "About Us", href: "/about" },
   { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
     { label: "Contact", href: "/contact" },

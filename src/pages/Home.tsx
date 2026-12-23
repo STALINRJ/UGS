@@ -15,21 +15,26 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { Link } from "../router";
 
 const pillars = [
-  { label: "Imaging", title: "CTP platesetters", text: "New CRON and pre-owned Agfa, ECRM, FUJIFILM and SCREEN systems.", href: groupPath("ctp") },
-  { label: "Processing", title: "Plate processors", text: "Glunz & Jensen and other offset plate processors.", href: groupPath("processors") },
-  { label: "Workflow", title: "RIP and consumables", text: "RIP software and offset blankets.", href: groupPath("consumables-and-software") },
-  { label: "Uptime", title: "Spare parts", text: "Pumps, filters, heaters, brushes and drive parts.", href: groupPath("spare-parts") },
+  { label: "Imaging", title: "CTP Platesetters", text: "New CRON and pre-owned Agfa, ECRM, FUJIFILM & SCREEN systems.", href: groupPath("ctp") },
+  { label: "Processing", title: "Plate Processors", text: "Glunz & Jensen and other commercial offset plate processors.", href: groupPath("processors") },
+  { label: "Workflow", title: "RIP & Consumables", text: "Workflow RIP stations and pressroom offset blankets.", href: groupPath("consumables-and-software") },
+  { label: "Uptime", title: "Spare Parts", text: "Compatible pumps, filters, heaters, brushes and clips.", href: groupPath("spare-parts") },
 ];
+/** The six listings and short names from the Stitch design. */
 const featured = [
-  "cron-ctp-h-series", "screen-ctp", "glunz-and-jensen-offset-processor",
-  "ctp-plate-processor-brush", "offset-blanket", "iwaki-kbr-3xau3m-bellows-pump",
-].flatMap((slug) => findProduct(slug) ?? []);
+  ["cron-ctp", "CRON CTP"], ["agfa-advantage-n-dl", "Agfa Advantage N DL"],
+  ["glunz-and-jensen-offset-processor", "Glunz & Jensen Processor"], ["rip-station", "RIP Station"],
+  ["offset-blanket", "Offset Blanket"], ["iwaki-kbr-3xau3m-bellows-pump", "IWAKI Bellows Pump"],
+].flatMap(([slug, name]) => {
+  const product = findProduct(slug);
+  return product ? [{ product, name }] : [];
+});
 
 export default function Home() {
   const { start } = useEnquiry();
   const [tab, setTab] = useState("");
   const group = groups.find((item) => item.slug === tab);
-  const shown = group ? products.filter((product) => group.categories.includes(product.cat)).slice(0, 6) : featured;
+  const shown = group ? products.filter((product) => group.categories.includes(product.cat)).slice(0, 6).map((product) => ({ product, name: product.title })) : featured;
   usePageMeta(
     "Prepress and CTP equipment, spares and service, Bangalore",
     "CTP machines, spares and consumables for printers. Universal Graphic Services installs, services and upgrades prepress systems from Bangalore.",
@@ -43,10 +48,10 @@ export default function Home() {
         </picture>
         <div className="wrap">
           <div className="hero-text">
-            <p className="chip glass"><i aria-hidden="true" />Prepress technology, Bengaluru</p>
+            <p className="chip glass"><i aria-hidden="true" />Prepress technology · Bengaluru</p>
             <h1 tabIndex={-1}>Precision for every stage of prepress.</h1>
             <p className="lead">
-              Prepress equipment, compatible spare parts, consumables and expert engineering support, to keep your plate line running smoothly.
+              Prepress equipment, compatible spare parts, consumables, and expert engineering support, built to maximize uptime and keep your plate line running smoothly.
             </p>
             <div className="actions">
               <Link className="button" href="/products">Explore solutions <ArrowRight size={18} aria-hidden="true" /></Link>
@@ -82,10 +87,10 @@ export default function Home() {
                   <button key={item.slug} type="button" aria-pressed={tab === item.slug} onClick={() => setTab(item.slug)}>{item.label}</button>
                 ))}
               </div>
-              <Link className="button dark" href={tab ? groupPath(tab) : "/products"}>Full catalogue <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link className="button dark small-pill" href={tab ? groupPath(tab) : "/products"}>Full catalogue <ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
           </div>
-          <div className="grid">{shown.map((product) => <ProductCard key={product.title} product={product} />)}</div>
+          <div className="grid">{shown.map(({ product, name }) => <ProductCard key={product.title} product={product} name={name} />)}</div>
         </div>
       </section>
 
@@ -93,10 +98,12 @@ export default function Home() {
         <div className="wrap service-split home-services">
           <img src={servicePhoto} width={1200} height={896} alt="" loading="lazy" />
           <div>
-            <p className="chip glass coral">What we offer</p>
             <div className="service-head">
-              <h2>Complete service solutions.</h2>
-              <Link className="button" href="/services">See all services <ArrowRight size={18} aria-hidden="true" /></Link>
+              <div>
+                <p className="chip glass coral">What we offer</p>
+                <h2>Complete service solutions.</h2>
+              </div>
+              <button type="button" className="button small-pill" onClick={() => start("Machine Service")}>Request a service <ArrowRight size={18} aria-hidden="true" /></button>
             </div>
             <ServiceCards />
           </div>
@@ -108,10 +115,10 @@ export default function Home() {
           <div>
             <p className="chip white">Get in touch</p>
             <h2>Let’s work together.</h2>
-            <p className="lead">Have a question or need a quote? Share your machine model, part number or requirement. For a breakdown, calling is fastest.</p>
-            <ContactDetails />
+            <p className="contact-text">Have a question or need a quote? Share your machine model, part number, or pressroom requirement. For a breakdown, calling us is the fastest way.</p>
+            <ContactDetails short />
           </div>
-          <EnquiryForm />
+          <EnquiryForm short />
         </div>
       </section>
     </>

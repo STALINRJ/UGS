@@ -8,15 +8,15 @@ import Photo from "./Photo";
 const sizes = "(min-width: 1024px) 400px, 50vw";
 
 /** The simple card, used on Home and under "Other products". */
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, name = product.title }: { product: Product; name?: string }) {
   return (
-    <Link className="card" href={productPath(product)}>
+    <Link className="card simple-card" href={productPath(product)}>
       <Photo id={product.images[0]} alt="" sizes={sizes} />
       <span className="card-text">
         <span className={product.condition === "Brand New" ? "mono red" : "mono"}>
-          {product.condition ?? categoryLabels[product.cat]}
+          {product.condition ? `${product.condition} · ${product.cat === "CTP" ? "CTP" : categoryLabels[product.cat]}` : categoryLabels[product.cat]}
         </span>
-        <strong>{product.title}</strong>
+        <strong>{name}</strong>
         <ArrowUpRight size={20} aria-hidden="true" />
       </span>
     </Link>
@@ -33,6 +33,7 @@ export function CatalogueCard({ product }: { product: Product }) {
         <span className="mono">{categoryLabels[product.cat]}</span>
         {product.condition && <span className={product.condition === "Brand New" ? "condition red" : "condition"}>{product.condition}</span>}
         <h2><Link href={productPath(product)}>{product.title}</Link></h2>
+        <p>Ask UGS to confirm availability, specifications and compatibility.</p>
       </div>
       <div className="card-foot">
         <span className="link" aria-hidden="true">View details <ArrowRight size={16} /></span>

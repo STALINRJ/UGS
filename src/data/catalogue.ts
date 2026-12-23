@@ -4,11 +4,11 @@ export interface Group { slug: string; label: string; categories: Category[] }
 
 /** The categories a visitor browses by, in the order the tabs show them. */
 export const groups: Group[] = [
-  { slug: "ctp", label: "CTP equipment", categories: ["CTP"] },
+  { slug: "ctp", label: "CTP Equipment", categories: ["CTP"] },
   { slug: "processors", label: "Processors", categories: ["PROCESSOR"] },
   { slug: "software", label: "Software", categories: ["SOFTWARE"] },
   { slug: "consumables", label: "Consumables", categories: ["CONSUMABLES"] },
-  { slug: "spare-parts", label: "Spare parts", categories: ["SPARE PARTS"] },
+  { slug: "spare-parts", label: "Spare Parts", categories: ["SPARE PARTS"] },
 ];
 
 /** Wider filters, used by links on Home. */

@@ -8,7 +8,8 @@
 - Stitch design system applied to every page. Its token file is in `design-directions/stitch/`.
 - Changed from Stitch on purpose: real photos for all 23 products (its catalogue repeats photos), a working form, the street address, no repeated "Ask UGS" line on cards, and no "genuine", "verified" or "laser calibration" claims.
 - Hero and services pictures are Stalin's Stitch images, at his request (`originals/stitch`). They are decorative and do not show UGS equipment. The real CRON hero is saved as `design-directions/hero-cron.webp`.
-- Home "What we offer" uses four short clickable cards in the Stitch 2x2 layout (`homeServices`); each opens the enquiry form with its category chosen. The Services page keeps all five services in full.
+- At Stalin's request, Home follows the Stitch desktop page exactly: heading, tab, card, form and footer sizes, six range items, four service cards. Our wording stays within the Stitch text lengths. He will name any further change himself, so do not add design changes unasked. The sizes are in the "Exact Stitch homepage sizes" block of `src/index.css`.
+- Service cards on Home are clickable and open the enquiry form with the category chosen. The Services page keeps all five services in full.
 - Home keeps Stitch's order. Phones show a shorter About with a link to the full page.
 - About page uses the full text Stalin supplied on 23 December, including Vision and Mission. It replaces the older locked text.
 - `scripts/build-scenes.py` makes the part-help picture and the spare CRON hero from real photos.

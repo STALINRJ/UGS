@@ -62,7 +62,7 @@ export default function Products() {
               id="product-search"
               type="search"
               aria-label="Search by name, model or part number"
-              placeholder="Name, model or part no."
+              placeholder="Search model, part no., or brand..."
               autoComplete="off"
               value={query}
               onChange={(event) => setFilter("q", event.target.value, true)}

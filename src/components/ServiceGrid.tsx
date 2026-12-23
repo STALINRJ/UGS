@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { homeServices, services } from "../data/services";
 import { useEnquiry } from "../enquiry";
 
@@ -10,7 +10,6 @@ export function ServiceCards() {
       {homeServices.map((service) => (
         <li key={service.title}>
           <h3><button type="button" onClick={() => start(service.category)}>{service.title}</button></h3>
-          <ArrowUpRight size={18} aria-hidden="true" />
           <p>{service.desc}</p>
         </li>
       ))}

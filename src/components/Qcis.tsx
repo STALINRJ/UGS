@@ -3,7 +3,7 @@ import { about, qcis } from "../data/about";
 export default function Qcis() {
   return (
     <div className="qcis-panel">
-      <p className="mono red">Our core philosophy: QCIS</p>
+      <p className="mono red">Our core philosophy — QCIS</p>
       <h3 className="h-md">{about.qcisIntro}</h3>
       <dl className="qcis">
         {qcis.map((item) => (
