@@ -51,7 +51,7 @@ place(im, 'ecrm-ctp.webp', 880, 740, 420, .55, 1.1)
 place(im, 'cron-hero.webp', 940, 975, 660, .97, shadow='cron-shadow.webp')
 im += rng.normal(0, 1.8, (H, W, 1)).astype(np.float32)
 v = np.clip(1.12 - .55*((xx-W*.6)/W)**2*2 - .3*((yy-H*.5)/H)**2*2, 0, 1); im *= v[..., None]
-save('hero', im, 95); save('hero-phone', cv2.resize(im[190:990, 900:1900], (1000, 800)), 92)
+save('../../design-directions/hero-cron', im, 95); save('../../design-directions/hero-cron-phone', cv2.resize(im[190:990, 900:1900], (1000, 800)), 92)
 
 def tile(name, src, size, grade, dark=.0, x=.5, y=.5, zoom=1.0, wash=(1, 1, 1)):
     a = cv2.imread(src).astype(np.float32); f = max(size[0]/a.shape[1], size[1]/a.shape[0])*zoom
@@ -60,7 +60,7 @@ def tile(name, src, size, grade, dark=.0, x=.5, y=.5, zoom=1.0, wash=(1, 1, 1)):
     lum = a.mean(axis=2, keepdims=True); a = (a*(1-dark)+lum*np.array(grade, np.float32)*dark)
     save(name, np.clip(a, 0, 1)**1.25*235*np.array(wash), 82)
 S = 'originals/catalogue/'
-tile('service-photo', S+'Products/Processor/hd.jpg.webp', (1000, 750), (.95, .9, .88), .5, x=.62, wash=(.8, .78, .76))
+tile('../../design-directions/service-photo-real', S+'Products/Processor/hd.jpg.webp', (1000, 750), (.95, .9, .88), .5, x=.62, wash=(.8, .78, .76))
 def studio(name, size, items, pos=.68):
     w, h = size; y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     b = 20 + 58*np.exp(-((x-w*pos)/(w*.36))**2 - ((y-h*.72)/(h*.42))**2); a = np.dstack([b*1.05, b, b*.98]).astype(np.float32)

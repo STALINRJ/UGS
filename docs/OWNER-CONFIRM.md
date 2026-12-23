@@ -10,6 +10,8 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 - [ ] The five services, including on-site repair and annual maintenance contracts.
 - [ ] UGS owns, or may use, every product photo.
 
+- [ ] The hero and services pictures come from Stitch and do not show UGS machines. Are you happy with them, and are we allowed to use them commercially?
+
 ## Photos that do not match their names
 - [ ] "Agfa Advantage N DL": the machine in the photo reads **Advantage N-TR**. Which is right?
 - [ ] "Agfa Advantage N": the photo reads **Advantage N-SA**. Which is right?

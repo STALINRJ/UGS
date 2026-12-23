@@ -6,10 +6,11 @@
 
 ## Done
 - Stitch design system applied to every page. Its token file is in `design-directions/stitch/`.
-- Changed from Stitch on purpose: real photos for all 23 products (its catalogue repeats photos), a working form, the real CRON machine in the hero, the street address, no repeated "Ask UGS" line on cards, and no "genuine", "verified" or "laser calibration" claims.
+- Changed from Stitch on purpose: real photos for all 23 products (its catalogue repeats photos), a working form, the street address, no repeated "Ask UGS" line on cards, and no "genuine", "verified" or "laser calibration" claims.
+- Hero and services pictures are Stalin's Stitch images, at his request (`originals/stitch`). They are decorative and do not show UGS equipment. The real CRON hero is saved as `design-directions/hero-cron.webp`.
 - Home keeps Stitch's order. Phones show a shorter About with a link to the full page.
 - About page uses the full text Stalin supplied on 23 December, including Vision and Mission. It replaces the older locked text.
-- Hero and tiles are made by `scripts/build-scenes.py` from the real photos. The room is drawn; the machines are real.
+- `scripts/build-scenes.py` makes the part-help picture and the spare CRON hero from real photos.
 - Left out from Bolt because unconfirmed: 30+ years, 5000+ customers, 50K+ parts, 24/7, Pan India, OEM, and the brand-support list.
 - Baseline confirmed: V4 installs, typechecks and builds with 0 lint errors and 5 warnings.
 - V4 visual layer removed. New tokens and components in `src/index.css` and `src/components`.

@@ -11,7 +11,7 @@ export default function Services() {
       <PageHead label="What we offer" title="Complete service solutions." lead="Our engineers install, maintain, repair and upgrade CTP and prepress systems for printers and publishers." />
       <section className="section light-services">
         <div className="wrap service-split">
-          <img src={servicePhoto} width={1000} height={750} alt="Plate processor with its covers open for service" />
+          <img src={servicePhoto} width={1200} height={896} alt="" />
           <ServiceGrid detailed />
         </div>
         <div className="wrap"><Breakdown /></div>

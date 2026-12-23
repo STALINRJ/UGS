@@ -39,7 +39,7 @@ export default function Home() {
       <section className="hero">
         <picture>
           <source media="(max-width: 899px)" srcSet={heroPhone} />
-          <img src={hero} width={1920} height={1000} alt="CRON CTP H Series computer-to-plate machine" {...{ fetchpriority: "high" }} />
+          <img src={hero} width={1376} height={768} alt="" {...{ fetchpriority: "high" }} />
         </picture>
         <div className="wrap">
           <div className="hero-text">
@@ -91,7 +91,7 @@ export default function Home() {
 
       <section className="section dark">
         <div className="wrap service-split">
-          <img src={servicePhoto} width={1000} height={750} alt="Plate processor with its covers open for service" loading="lazy" />
+          <img src={servicePhoto} width={1200} height={896} alt="" loading="lazy" />
           <div>
             <p className="chip glass coral">What we offer</p>
             <h2>Complete service solutions.</h2>
