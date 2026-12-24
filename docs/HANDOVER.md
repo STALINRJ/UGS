@@ -57,7 +57,7 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 **Waiting**
 - Email alert to info@universalgraphicservices.com: saved, but someone must click Netlify's confirmation link in that inbox. Until then enquiries are only stored in Netlify Forms.
 
-**Form check, 24 Dec 2026:** empty-form error messages show correctly. Tests from the live domain were accepted and stored. Email alerts to info@ are confirmed and working: a test sent after confirmation reached the inbox at 10:22 AM IST. One non-test enquiry (9:14 AM IST, 24 Dec) arrived before confirmation, so it is only in Netlify Forms. Photo attachment not yet tested.
+**Form check, 24 Dec 2026:** empty-form error messages show correctly. Tests from the live domain were accepted and stored. Email alerts to info@ are confirmed and working: a test sent after confirmation reached the inbox at 10:22 AM IST. One non-test enquiry (9:14 AM IST, 24 Dec) arrived before confirmation, so it is only in Netlify Forms. Photo attachment tested from a phone at 11:03 AM: the email arrived with a link to the photo.
 
 **DNS (rollback)**
 - A @: now `75.2.60.5`, was "WebsiteBuilder Site".
@@ -72,10 +72,14 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 - `backup/v1-launch`: the site at launch, first phone design.
 - `backup/v2-phone-redesign`: new phone design, before the four boxes changed.
 - `backup/v3-four-boxes`: four boxes reworded, before the WhatsApp logo, shorter service names and laptop bar blur.
+- `backup/v4-before-google`: complete site, before Google's proof file was added.
+
+**Final check, 24 Dec:** 30 pages at five screen sizes, 40 internal links, images, titles, page errors and accessibility: no problems found. Main content shows in about 1.7 s on simulated slow 4G.
+
+**Google Search Console:** `public/googlef01823f079faecde.html` proves ownership. Do not delete it.
 
 **Next**
 1. Check the site on a real phone.
-2. Send one enquiry with a photo from a phone and check it arrives in info@.
 3. Submit the sitemap in Google Search Console.
 
 **24 Dec changes:** Agfa machines renamed to N-TR and N-SA (old addresses redirect), experience line now "more than two decades", WhatsApp added. Owner's father answers enquiries.
