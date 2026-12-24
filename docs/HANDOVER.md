@@ -76,11 +76,12 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 
 **Final check, 24 Dec:** 30 pages at five screen sizes, 40 internal links, images, titles, page errors and accessibility: no problems found. Main content shows in about 1.7 s on simulated slow 4G.
 
-**Google Search Console:** `public/googlef01823f079faecde.html` proves ownership. Do not delete it.
+**Google Search Console:** `public/googlef01823f079faecde.html` proves ownership. Do not delete it. Owner account: Stalin's BITS email. Sitemap submitted 24 Dec, all 29 pages found. Google last read the home page on 14 Dec (the old "Launching Soon" page); "Request indexing" failed from the automated browser, so Stalin should press it himself.
 
 **Next**
 1. Check the site on a real phone.
-3. Submit the sitemap in Google Search Console.
+2. Press "Request indexing" for the home page in Search Console.
+3. Before the BITS email closes, move Netlify and Search Console ownership to an email the family keeps.
 
 **24 Dec changes:** Agfa machines renamed to N-TR and N-SA (old addresses redirect), experience line now "more than two decades", WhatsApp added. Owner's father answers enquiries.
 
