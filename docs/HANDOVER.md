@@ -57,6 +57,8 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 **Waiting**
 - Email alert to info@universalgraphicservices.com: saved, but someone must click Netlify's confirmation link in that inbox. Until then enquiries are only stored in Netlify Forms.
 
+**Form check, 24 Dec 2026:** empty-form error messages show correctly. A test from the live domain was accepted and stored. Email alerts to info@ are still "Waiting to confirm", so enquiries are only visible in Netlify Forms (one non-test enquiry received 9:14 AM IST on 24 Dec; details in Netlify). Photo attachment not yet tested.
+
 **DNS (rollback)**
 - A @: now `75.2.60.5`, was "WebsiteBuilder Site".
 - CNAME www: now `dashing-sundae-85c0db.netlify.app`, was `universalgraphicservices.com.`
