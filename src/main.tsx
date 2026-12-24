@@ -4,6 +4,7 @@ import App from "./App.tsx";
 import { EnquiryProvider } from "./enquiry.tsx";
 import { findProduct, productPath, slugify } from "./data/catalogue.ts";
 import "./index.css";
+import "./phone.css";
 
 /** Keeps links from the old single-page site working. Returns true when it moves to another page. */
 function redirectLegacyHash() {

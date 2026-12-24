@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import heroPhone from "../assets/hero-phone.webp";
 import hero from "../assets/hero.webp";
 
 interface Props { label: string; title: string; lead?: string; children?: ReactNode }
@@ -7,7 +8,10 @@ interface Props { label: string; title: string; lead?: string; children?: ReactN
 export default function PageHead({ label, title, lead, children }: Props) {
   return (
     <section className="page-head">
-      <img src={hero} alt="" />
+      <picture>
+        <source media="(max-width: 699px)" srcSet={heroPhone} />
+        <img src={hero} alt="" />
+      </picture>
       <div className="wrap">
         <div>
           <p className="chip glass"><i aria-hidden="true" />{label}</p>

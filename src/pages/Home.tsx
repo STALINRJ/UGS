@@ -46,6 +46,7 @@ export default function Home() {
           <source media="(max-width: 899px)" srcSet={heroPhone} />
           <img src={hero} width={1376} height={768} alt="" {...{ fetchpriority: "high" }} />
         </picture>
+        <span className="scan phone-only" aria-hidden="true" />
         <div className="wrap">
           <div className="hero-text">
             <p className="chip"><i aria-hidden="true" />Prepress technology · Bengaluru</p>
@@ -71,7 +72,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section line-section">
         <div className="wrap">
           <div className="intro">
             <h2>We look after the whole plate line.</h2>

@@ -21,7 +21,7 @@ export default function ContactPanel({ title = "It starts with a phone call.", t
           <p className="lead">{text}</p>
           <a className="big-phone" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           <p className="hours">{HOURS}</p>
-          <div className="actions">
+          <div className="actions contact-actions">
             <a className="button phone-only" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> Call now</a>
             {WHATSAPP_HREF && <a className="button ghost" href={WHATSAPP_HREF}><MessageCircle size={18} aria-hidden="true" /> WhatsApp</a>}
             <SaveContact />

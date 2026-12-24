@@ -64,6 +64,8 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 - CNAME www: now `dashing-sundae-85c0db.netlify.app`, was `universalgraphicservices.com.`
 - Not touched: NS, MX (Google), TXT (site verification, SPF, DMARC), other CNAMEs.
 
+**Phone redesign, 24 Dec (NOT live, waiting for Stalin's OK):** branch `phone/premium`, styles in `src/phone.css` (below 1024 px only; laptop design checked identical). Going live means merging it into `redesign/v5` and pushing. It also fixes the contact buttons cut off at the right edge on phones, a fault that has been live since the WhatsApp change this morning.
+
 **Next**
 1. Check the site on a real phone.
 2. Send one enquiry with a photo from a phone and check it arrives in info@.
