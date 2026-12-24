@@ -8,7 +8,7 @@ import { SaveContact } from "./ContactActions";
 const links = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Machines & parts", href: "/products" },
+  { label: "Machines & Parts", href: "/products" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

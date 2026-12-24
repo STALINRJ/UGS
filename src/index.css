@@ -77,7 +77,10 @@ address span { display: block; }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 12px; z-index: 50; height: 0; padding-inline: 12px; }
-.pill-bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; max-width: 1240px; height: 60px; margin-inline: auto; padding: 0 6px 0 20px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 99px; background: var(--charcoal); box-shadow: 0 12px 32px rgb(14 18 24 / 0.28); color: var(--on-dark); }
+/* Dark glass. What scrolls under the bar blurs away instead of being cut off at its edge. */
+.site-header::before { content: ""; position: absolute; inset: -12px 0 auto; height: 104px; pointer-events: none; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.pill-bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; max-width: 1240px; height: 60px; margin-inline: auto; padding: 0 6px 0 20px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 99px; box-shadow: 0 12px 32px rgb(14 18 24 / 0.28); color: var(--on-dark); }
+.pill-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgb(20 22 24 / 0.93); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
 .brand { display: flex; align-items: center; min-height: 44px; }
 .brand img { width: auto; height: 42px; }
 .menu-button { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 16px 0 20px; border-radius: 99px; font-weight: 600; }
@@ -340,6 +343,7 @@ input::file-selector-button { margin-right: 14px; padding: 8px 16px; border: 0; 
 @media (min-width: 1024px) {
   .phone-only, .action-bar { display: none; }
   .site-header { top: 16px; padding-inline: var(--gutter); }
+  .site-header::before { inset: -16px 0 auto; height: 116px; }
   .pill-bar { height: 68px; padding: 0 10px 0 26px; }
   .brand img { height: 48px; }
   .site-nav { display: flex; align-items: center; gap: var(--s1); }

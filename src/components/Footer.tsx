@@ -10,7 +10,7 @@ export default function Footer() {
         <p>Technical partner for prepress equipment, spares and engineering support. Bengaluru, India.</p>
         <nav aria-label="Footer">
           <Link href="/services">Services</Link>
-          <Link href="/products">Machines & parts</Link>
+          <Link href="/products">Machines & Parts</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>

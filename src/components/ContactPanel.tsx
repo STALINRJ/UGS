@@ -1,8 +1,9 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { useEnquiry } from "../enquiry";
 import { HOURS, MAP_HREF, PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from "../utils/contact";
 import { halftone } from "../utils/halftone";
 import { SaveContact } from "./ContactActions";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 const dots = halftone(44, 30, "#c8141f", (x, y) => 0.95 * x * x - 0.5 * Math.abs(y - 0.55));
 /* On phones the dots run along the top edge and fade downwards. */
@@ -23,7 +24,7 @@ export default function ContactPanel({ title = "It starts with a phone call.", t
           <p className="hours">{HOURS}</p>
           <div className="actions contact-actions">
             <a className="button phone-only" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> Call now</a>
-            {WHATSAPP_HREF && <a className="button ghost" href={WHATSAPP_HREF}><MessageCircle size={18} aria-hidden="true" /> WhatsApp</a>}
+            {WHATSAPP_HREF && <a className="button ghost" href={WHATSAPP_HREF}><WhatsAppIcon size={20} /> WhatsApp</a>}
             <SaveContact />
             <button type="button" className="button ghost" onClick={() => start("General Enquiry")}><Mail size={18} aria-hidden="true" /> Write to us</button>
             <a className="button ghost" href={MAP_HREF} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden="true" /> Find us</a>

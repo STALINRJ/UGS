@@ -18,8 +18,8 @@ import { PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
 const needs = [
   { title: "Want to buy a machine", text: "New CRON and pre-owned CTP machines.", href: groupPath("machines") },
   { title: "Need service support", text: "Call us with the model and the error message.", href: PHONE_HREF },
-  { title: "I need a spare part", text: "Find it by name or number, or send a photo.", href: groupPath("spare-parts") },
-  { title: "I want yearly service", text: "Scheduled visits on an annual contract.", href: "/services#annual" },
+  { title: "Need a spare part", text: "Find it by name or number, or send a photo.", href: groupPath("spare-parts") },
+  { title: "Want yearly service", text: "Scheduled visits on an annual contract.", href: "/services#annual" },
 ];
 const featured = [
   ["cron-ctp", "CRON CTP"], ["screen-ctp", "SCREEN CTP"], ["ecrm-ctp", "ECRM CTP"],
