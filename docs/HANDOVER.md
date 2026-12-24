@@ -78,6 +78,10 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 
 **Google Search Console:** `public/googlef01823f079faecde.html` proves ownership. Do not delete it. Owner account: Stalin's BITS email. Sitemap submitted 24 Dec, all 29 pages found. Google last read the home page on 14 Dec (the old "Launching Soon" page); "Request indexing" failed from the automated browser, so Stalin should press it himself.
 
+**Google Business Profile:** UGS already has a listing on Maps. Do not create a second one. It cannot be managed from the BITS account (service blocked), so use info@. Image set prepared 24 Dec; not uploaded yet.
+
+**Site icon:** square UGS symbol since 24 Dec. Version before it: `backup/v5-before-square-icon`.
+
 **Next**
 1. Check the site on a real phone.
 2. Press "Request indexing" for the home page in Search Console.
