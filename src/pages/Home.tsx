@@ -16,10 +16,10 @@ import { PHONE_DISPLAY, PHONE_HREF } from "../utils/contact";
 
 /** Starts from what the visitor needs, not from our departments. */
 const needs = [
-  { title: "My machine is down", text: "Call us with the model and the error message.", href: PHONE_HREF },
+  { title: "Want to buy a machine", text: "New CRON and pre-owned CTP machines.", href: groupPath("machines") },
+  { title: "Need service support", text: "Call us with the model and the error message.", href: PHONE_HREF },
   { title: "I need a spare part", text: "Find it by name or number, or send a photo.", href: groupPath("spare-parts") },
   { title: "I want yearly service", text: "Scheduled visits on an annual contract.", href: "/services#annual" },
-  { title: "I’m buying or selling", text: "New CRON and pre-owned CTP machines.", href: groupPath("machines") },
 ];
 const featured = [
   ["cron-ctp", "CRON CTP"], ["screen-ctp", "SCREEN CTP"], ["ecrm-ctp", "ECRM CTP"],
@@ -53,7 +53,7 @@ export default function Home() {
             <h1 tabIndex={-1}>Precision for every stage of prepress.</h1>
             <p className="lead">We service, repair and supply CTP machines, plate processors and spare parts for printers and publishers.</p>
             <div className="actions" data-has-call>
-              <a className="button" href={PHONE_HREF}><Phone size={18} aria-hidden="true" /> Call {PHONE_DISPLAY}</a>
+              <a className="button" href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}><Phone size={18} aria-hidden="true" /> <span><span className="call-word">Call </span>{PHONE_DISPLAY}</span></a>
               <Link className="button ghost" href="/services">What we do</Link>
             </div>
           </div>

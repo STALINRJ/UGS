@@ -66,6 +66,12 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 
 **Phone redesign, 24 Dec:** approved by Stalin and published. Styles in `src/phone.css` (below 1024 px only; laptop design checked identical). Also fixes the contact buttons that were cut off on phones. To roll back, restore commit `372f189`.
 
+**Four boxes, 24 Dec:** wording and order from Stalin's father: Want to buy a machine, Need service support, I need a spare part, I want yearly service.
+
+**Versions kept on GitHub.** Before each round of changes, save the live version as a `backup/...` branch and never edit it afterwards. To go back, bring that version into `redesign/v5` and push.
+- `backup/v1-launch`: the site at launch, first phone design.
+- `backup/v2-phone-redesign`: new phone design, before the four boxes changed.
+
 **Next**
 1. Check the site on a real phone.
 2. Send one enquiry with a photo from a phone and check it arrives in info@.

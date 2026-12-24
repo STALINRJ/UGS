@@ -424,6 +424,11 @@ input::file-selector-button { margin-right: 14px; padding: 8px 16px; border: 0; 
   .site-footer p:not(.footer-contact) { justify-self: end; max-width: 40em; text-align: right; }
   .footer-contact { display: flex; gap: var(--s5); justify-self: end; max-width: none; }
 }
+/* Narrow laptops: keep each heading in the four boxes on one line. */
+@media (min-width: 1024px) and (max-width: 1319px) {
+  .needs a { padding: 20px 14px; column-gap: 4px; }
+  .needs strong { font-size: clamp(15.5px, 1.5vw, 18px); white-space: nowrap; }
+}
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .line-track > li:not(:last-child)::after { transform-origin: left; animation: laser linear both; animation-timeline: view(); animation-range: entry 60% cover 38%; }
