@@ -81,7 +81,9 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 **Next**
 1. Check the site on a real phone.
 2. Press "Request indexing" for the home page in Search Console.
-3. Before the BITS email closes, move Netlify and Search Console ownership to an email the family keeps.
+3. Check that GoDaddy auto-renew is on.
+
+**Accounts:** Netlify and Search Console stay on Stalin's BITS email. He has it until 2028, then it becomes his alumni address, so no move is planned.
 
 **24 Dec changes:** Agfa machines renamed to N-TR and N-SA (old addresses redirect), experience line now "more than two decades", WhatsApp added. Owner's father answers enquiries.
 

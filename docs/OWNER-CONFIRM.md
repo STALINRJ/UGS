@@ -5,6 +5,8 @@
 Nothing here is marked on the website. Facts under "On the site now" need a yes before launch.
 
 ## On the site now
+**24 Dec 2026:** Stalin says his father checked the live website and has no issues with it. Unticked items below are optional improvements, not blockers.
+
 - [x] Experience: owner says it is more than two decades (24 Dec 2026). The site says "more than two decades".
 - [ ] Phone +91 97411 01035, email info@universalgraphicservices.com, the address, and Mon – Sat 9:00 AM – 7:00 PM. The business cards in Drive show the same phone and email. Five show "52-5A-6"; card 06 was read automatically as "952-5A-6", so check that card.
 - [ ] The two CRON machines are sold brand new. The other five CTP machines are pre-owned. All seven are available.
@@ -14,9 +16,9 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 - [ ] Annual contracts: "We agree the machines and the visits with you, then look after them through the year. One-off servicing is fine too."
 - [ ] The plate line on Home lists laser parts (CAN LD Components) under the platesetter, and brushes, pumps and heaters under the processor. Is each in the right place?
 - [ ] "Save our number" gives people a contact card with the phone, email and address.
-- [ ] UGS owns, or may use, every product photo.
+- [x] UGS owns, or may use, every product photo. **Allowed, per Stalin (24 Dec 2026).**
 
-- [ ] The hero and services pictures come from Stitch and do not show UGS machines. Are you happy with them, and are we allowed to use them commercially?
+- [x] The hero and services pictures come from Stitch and do not show UGS machines. Are you happy with them, and are we allowed to use them commercially? **Allowed, per Stalin (24 Dec 2026).**
 
 ## Photos that do not match their names
 - [x] Renamed to "Agfa Advantage N-TR", as the photo reads (24 Dec 2026).
