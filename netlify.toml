@@ -6,3 +6,14 @@
   NODE_VERSION = "22"
 
 # UGS_LIVE is set to "true" in Netlify at launch. Until then the site asks Google not to list it.
+
+# Old addresses of the two renamed Agfa machines
+[[redirects]]
+  from = "/products/agfa-advantage-n-dl"
+  to = "/products/agfa-advantage-n-tr"
+  status = 301
+
+[[redirects]]
+  from = "/products/agfa-advantage-n"
+  to = "/products/agfa-advantage-n-sa"
+  status = 301

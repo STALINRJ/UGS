@@ -30,13 +30,13 @@ export const products: Product[] = [
     images: ["cron-ctp"],
   },
   {
-    title: "Agfa Advantage N DL",
+    title: "Agfa Advantage N-TR",
     cat: "CTP",
     condition: "Pre-owned",
     images: ["agfa-advantage-n-dl"],
   },
   {
-    title: "Agfa Advantage N",
+    title: "Agfa Advantage N-SA",
     cat: "CTP",
     condition: "Pre-owned",
     images: ["agfa-advantage-n"],

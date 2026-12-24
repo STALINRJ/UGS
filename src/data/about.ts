@@ -2,7 +2,7 @@
 export const about = {
   title: "Your Trusted Partner in Prepress Technology",
   intro: [
-    "Universal Graphic Services (UGS) is dedicated to serving the prepress industry with reliable, efficient, and innovative technical solutions. With nearly two decades of experience in imaging technology, we specialize in prepress equipment, hardware, software, consumables, technical support, and system modernization.",
+    "Universal Graphic Services (UGS) is dedicated to serving the prepress industry with reliable, efficient, and innovative technical solutions. With more than two decades of experience in imaging technology, we specialize in prepress equipment, hardware, software, consumables, technical support, and system modernization.",
     "Our experienced engineering team works closely with prepress departments, commercial printers, newspaper publishers, and print service providers to help them maximize equipment performance, minimize downtime, and maintain smooth, efficient operations.",
   ],
   expertise: [

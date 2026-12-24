@@ -5,7 +5,7 @@
 Nothing here is marked on the website. Facts under "On the site now" need a yes before launch.
 
 ## On the site now
-- [ ] "Nearly two decades of experience" (About, Home). Other drafts said 30+ years.
+- [x] Experience: owner says it is more than two decades (24 Dec 2026). The site says "more than two decades".
 - [ ] Phone +91 97411 01035, email info@universalgraphicservices.com, the address, and Mon – Sat 9:00 AM – 7:00 PM. The business cards in Drive show the same phone and email. Five show "52-5A-6"; card 06 was read automatically as "952-5A-6", so check that card.
 - [ ] The two CRON machines are sold brand new. The other five CTP machines are pre-owned. All seven are available.
 - [ ] "Brands in our catalogue" on Home names CRON, Agfa, SCREEN, FUJIFILM, ECRM, Glunz & Jensen and IWAKI. Is this wording fine with your suppliers?
@@ -19,8 +19,8 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 - [ ] The hero and services pictures come from Stitch and do not show UGS machines. Are you happy with them, and are we allowed to use them commercially?
 
 ## Photos that do not match their names
-- [ ] "Agfa Advantage N DL": the machine in the photo reads **Advantage N-TR**. Which is right?
-- [ ] "Agfa Advantage N": the photo reads **Advantage N-SA**. Which is right?
+- [x] Renamed to "Agfa Advantage N-TR", as the photo reads (24 Dec 2026).
+- [x] Renamed to "Agfa Advantage N-SA", as the photo reads (24 Dec 2026).
 - [ ] "Pump 5520084085": looks like an electric motor with a circuit board. What is it?
 - [ ] "Processor Drive Components", photo 2: shows bellows pumps. Move or remove it?
 - [ ] ECRM reads **MAKO NEWS**; SCREEN reads **PlateRite 8600** plus a letter we read as Z. May we add these model names?
@@ -32,7 +32,7 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 - [ ] The five most requested parts and services.
 - [ ] The relationship with CRON, and how we may describe it.
 - [ ] Which machine brands UGS services, and which areas engineers visit.
-- [ ] Who answers enquiries, and is the number on WhatsApp?
+- [x] Stalin's father answers enquiries at info@. The phone number is also on WhatsApp (24 Dec 2026).
 
 ## Files we need
 - [ ] The logo as a real vector file (SVG or PDF). The logo sheet mentions these formats, but only PNGs were supplied.

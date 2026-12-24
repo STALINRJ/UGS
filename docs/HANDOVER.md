@@ -14,7 +14,7 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 - Halftone dots (`src/utils/halftone.ts`) are drawn in code. They stand for how print works, and are used in two places only.
 - Phones have their own layouts: full-screen menu, call bar at the bottom (it hides while a call button is already on screen), swipe steps, swipe cards, compact part rows.
 - "Save our number" downloads a contact card built from `src/utils/contact.ts`.
-- WhatsApp buttons are ready. Fill in `WHATSAPP_HREF` in `src/utils/contact.ts` after the owner confirms the number.
+- WhatsApp buttons are on, using the phone number (`WHATSAPP_HREF` in `src/utils/contact.ts`).
 - The full About text is on the About page, unchanged. Home shows its first paragraph and QCIS.
 - Hero and services pictures are decorative and do not show UGS equipment.
 
@@ -39,7 +39,7 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 5. To go back: restore the old website records in GoDaddy (note them down first).
 
 ## Open points
-- `OWNER-CONFIRM.md`: the owner approved the site in general. The two Agfa names still do not match the labels in their photos.
+- `OWNER-CONFIRM.md`: the owner approved the site in general. Open items are listed there.
 - Real photos of the team, workshop and visits, and larger part photos.
 - Unused files in `src/assets` can be removed.
 
@@ -66,8 +66,9 @@ UGS does not sell online. Work comes through contacts and phone calls: annual se
 
 **Next**
 1. Check the site on a real phone.
-2. Confirm the info@ alert, send one more test and check the inbox.
+2. Send one enquiry with a photo from a phone and check it arrives in info@.
 3. Submit the sitemap in Google Search Console.
-4. Confirm Agfa model names and the WhatsApp number (see OWNER-CONFIRM.md).
+
+**24 Dec changes:** Agfa machines renamed to N-TR and N-SA (old addresses redirect), experience line now "more than two decades", WhatsApp added. Owner's father answers enquiries.
 
 An empty, unused Netlify project `universal-graphic-services` was created by mistake on the other account; delete only with the owner's OK.

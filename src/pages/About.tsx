@@ -5,7 +5,7 @@ import { about } from "../data/about";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function About() {
-  usePageMeta("About us", "Universal Graphic Services serves the prepress industry with nearly two decades of experience in imaging technology.");
+  usePageMeta("About us", "Universal Graphic Services serves the prepress industry with more than two decades of experience in imaging technology.");
   return (
     <>
       <PageHead label="About us" title={about.title} />
