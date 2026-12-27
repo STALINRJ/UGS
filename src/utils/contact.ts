@@ -5,7 +5,7 @@ export const PHONE_HREF = "tel:+919741101035";
 export const EMAIL = "info@universalgraphicservices.com";
 /** Owner confirmed (24 Dec 2026) that the phone number is also on WhatsApp. Empty hides the buttons. */
 export const WHATSAPP_HREF: string = "https://wa.me/919741101035";
-export const HOURS = "Mon – Sat, 9:00 AM – 7:00 PM";
+export const HOURS = "Mon – Sat, 10:00 AM – 6:00 PM";
 export const ADDRESS = [
   "52-5A-6, Near post office,",
   "Opp. Rajarajeshwari Citadel Apartment,",

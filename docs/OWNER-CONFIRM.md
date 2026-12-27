@@ -8,7 +8,7 @@ Nothing here is marked on the website. Facts under "On the site now" need a yes 
 **24 Dec 2026:** Stalin says his father checked the live website and has no issues with it. Unticked items below are optional improvements, not blockers.
 
 - [x] Experience: owner says it is more than two decades (24 Dec 2026). The site says "more than two decades".
-- [ ] Phone +91 97411 01035, email info@universalgraphicservices.com, the address, and Mon – Sat 9:00 AM – 7:00 PM. The business cards in Drive show the same phone and email. Five show "52-5A-6"; card 06 was read automatically as "952-5A-6", so check that card.
+- [ ] Phone +91 97411 01035, email info@universalgraphicservices.com, the address, and Mon – Sat 10:00 AM – 6:00 PM (changed from 9–7 on 27 Dec to match Google). The business cards in Drive show the same phone and email. Five show "52-5A-6"; card 06 was read automatically as "952-5A-6", so check that card.
 - [ ] The two CRON machines are sold brand new. The other five CTP machines are pre-owned. All seven are available.
 - [ ] "Brands in our catalogue" on Home names CRON, Agfa, SCREEN, FUJIFILM, ECRM, Glunz & Jensen and IWAKI. Is this wording fine with your suppliers?
 - [ ] The five services, including on-site repair and annual maintenance contracts.

@@ -15,7 +15,7 @@
 - Warranty periods: 12 months (rollers, gears), 6 months (blankets).
 - "Available for all major press brands" (rollers, gears).
 - Footer line "Brands we support: Heidelberg, KOMORI, MAN Roland, Mitsubishi, Sakurai, Planeta, Goss, Akiyama." Please confirm this cannot be read as a dealership or partnership.
-- Working hours: Mon – Sat, 9:00 AM – 7:00 PM.
+- Working hours: Mon – Sat, 10:00 AM – 6:00 PM.
 - CRON is not mentioned anywhere. If UGS supplies new CRON equipment, confirm the relationship and how it may be described before adding it.
 
 ## Other
