@@ -1,5 +1,7 @@
 # Universal Graphic Services
 
+[![CI](https://github.com/STALINRJ/UGS/actions/workflows/ci.yml/badge.svg)](https://github.com/STALINRJ/UGS/actions/workflows/ci.yml)
+
 The website of Universal Graphic Services (UGS), a prepress and CTP service, spares and machines company in Bengaluru, India.
 
 **Live site: [universalgraphicservices.com](https://universalgraphicservices.com)**
