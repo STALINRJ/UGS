@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { Check, UserPlus, Share2 } from "lucide-react";
-import { VCARD } from "../utils/contact";
-import { isStandalone } from "../utils/photoUrl";
 
 /** Saves UGS to the visitor's phone contacts. */
 export function SaveContact({ className = "button ghost" }: { className?: string }) {
-  const href = isStandalone ? `data:text/vcard;charset=utf-8,${encodeURIComponent(VCARD)}` : "/ugs-contact.vcf";
   return (
-    <a className={className} href={href} download="Universal Graphic Services.vcf">
+    <a className={className} href="/ugs-contact.vcf" download="Universal Graphic Services.vcf">
       <UserPlus size={18} aria-hidden="true" /> Save our number
     </a>
   );

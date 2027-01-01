@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Netlify reads this file to learn the form's fields. Visitors never see it.
+     The names must match src/components/EnquiryForm.tsx. -->
+<html lang="en">
+  <head><meta name="robots" content="noindex" /><title>Form fields</title></head>
+  <body>
+    <form name="enquiry" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="enquiry" />
+      <input type="hidden" name="subject" />
+      <input name="bot-field" />
+      <input name="name" type="text" />
+      <input name="contact" type="text" />
+      <input name="email" type="email" />
+      <input name="company" type="text" />
+      <input name="category" type="text" />
+      <input name="listing" type="text" />
+      <input name="reference" type="text" />
+      <textarea name="message"></textarea>
+      <input name="photo" type="file" />
+    </form>
+  </body>
+</html>

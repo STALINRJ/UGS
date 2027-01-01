@@ -4,7 +4,7 @@
 
 /* Written for phones first. Wider screens add to it from 700 px and 1024 px. */
 
-/* ---------- Tokens, from the UGS Stitch design ---------- */
+/* ---------- Tokens ---------- */
 :root {
   --red: #c8141f; --red-hover: #a10f18; --brand-red: #e30613; --coral: #ff6b6b;
   --charcoal: #141618; --elevated: #1e2124; --dark-rule: #34383e;

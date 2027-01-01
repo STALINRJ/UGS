@@ -40,8 +40,8 @@ async function whitenBackground(input, tolerance) {
 }
 
 const manifest = {};
-for (const { id, src, trim, inset = 0, clearBackground = 0 } of map) {
-  const file = `originals/catalogue/${src}`;
+for (const { id, trim, inset = 0, clearBackground = 0 } of map) {
+  const file = `originals/catalogue/${id}.webp`;
   const { width: w, height: h } = await sharp(file).metadata();
   // `inset` cuts a printed frame line off the edge of a source photo.
   const cropped = await sharp(file).flatten({ background: "#fff" })
@@ -63,17 +63,12 @@ for (const { id } of map.filter(({ id }) => mainPhotos.has(id))) {
   await sharp(`${out}/${id}-${manifest[id].widths.at(-1)}.webp`).resize({ width: 1040, height: 510, fit: "contain", background: "#fff" })
     .extend({ top: 60, bottom: 60, left: 80, right: 80, background: "#fff" }).flatten({ background: "#fff" }).jpeg({ quality: 82 }).toFile(`public/share/${id}.jpg`);
 }
-/* Background pictures from the Stitch design. The phone version is a crop around the machine. */
-await sharp("originals/stitch/hero.png").webp({ quality: 90 }).toFile("src/assets/hero.webp");
-await sharp("originals/stitch/hero.png").extract({ left: 655, top: 40, width: 620, height: 640 })
+/* Background pictures for the hero and services sections. The phone version is a crop around the machine. */
+await sharp("originals/backgrounds/hero.png").webp({ quality: 90 }).toFile("src/assets/hero.webp");
+await sharp("originals/backgrounds/hero.png").extract({ left: 655, top: 40, width: 620, height: 640 })
   .resize({ width: 1000 }).webp({ quality: 84 }).toFile("src/assets/hero-phone.webp");
-await sharp("originals/stitch/services.png").webp({ quality: 84 }).toFile("src/assets/service-photo.webp");
-/* Logos: cropped to the artwork and resized, never redrawn. */
-await sharp("originals/logos/white-without-tagline.png")
-  .trim({ background: "#fff", threshold: 24 }).resize({ width: 640 })
-  .linear(1.03, 0) // lifts the file's off-white (254) to pure white
-  .webp({ quality: 92 }).toFile("src/assets/logo-on-white.webp");
-/* The dark version comes on solid black. Black becomes transparent; the artwork stays the same. */
+await sharp("originals/backgrounds/services.png").webp({ quality: 84 }).toFile("src/assets/service-photo.webp");
+/* Logo: cropped and resized, never redrawn. The source sits on solid black. Black becomes transparent; the artwork stays the same. */
 const { data: ink, info: size } = await sharp("originals/logos/black-without-tagline.png")
   .trim({ background: "#000", threshold: 24 }).resize({ width: 640 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
 const clear = Buffer.alloc(size.width * size.height * 4);

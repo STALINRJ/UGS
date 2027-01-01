@@ -1,11 +1,8 @@
 import { flushSync } from "react-dom";
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
-/** The one-file preview has no server, so it keeps its address after a # instead. */
-const standalone = import.meta.env.MODE === "standalone";
 /** False while the build is writing the pages to HTML files. */
 const inBrowser = typeof window !== "undefined";
-let standaloneUrl = inBrowser && window.location.hash.startsWith("#/") ? window.location.hash.slice(1) : "/";
 let buildPath = "/";
 /** Used by the build only: picks the page to write. */
 export const setBuildPath = (path: string) => { buildPath = path; };
@@ -13,11 +10,7 @@ export const setBuildPath = (path: string) => { buildPath = path; };
 const NAVIGATE = "ugs:navigate";
 let lastAction: "push" | "pop" = "pop";
 
-if (inBrowser) window.addEventListener("popstate", () => {
-  lastAction = "pop";
-  if (window.location.hash.startsWith("#/")) standaloneUrl = window.location.hash.slice(1);
-  else if (!window.location.hash) standaloneUrl = "/";
-});
+if (inBrowser) window.addEventListener("popstate", () => { lastAction = "pop"; });
 
 function subscribe(callback: () => void) {
   window.addEventListener("popstate", callback);
@@ -28,10 +21,10 @@ function subscribe(callback: () => void) {
   };
 }
 
-const snapshot = () => standalone ? standaloneUrl : window.location.pathname + window.location.search;
+const snapshot = () => window.location.pathname + window.location.search;
 
 /** What the ready-made HTML was written with: the page, without any filters in the address. */
-const builtSnapshot = () => !inBrowser ? buildPath : standalone ? standaloneUrl : window.location.pathname;
+const builtSnapshot = () => inBrowser ? window.location.pathname : buildPath;
 
 export const wasPushed = () => lastAction === "push";
 
@@ -47,15 +40,7 @@ export function navigate(to: string, { replace = false, toTop = false } = {}) {
   const from = snapshot().split("?")[0];
   lastAction = "push";
   const [page, anchor] = to.split("#");
-  if (standalone) {
-    standaloneUrl = page;
-    try {
-      if (replace) history.replaceState(null, "", `#${page}`);
-      else history.pushState(null, "", `#${page}`);
-    } catch {
-      // Some previews block address changes. The page still changes.
-    }
-  } else if (replace) history.replaceState(null, "", to);
+  if (replace) history.replaceState(null, "", to);
   else history.pushState(null, "", to);
 
   const draw = () => {
@@ -78,5 +63,5 @@ export function Link({ href, onClick, ...props }: LinkProps) {
     event.preventDefault();
     navigate(href, { toTop: true });
   };
-  return <a href={standalone ? `#${href}` : href} onClick={handleClick} {...props} />;
+  return <a href={href} onClick={handleClick} {...props} />;
 }

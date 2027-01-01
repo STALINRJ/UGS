@@ -1,6 +1,6 @@
 import { useState } from "react";
 import images from "../data/images.json";
-import { isStandalone, photoUrl } from "../utils/photoUrl";
+import { photoUrl } from "../utils/photoUrl";
 
 interface Props {
   id: string;
@@ -24,7 +24,7 @@ export default function Photo({ id, alt, sizes, eager = false }: Props) {
         <img
           key={id}
           src={file(largest)}
-          srcSet={isStandalone ? undefined : widths.map((size) => `${file(size)} ${size}w`).join(", ")}
+          srcSet={widths.map((size) => `${file(size)} ${size}w`).join(", ")}
           sizes={sizes}
           width={width}
           height={height}

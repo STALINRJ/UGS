@@ -9,7 +9,7 @@ import "./phone.css";
 /** Keeps links from the old single-page site working. Returns true when it moves to another page. */
 function redirectLegacyHash() {
   const { hash, pathname } = window.location;
-  if (import.meta.env.MODE === "standalone" || pathname !== "/" || !hash) return false;
+  if (pathname !== "/" || !hash) return false;
   if (hash.startsWith("#product/")) {
     let target = "/products";
     try {
@@ -37,7 +37,7 @@ const site = (
 );
 
 if (!redirectLegacyHash()) {
-  // Built pages already hold their HTML, so React takes it over. The dev server and the one-file preview start empty.
+  // Built pages already hold their HTML, so React takes it over. The dev server starts empty.
   if (root.hasChildNodes()) hydrateRoot(root, site);
   else createRoot(root).render(site);
 }

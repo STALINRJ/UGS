@@ -1,12 +1,16 @@
 {
   "name": "ugs-website",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Website of Universal Graphic Services: prepress and CTP service, spares and machines",
+  "homepage": "https://universalgraphicservices.com",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/server.tsx --outDir dist-ssr --logLevel warn && node scripts/prerender.mjs",
-    "build:standalone": "node scripts/build-standalone.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",

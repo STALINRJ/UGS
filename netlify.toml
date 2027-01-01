@@ -5,7 +5,7 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# UGS_LIVE is set to "true" in Netlify at launch. Until then the site asks Google not to list it.
+# UGS_LIVE=true is set in Netlify for production. Any other build asks search engines not to list it.
 
 # Old addresses of the two renamed Agfa machines
 [[redirects]]
