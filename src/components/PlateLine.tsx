@@ -34,8 +34,9 @@ export default function PlateLine() {
       if (!box || !held) return;
       if (distance < 100) {
         // Desktop: the red line draws from step 1 to step 4 while the section comes up the screen.
+        // It stays on with reduced motion: it is small and moves only as far as the visitor scrolls.
         const track = box.querySelector<HTMLElement>(".line-node");
-        if (!track || still.matches) return box.style.removeProperty("--laser");
+        if (!track) return;
         const screen = window.innerHeight;
         box.style.setProperty("--laser", clamp((screen * 0.88 - track.getBoundingClientRect().top) / (screen * 0.46)).toFixed(4));
         return;
