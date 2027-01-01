@@ -31,7 +31,15 @@ export default function PlateLine() {
       const box = root.current;
       const held = pin.current;
       const distance = travel();
-      if (!box || !held || distance < 100) return;
+      if (!box || !held) return;
+      if (distance < 100) {
+        // Desktop: the red line draws from step 1 to step 4 while the section comes up the screen.
+        const track = box.querySelector<HTMLElement>(".line-node");
+        if (!track || still.matches) return box.style.removeProperty("--laser");
+        const screen = window.innerHeight;
+        box.style.setProperty("--laser", clamp((screen * 0.88 - track.getBoundingClientRect().top) / (screen * 0.46)).toFixed(4));
+        return;
+      }
       const top = parseFloat(getComputedStyle(held).top) || 0;
       let position = clamp((top - box.getBoundingClientRect().top) / distance) * last;
       if (still.matches) position = Math.round(position);
@@ -73,7 +81,7 @@ export default function PlateLine() {
         </div>
         <ol className="line-track">
           {line.map((stage, index) => (
-            <li key={stage.title} className={step === index ? "is-on" : undefined} style={{ "--r": index ? 0 : 1 } as CSSProperties}>
+            <li key={stage.title} className={step === index ? "is-on" : undefined} style={{ "--r": index ? 0 : 1, "--n": index } as CSSProperties}>
               <div className="line-picture">
                 {stage.photo ? <Photo id={stage.photo} alt="" sizes="(min-width: 1024px) 290px, 90vw" /> : <img src={dots} alt="" />}
               </div>
